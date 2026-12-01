@@ -45,3 +45,17 @@ test('scene exploration supports swipes, keyboard input and original audio contr
   assert.match(page, /id="skySound"/);
   assert.match(page, /cinematic-score\.js/);
 });
+
+test('the image-led player starts in still mode and makes film motion opt-in', () => {
+  assert.match(html, /data-media="still"/);
+  assert.match(html, /id="mediaMode"/);
+  assert.doesNotMatch(html, /<video[^>]*\bautoplay\b/);
+  assert.match(script, /let filmMotion = false/);
+  assert.match(script, /!reducedMotion && filmMotion/);
+  assert.match(script, /root\.dataset\.media = filmMotion/);
+});
+test('master artwork pack integration is all or none', () => {
+  const build = readFileSync(new URL('../scripts/build.mjs', import.meta.url), 'utf8');
+  assert.match(build, /masterStatus\.some\(Boolean\) && !masterStatus\.every\(Boolean\)/);
+  assert.match(build, /Master artwork pack not present/);
+});

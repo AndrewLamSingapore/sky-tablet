@@ -17,6 +17,8 @@
   const evidenceButton = $('#evidence');
   const scenes = [...document.querySelectorAll('.scene')];
   const videos = [...document.querySelectorAll('.scene video')];
+  const mediaMode = $('#mediaMode');
+  let filmMotion = false;
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const orderedViews = ['gate', 'gardens', 'temple', 'sky'];
   const views = {
@@ -50,7 +52,7 @@
   }
   function updateVideo() {
     for (const video of videos) {
-      const active = video.closest('.scene').dataset.view === current && !document.hidden && !reducedMotion;
+      const active = video.closest('.scene').dataset.view === current && !document.hidden && !reducedMotion && filmMotion;
       if (active && video.dataset.failed !== 'true') {
         const playback = video.play();
         if (playback?.catch) playback.catch(() => {}); // Poster remains usable when autoplay is restricted.
@@ -165,6 +167,14 @@
     if (opening) openNote();
     else closeNote();
   }
+  mediaMode.addEventListener('click', () => {
+    if (reducedMotion) return;
+    filmMotion = !filmMotion;
+    root.dataset.media = filmMotion ? 'film' : 'still';
+    mediaMode.setAttribute('aria-pressed', String(filmMotion));
+    mediaMode.textContent = filmMotion ? 'Use still artwork' : 'Enable film motion';
+    updateVideo();
+  });
   $('#start').addEventListener('click', startTour);
   $('#free').addEventListener('click', () => explore('gate'));
   $('#home').addEventListener('click', home);

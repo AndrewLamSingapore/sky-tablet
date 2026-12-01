@@ -1,7 +1,35 @@
-import { cp, mkdir, copyFile, rm } from 'node:fs/promises';
+import { cp, mkdir, copyFile, rm, readFile, writeFile, stat } from 'node:fs/promises';
 const pages = ['babylon-film.html', 'index.html', 'experience.html', 'interpretation-lens.html', 'base-60.html', 'royal-game-of-ur.html', 'sources.html', 'notes.html', 'scored-shell.html'];
 await rm('public', {recursive:true, force:true});
 await mkdir('public', {recursive:true});
 for (const file of [...pages, 'cinematic-experience.js', 'cinematic-score.js', 'cinematic-score-loader.js', 'authority-family.css', 'editorial.css', 'robots.txt', 'sitemap.xml', 'sky-atmosphere.webp']) await copyFile(file, `public/${file}`);
 await cp('assets', 'public/assets', {recursive:true});
 console.log('Built static cinematic site with pre-rendered scenes and no WebGL dependency.');
+
+// Master illustrations are an atomic asset pack. Existing media stays usable when absent.
+const masterNames = ['gate', 'gardens', 'temple', 'sky'];
+const masterDir = 'assets/cinematic/master';
+const masterStatus = await Promise.all(masterNames.map(async name => {
+  try {
+    const path = `${masterDir}/${name}.webp`;
+    const file = await stat(path);
+    const bytes = await readFile(path);
+    if (!file.isFile() || file.size < 1000 || bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') throw new Error(`Invalid master artwork: ${path}`);
+    return true;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  }
+}));
+if (masterStatus.some(Boolean) && !masterStatus.every(Boolean)) throw new Error('Master artwork pack is incomplete; provide all four WebP files or none.');
+if (masterStatus.every(Boolean)) {
+  const path = 'public/experience.html';
+  let html = await readFile(path, 'utf8');
+  // Override still backgrounds only; existing film footage and original posters are preserved.
+  const rules = masterNames.map(name => `.scene[data-view="${name}"]{background-image:url('/assets/cinematic/master/${name}.webp');background-position:center}`).join('\n');
+  html = html.replace('</style>', `\n${rules}\n.scene[data-view="tablet"]{background-image:url('/assets/cinematic/master/gardens.webp')}\n</style>`);
+  await writeFile(path, html);
+  console.log('Integrated four master illustrations into the published still-artwork mode.');
+} else {
+  console.log('Master artwork pack not present; using verified existing stills.');
+}

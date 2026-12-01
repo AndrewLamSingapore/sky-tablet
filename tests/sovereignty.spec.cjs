@@ -33,14 +33,13 @@ test('learning, saved checklist and game remain usable with optional integration
   expect(errors).toEqual([]);
 });
 
-test('local 3D tablet and public notes survive unavailable signup and sovereign peers',async({page,browserName},testInfo)=>{
-  test.skip(browserName!=='chromium','3D GPU path is covered in Chromium; this does not certify a physical iPhone.');
+test('cinematic tablet and public notes survive unavailable signup and sovereign peers',async({page},testInfo)=>{
   const external=await isolate(page),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/?scene=tablet');
   const scene=page.frameLocator('#experience');
   await expect(scene.locator('#mode')).toHaveText('TABLET ENCOUNTER',{timeout:45000});
-  await expect(scene.locator('#world canvas').first()).toBeVisible();
+  await expect(scene.locator('.scene[data-view="tablet"]')).toHaveClass(/active/);
   const screenshot=testInfo.outputPath('independent-tablet.png');
   await page.screenshot({path:screenshot});
   await testInfo.attach('Independent tablet rendering',{path:screenshot,contentType:'image/png'});

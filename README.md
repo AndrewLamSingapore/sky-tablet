@@ -8,7 +8,7 @@
 
 [**Enter the cinematic journey →**](https://sky-tablet.vercel.app/) · [**Connect with Andrew →**](https://authority-engine-app.vercel.app/contact?source=sky-tablet&intent=collaboration&utm_source=github&utm_medium=repository&utm_campaign=sky_tablet)
 
-Start at street level. Pass through the gate. Encounter a clay tablet, then pull back into an open sky with **MUL — “star”**, **Venus, Jupiter and Mars** and the **Three Paths**. Switch to free exploration whenever curiosity takes over.
+Begin at the city gate, pass through imagined terraces, encounter a modern interpretive tablet, and rise toward a stepped temple and the open sky. **MUL — “star”** introduces ancient sky vocabulary. Switch to touch-friendly scene exploration at any time.
 
 A browser-based experiment by **Andrew Lam**, bringing together cultural history, interactive storytelling and technology. Select sound to hear the original generative score. No account required.
 
@@ -34,35 +34,28 @@ If the experience interests you, **star this repository** to keep it within reac
 
 ## Current implementation
 
-- A bounded visible-time camera clock, continuous transitions and orientation-preserving free exploration
-- A final aerial city shot with courtyard neighborhoods, alleys, varied rooflines and horizon-scale terrain
-- Wide sky framing on portrait, landscape and desktop, with MUL and three labeled planets visible together; a Wide sky shortcut
-- Touch controls, with movement paused while reading the creator invitation
-- Monumental inscribed tablet restored at the previous display scale with rounded edges, recessed wedge geometry and a stone display base
-- Detailed tablet provenance available through Interpretation Lens instead of covering the cinematic reveal
-- Public build notes linked from the Interpretation Lens, with optional email updates through a server-side Buttondown route
-- Generated photographic-style masonry textures, layered temple terraces, 52 stair treads, recessed sanctuary, parapets and roof beams
-- Distinct adult men and women, varied builds and hairstyles, linen-like material response, varied skin tones and finer facial geometry and subtle breathing/head movement on nearby figures
-- Individually shaped palm crowns, curved tapered leaflets, ringed trunks and subtle wind movement
-- Recessed, framed windows with independently varying warm lamp light and limited masonry spill
-- Directional dusk lighting, tighter shadow coverage, two local lamps casting moving shadows, steady dusk shadows and a Temple view shortcut
-- Distant point stars, a small moon and Venus, with an educational sky interpretation
-- Instanced repeated geometry and bounded lighting to limit rendering overhead
+- **No WebGL requirement:** a cinematic HTML video and image player, with still-image fallbacks if video cannot play
+- Short Ishtar Gate and Hanging Gardens film loops with their existing asset provenance; a high-resolution atmospheric temple and night-sky panorama
+- A guided sequence that pauses at the modern tablet note until visitors explicitly continue
+- Scene exploration using swipes, keyboard arrows and direct City, Temple and Wide sky shortcuts
+- Responsive two-column controls and reserved space for the independent sound button on narrow phones
+- Reduced-motion support, keyboard navigation, accessible modal reading and explicit historical interpretation boundaries
+- An independent cinematic score, learning hub, public build notes and optional Buttondown signup (only when configured)
 - Clear routes to Andrew, ORQEVIA, VELYQUA, The Portal and Living Worlds
 
-This replaces the former README’s sky wheel, synodic-cycle explorer and searchable sign-sampler description. Those are not the current interface.
+The earlier procedural 3D implementation remains in Git history and historical build notes, not the active public player.
 
 ## Evidence and limits
 
 Planet positions are illustrative, not a sky chart for a particular date. MUL labels sky vocabulary, not a named astronomical object.
 
-The scene is an interpretive software prototype, not a surveyed historical reconstruction or a date-accurate astronomical simulation. Generated textures and procedural people are not archaeological scans or photogrammetric humans. The visual target is maximum practical realism; full photorealism is not claimed.
+The cinematic views are interpretive illustrations, not surveyed historical reconstructions or date-accurate astronomical simulations. Neither the depicted buildings nor the artistic film scenes are archaeological scans. Full photorealism is not claimed.
 
-Camera regression tests exercise the shipped camera and scene logic with real Three.js geometry/math and a stubbed renderer. They do not verify GPU appearance or physical iPhone performance. See [repair and asset provenance](docs/2026-09-16-cinematic-repair.md) and [Interpretation Lens purpose and ownership](docs/INTERPRETATION_LENS_ARCHITECTURE.md).
+Browser tests exercise phone and desktop navigation, media fallback, interpretation routes and the tablet pause. They do not replace a final physical-device acceptance check. See the [historical 3D repair record](docs/2026-09-16-cinematic-repair.md) and [Interpretation Lens purpose and ownership](docs/INTERPRETATION_LENS_ARCHITECTURE.md).
 
 ## Run and verify
 
-Run the build-backed local server, then open http://127.0.0.1:8765 in a WebGL-capable browser. The build copies the locked Three.js modules into the site; no external CDN is required. `experience.html` owns the scene; `index.html` hosts the experience and sound controls.
+Run the build-backed local server, then open http://127.0.0.1:8765 in a modern browser. No WebGL or remote JavaScript CDN is required. `experience.html` and `cinematic-experience.js` own the scenes; `index.html` hosts the player and sound controls.
 
 ```bash
 npm ci

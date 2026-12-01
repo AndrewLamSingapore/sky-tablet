@@ -35,7 +35,7 @@ If the experience interests you, **star this repository** to keep it within reac
 ## Current implementation
 
 - **No WebGL requirement:** a cinematic HTML video and image player, with still-image fallbacks if video cannot play
-- Short Ishtar Gate and Hanging Gardens film loops with their existing asset provenance; a high-resolution atmospheric temple and night-sky panorama
+- Image-led default with an explicit optional film-motion switch; short Ishtar Gate and Hanging Gardens film loops with their existing asset provenance; a high-resolution atmospheric temple and night-sky panorama
 - A guided sequence that pauses at the modern tablet note until visitors explicitly continue
 - Scene exploration using swipes, keyboard arrows and direct City, Temple and Wide sky shortcuts
 - Responsive two-column controls and reserved space for the independent sound button on narrow phones
@@ -86,3 +86,5 @@ campaign (batch 2026-10-22, zero retries, under the US$0.03 cap):
 [Shared Authority cinematic design standard](https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md) · [Cinematic showcase source](https://github.com/AndrewLamSingapore/authority-engine/blob/main/src/pages/CinematicShowcase.jsx).
 
 The [cinematic release](https://github.com/AndrewLamSingapore/sky-tablet/pull/34) replaces the public WebGL scene with pre-rendered media, prepared viewpoints, still fallbacks and touch navigation. Use the [interpretive sky artwork](sky-atmosphere.webp) as a reference; richer city, tablet and temple key art remains an opportunity. Label all artistic interpretations separately from historical evidence. Physical-device acceptance is separate from source and deployment checks.
+
+The player can adopt a four-image master pack atomically at build time. See [master artwork integration](docs/MASTER-ARTWORK.md). Until all four validated files are committed, the current original stills remain the default; no new artwork is claimed as published.

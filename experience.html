@@ -4,480 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Sky Tablet — An Ancient City, An Open Sky</title>
-<meta name="description" content="Explore a cinematic interpretation of ancient Mesopotamia, then move freely through the city and its illustrative night sky.">
-<style>
-:root{--paper:#f5ead4;--gold:#dfb65d;--glass:#07111ddd;--line:#ffffff35;--muted:#b9c4d2}
-*{box-sizing:border-box}html,body{margin:0;background:#08101b;color:var(--paper);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit}
-#world{position:relative;height:100vh;height:100dvh;min-height:0;overflow:hidden;background:linear-gradient(#0c1728,#213347 45%,#6f432d 78%,#241812)}
-canvas{touch-action:none;position:absolute;inset:0;width:100%;height:100%;display:block}
-#skyAnnotations{position:absolute;inset:0;pointer-events:none;overflow:hidden}.sky-label{position:absolute;width:108px;padding:6px 8px;border:1px solid #edcc8e70;border-radius:8px;background:#070f20e8;color:#fff3dc;font:700 18px/1.2 system-ui,sans-serif;text-align:center;box-shadow:0 3px 16px #0006}.sky-label small{display:block;margin-top:2px;color:#ddcfb7;font:400 14px/1.3 system-ui,sans-serif}.sky-leader{position:absolute;height:1px;background:#e8cb90a8;transform-origin:0 0}.sky-label[hidden],.sky-leader[hidden]{display:none}#skyMeaning{display:none;text-align:center;margin:0 auto 10px;color:#eed6a4;font:500 16px/1.4 system-ui,sans-serif}#skyMeaning small{display:block;font-size:14px;color:#c7cedb}
-#hud{position:absolute;inset:0;pointer-events:none;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-#topline{display:flex;flex-direction:column;padding-right:145px;gap:12px;font:650 14px/1.2 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 15px #0009}
-#mode{opacity:.78;text-align:left}
-#lower{padding-top:54px;background:linear-gradient(transparent,#050b12b8 60%,#050b12e8);margin:0 -16px -16px;padding:54px 18px max(14px,env(safe-area-inset-bottom))}
-#caption{max-width:760px;margin:0 auto 9px;text-align:center;font:500 clamp(15px,1.7vw,19px)/1.35 Georgia,serif;color:#f3e7d1;text-shadow:0 2px 12px #000;min-height:1.5em}
-#controls{pointer-events:auto;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-.ctrl{border:1px solid var(--line);background:var(--glass);color:white;padding:9px 13px;border-radius:999px;font-weight:700;backdrop-filter:blur(8px);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.ctrl.primary{background:linear-gradient(#edc46b,#bd8438);color:#191006;border-color:#f2d184}.ctrl:focus-visible{outline:3px solid #fff8;outline-offset:2px}
-#legend{position:absolute;top:54px;right:16px;background:#06101de8;border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.8;display:none;pointer-events:none;backdrop-filter:blur(8px)}
-#tabletCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,88vw);background:#090f17ee;border:1px solid #dfb65d66;border-radius:18px;padding:20px;box-shadow:0 30px 100px #000b;display:none;pointer-events:auto;backdrop-filter:blur(12px)}
-#tabletCard{max-height:calc(100% - 180px);overflow:auto;z-index:4}
-#tabletCard[hidden]{display:none!important}#stoneHint,#continueJourney{display:none;position:absolute;left:50%;top:94px;transform:translateX(-50%);z-index:3;width:auto;min-width:min(260px,calc(100vw - 24px));justify-content:center;white-space:nowrap;max-width:calc(100% - 24px);pointer-events:auto;box-shadow:0 8px 28px #0009}#continueJourney{top:148px}#stoneHint[data-visible="true"],#continueJourney[data-visible="true"]{display:inline-flex}
-#tabletCard h2{margin:0 0 6px;font:600 28px Georgia,serif}#tabletCard p{margin:8px 0;color:#d7d0c4;line-height:1.55}.tag{font:700 14px ui-monospace,monospace;letter-spacing:.09em;color:#e7bd65}
-.evidence-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.evidence-actions a{display:inline-flex;align-items:center;text-decoration:none}.evidence-signup{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}.evidence-signup label{display:block;margin-bottom:7px;color:#f1dfbc;font-size:14px;font-weight:700}.evidence-signup form{display:flex;gap:8px}.evidence-signup input{min-width:0;flex:1;border:1px solid var(--line);border-radius:999px;background:#050b12;color:#fff;padding:10px 13px;font:inherit}.evidence-signup input:focus-visible{outline:2px solid var(--family-mint,#6ee7b7);outline-offset:2px}.evidence-signup .signup-status{min-height:1.4em;margin:7px 0 0;font-size:14px;color:#b9c4d2}.evidence-signup .signup-status[data-error="true"]{color:#ffb9b9}.evidence-signup .website-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-#mobile{display:none;position:absolute;left:14px;bottom:calc(150px + env(safe-area-inset-bottom));grid-template-columns:46px 46px 46px;gap:5px;pointer-events:auto}#mobile button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff55;background:#07101ddd;color:#fff;font-weight:900}
-#fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;background:linear-gradient(#17304d,#68412c);z-index:10}
-#fallback p{max-width:38ch;line-height:1.55}#fallback a{justify-content:center;margin:18px auto 0;width:max-content}#world[data-render="unavailable"] #hud,#world[data-render="unavailable"] #mobile,#world[data-render="unavailable"] #connectPanel,#world[data-render="unavailable"] #creator{display:none}
-#info{max-width:1050px;margin:auto;padding:64px 22px 84px}#info .eyebrow{font:700 14px ui-monospace,monospace;letter-spacing:.12em;color:#91a5c0}#info h1{font:500 clamp(38px,7vw,68px)/1 Georgia,serif;margin:12px 0 18px}#info p{color:#aeb9ca;line-height:1.72;max-width:76ch}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.card{border:1px solid #ffffff1e;background:#0d1827;padding:18px;border-radius:14px}.card b{display:block;color:#e4bc65;margin-bottom:6px}
-@media(max-width:760px){#world{min-height:0}#world[data-mode="free"] #mobile{display:grid}#hud{padding:12px}#lower{margin:0 -12px -12px;padding:50px 12px max(12px,env(safe-area-inset-bottom))}.ctrl{font-size:14px;padding:8px 11px}#tabletCard{width:calc(100% - 24px);max-height:calc(100% - 205px);padding:16px}#stoneHint{top:98px}#continueJourney{top:150px}.cards{grid-template-columns:1fr}}
-#creator{position:absolute;left:16px;top:74px;z-index:2;color:#d2c5b0;font:14px/1.5 system-ui,sans-serif;text-decoration:none;text-shadow:0 2px 6px #000}
-#connectPanel{position:absolute;z-index:5;right:18px;bottom:150px;width:min(390px,calc(100% - 36px));max-height:calc(100% - 175px);overflow:auto;padding:26px;background:#10151af5;border:1px solid #bda47766;border-radius:18px;box-shadow:0 20px 90px #0009;backdrop-filter:blur(16px)}
-#connectPanel[hidden]{display:none}.more-projects{margin-top:18px;border-top:1px solid #ffffff25;padding-top:14px;font:14px/1.6 system-ui,sans-serif}.more-projects summary{cursor:pointer;color:#b9c4d2}.more-projects nav a:first-of-type{background:transparent!important;color:#eee2c6!important;border-color:#ffffff35!important}#connectPanel h2{font:500 30px/1.08 Georgia,serif;margin:14px 0}#connectPanel p{font:14px/1.6 system-ui,sans-serif;color:#c2c5c6}#connectPanel a{display:block;padding:12px;margin-top:9px;border:1px solid #ffffff35;border-radius:8px;color:#eee2c6;text-decoration:none;font:600 14px system-ui,sans-serif}#connectPanel a:first-of-type{background:#dab676;color:#161a1d;border-color:#dab676}#closeConnect{float:right;color:#d2c5b0;background:none;border:0;min-height:36px;cursor:pointer}#connectPanel a:focus-visible,#creator:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-height:560px){#connectPanel{bottom:90px;max-height:calc(100% - 110px)}#creator{top:50px}#caption{font-size:14px}}
-
-#topline { letter-spacing: .07em; font-size: 14px; padding: 8px 0; }
-#lower { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
-#caption { font-size: clamp(17px, 2vw, 23px); max-width: 42ch; line-height: 1.5; margin-bottom: 18px; }
-#controls { gap: 9px; max-width: 880px; margin: auto; }
-.ctrl { border-radius: 10px; padding: 11px 16px; font-size: 14px; }
-#info { max-width: 1120px; padding-block: 64px; }
-#info h1 { max-width: 15ch; font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.06; letter-spacing: -.03em; }
-#info p, .card { font-size: 16px; line-height: 1.75; }
-#connectPanel p { font-size: 16px; line-height: 1.65; }
-@media(max-width:600px) { #controls { gap: 6px; } .ctrl { padding: 9px 11px; } #caption { font-size: 17px; margin-bottom: 12px; } #lower { padding-bottom: max(16px, env(safe-area-inset-bottom)); } }
-</style>
-<link rel="stylesheet" href="/authority-family.css?v=1">
+<meta name="description" content="A touch-friendly cinematic journey through artistic interpretations of Mesopotamia, clay tablets and the night sky.">
 <meta property="og:title" content="The Sky Tablet — An Ancient City, An Open Sky">
-<meta property="og:description" content="Explore a cinematic interpretation of ancient Mesopotamia, then move freely through the city and its illustrative night sky.">
+<meta property="og:description" content="Explore cinematic scenes inspired by Mesopotamia, ancient astronomy and historical interpretation.">
 <meta property="og:url" content="https://sky-tablet.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Sky Tablet">
 <meta property="og:image" content="https://sky-tablet.vercel.app/sky-atmosphere.webp">
-<meta property="og:image:alt" content="An atmospheric interpretation of an ancient city beneath the night sky">
+<meta property="og:image:alt" content="An artistic night sky above a Mesopotamian-inspired city and stepped temple">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Sky Tablet — An Ancient City, An Open Sky">
-<meta name="twitter:description" content="Explore a cinematic interpretation of ancient Mesopotamia, then move freely through the city and its illustrative night sky.">
+<meta name="twitter:description" content="An interactive cinematic interpretation of Mesopotamia, tablets and the night sky.">
 <meta name="twitter:image" content="https://sky-tablet.vercel.app/sky-atmosphere.webp">
-<meta name="twitter:image:alt" content="An atmospheric interpretation of an ancient city beneath the night sky">
 <link rel="canonical" href="https://sky-tablet.vercel.app/">
+<link rel="stylesheet" href="/authority-family.css?v=1">
+<style>
+:root{color-scheme:dark;--paper:#f5ead4;--gold:#e7bd65;--glass:#07111de8;--line:#ffffff4b;--mint:#82ebc3}
+*{box-sizing:border-box}html,body{margin:0;background:#08101b;color:var(--paper);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+#world{position:relative;isolation:isolate;height:100vh;height:100dvh;min-height:380px;overflow:hidden;background:#0a1424}
+#sceneViewport{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;outline-offset:-5px}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;background-color:#1a2435;background-position:center;background-size:cover;transition:opacity .9s ease,visibility .9s ease}
+.scene[data-view="gate"]{background-image:url('/assets/cinematic/ishtar-gate-still.webp')}
+.scene[data-view="gardens"]{background-image:url('/assets/cinematic/gardens-still.webp')}
+.scene[data-view="temple"],.scene[data-view="sky"]{background-image:url('/sky-atmosphere.webp')}
+.scene[data-view="temple"]{background-position:84% 55%}.scene[data-view="sky"]{background-position:50% 20%}
+.scene.active{opacity:1;visibility:visible}
+.scene-media{position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;transform:scale(1.02);transition:transform .65s ease}
+.scene[data-view="temple"] .scene-media{object-position:87% center}.scene[data-view="sky"] .scene-media{object-position:48% center}
+.scene video[data-failed="true"]{display:none}
+#sceneTint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0208149c 0%,transparent 32%,transparent 56%,#030914b3 100%)}
+#sceneViewport:focus-visible{outline:3px solid var(--mint)}
+#hud{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:clamp(12px,2vw,22px)}
+#topline{display:flex;flex-direction:column;align-items:flex-start;gap:7px;max-width:780px;padding:6px 184px 0 2px;text-shadow:0 2px 12px #000c}
+#brand{color:var(--mint);font:750 clamp(12px,1.4vw,16px)/1.38 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+#mode{color:#f6dda3;font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+#creator{pointer-events:auto;color:#e5ddce;font:13px/1.5 system-ui,sans-serif;text-decoration:none}
+#creator:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#lower{margin:0 calc(-1 * clamp(12px,2vw,22px)) calc(-1 * clamp(12px,2vw,22px));padding:55px clamp(12px,2vw,22px) max(20px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#030911c5 38%,#030911ed)}
+#skyMeaning{margin:0 auto 9px;color:#f0d79c;text-align:center;font:600 14px/1.45 system-ui,sans-serif}
+#skyMeaning small{display:block;color:#d0d7e2;font-size:12px;font-weight:400}
+#caption{max-width:52ch;min-height:2em;margin:0 auto 14px;text-align:center;font:500 clamp(15px,1.75vw,22px)/1.42 Georgia,serif;text-shadow:0 2px 9px #000;color:#fff4df}
+#controls{pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:890px;gap:9px;margin:auto}
+.ctrl{min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);backdrop-filter:blur(10px);color:#fff;text-align:center;text-decoration:none;font-size:13px;font-weight:750;line-height:1.25}
+.ctrl.primary{background:linear-gradient(115deg,#76e8bb,#a9f3d2);border-color:#b2f7d4;color:#081a16}
+.ctrl:hover{border-color:#e7c985}.ctrl:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#exploreHint{position:absolute;left:50%;top:37%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);border:1px solid #ffffff50;border-radius:50px;background:#081423d9;color:#f9ead3;padding:8px 14px;font:600 12px/1.4 system-ui;text-align:center;pointer-events:none}
+#tabletMonument{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);width:min(290px,39vw);min-height:220px;padding:26px 18px;border:12px solid #a97745;border-radius:24px 24px 11px 11px;background:linear-gradient(135deg,#aa7348,#71432a 55%,#4b2c20);box-shadow:0 28px 90px #000c,inset 0 0 0 2px #e4b77b77;text-align:center;color:#ffe4b4;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;font:600 clamp(15px,2vw,22px)/1.35 Georgia,serif}
+#tabletMonument small{font:700 10px/1.35 ui-monospace,monospace;letter-spacing:.12em;color:#f1c28e}
+#tabletPrompts{position:absolute;top:clamp(135px,17vh,190px);left:50%;transform:translateX(-50%);display:grid;gap:8px;min-width:min(300px,calc(100% - 28px));z-index:3;pointer-events:auto}
+#tabletPrompts .ctrl{box-shadow:0 7px 20px #0007}
+#legend{position:absolute;top:155px;right:18px;max-width:220px;border:1px solid var(--line);border-radius:12px;background:#06101de8;padding:12px;font:13px/1.65 system-ui;pointer-events:none;z-index:3}
+#tabletCard,#connectPanel{position:absolute;z-index:5;pointer-events:auto;overflow:auto;border:1px solid #dfb65d6b;border-radius:18px;background:#090f17f5;box-shadow:0 25px 95px #000d;backdrop-filter:blur(18px)}
+#tabletCard{top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,calc(100% - 28px));max-height:calc(100% - 86px);padding:24px}
+#connectPanel{right:20px;bottom:145px;width:min(390px,calc(100% - 32px));max-height:calc(100% - 175px);padding:24px}
+#tabletCard h2,#connectPanel h2{margin:8px 0 12px;font:500 28px/1.14 Georgia,serif}
+#tabletCard p,#connectPanel p{color:#d9d4cb;font:15px/1.6 system-ui,sans-serif}
+.tag{color:var(--gold);font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.1em}
+.evidence-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.evidence-actions .ctrl{flex:1 1 180px}
+.evidence-signup{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.evidence-signup label{display:block;margin-bottom:8px;font-size:14px}
+.evidence-signup form{display:flex;gap:7px;flex-wrap:wrap}.evidence-signup input{min-width:155px;flex:1;border:1px solid var(--line);border-radius:10px;background:#0b1523;color:white;padding:10px}
+.evidence-signup .signup-status{min-height:1.3em;margin:8px 0 0;font-size:13px}.signup-status[data-error="true"]{color:#ffbaba}
+.website-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+#closeConnect{float:right;min-height:36px;border:0;background:transparent;color:#f1dcb6}
+#connectPanel a{display:block;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:9px;color:#f4e1bf;text-decoration:none;font:650 13px/1.4 system-ui}
+#connectPanel>a:first-of-type{background:#dfb65d;color:#132018;border-color:#dfb65d}
+.more-projects{margin-top:15px;border-top:1px solid var(--line);padding-top:14px;font:13px/1.5 system-ui}.more-projects summary{cursor:pointer}
+#info{max-width:1100px;margin:auto;padding:65px 22px 90px}#info .eyebrow{font:750 12px ui-monospace,monospace;letter-spacing:.14em;color:#9eb8d3}
+#info h1{max-width:17ch;margin:10px 0 17px;font:500 clamp(35px,6vw,65px)/1.08 Georgia,serif}
+#info p{max-width:77ch;color:#c0cbd7;font:16px/1.7 system-ui}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.card{padding:20px;border:1px solid #ffffff24;border-radius:13px;background:#111f31;font:14px/1.7 system-ui}.card b{display:block;margin-bottom:7px;color:var(--gold)}
+@media(max-width:700px){
+ #hud{padding:12px}#topline{padding:5px 145px 0 2px;gap:6px}
+ #brand{font-size:11px;letter-spacing:.085em}#mode{font-size:10px;letter-spacing:.09em}#creator{font-size:11px}
+ #lower{margin:0 -12px -12px;padding:39px 12px max(14px,env(safe-area-inset-bottom))}
+ #caption{font-size:15px;line-height:1.36;margin-bottom:9px;min-height:0}
+ #controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .ctrl{min-height:44px;padding:7px 8px;font-size:12px;border-radius:11px}
+ #tabletMonument{width:min(230px,54vw);min-height:190px;padding:20px 15px}
+ #tabletPrompts{top:clamp(115px,16vh,160px)}#connectPanel{bottom:100px;max-height:calc(100% - 130px);right:12px}
+ #legend{top:130px;right:12px;font-size:11px}#skyMeaning{font-size:12px}#skyMeaning small{font-size:11px}
+ .cards{grid-template-columns:1fr}
+}
+@media(max-width:380px){#topline{padding-right:123px}#brand{font-size:10px}#creator{font-size:10px}#caption{font-size:14px}.ctrl{font-size:11px}}
+@media(max-height:580px){#lower{padding-top:18px}#caption{font-size:13px;margin-bottom:6px}.ctrl{min-height:38px;padding:6px}#tabletPrompts{top:95px}#tabletMonument{top:43%;min-height:150px}#tabletCard{max-height:calc(100% - 24px)}#connectPanel{bottom:20px;max-height:calc(100% - 35px)}}
+@media(prefers-reduced-motion:reduce){.scene,.scene-media{transition:none;transform:none}.scene video{display:none}}
+</style>
 </head>
 <body>
-<section id="world" aria-label="Cinematic 3D interpretation of ancient Mesopotamia">
-<a id="creator" href="https://authority-engine-app.vercel.app/about" target="_top">An exploration by Andrew Lam ↗</a>
-<section id="connectPanel" hidden aria-label="Connect with Andrew Lam"><button id="closeConnect" type="button" aria-label="Close conversation invitation">Close ×</button><div class="tag">BEYOND THE JOURNEY</div><h2>What could we<br>explore together?</h2><p>I’m Andrew Lam. I built The Sky Tablet to explore how technology can make complex ideas tangible. Have a research question, a project idea or a useful connection? I’d like to hear it.</p><a href="https://authority-engine-app.vercel.app/contact?source=sky-tablet&amp;intent=collaboration" target="_top">Discuss a project with Andrew ↗</a><a href="https://authority-engine-app.vercel.app/contact?source=sky-tablet&amp;intent=research" target="_top">Share a question or source ↗</a><a href="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><details class="more-projects"><summary>Explore more of Andrew’s work</summary><nav aria-label="Andrew Lam projects"><a href="https://authority-engine-app.vercel.app/orqevia?utm_source=sky-tablet&amp;utm_medium=cross_app" target="_top">ORQEVIA · 奥启维亚 · Explore the reasoning ↗</a><a href="https://authority-engine-app.vercel.app/" target="_top">Authority Engine · Meet Andrew ↗</a><a href="https://velyqua.vercel.app/" target="_top">VELYQUA · Living water ↗</a><a href="https://the-portal-ten.vercel.app/" target="_top">The Portal · Connected ideas ↗</a><a href="https://game-platform-wine-nine.vercel.app/" target="_top">Living Worlds · Interactive stories ↗</a></nav></details></section>
-<div id="skyAnnotations" aria-label="Visible planets"><i class="sky-leader" id="venusLeader" hidden></i><div class="sky-label" id="venusName" hidden>Venus<small>Bright planet</small></div><i class="sky-leader" id="jupiterLeader" hidden></i><div class="sky-label" id="jupiterName" hidden>Jupiter<small>Giant planet</small></div><i class="sky-leader" id="marsLeader" hidden></i><div class="sky-label" id="marsName" hidden>Mars<small>Red planet</small></div></div>
-<div id="hud"><div id="topline"><span>THE SKY TABLET · CINEMATIC INTERPRETATION</span><span id="mode">CANONICAL TABLEAU</span></div><div id="lower"><div id="skyMeaning"><strong>MUL — “star”</strong><small>Planet positions are illustrative.</small></div><div id="caption">The city holds still. Then the image begins to breathe.</div><div id="controls"><button class="ctrl primary" id="start">Begin cinematic journey</button><button class="ctrl" id="free">Free explore</button><a class="ctrl" href="/babylon-film.html" target="_top">Babylon film previews ↗</a><button class="ctrl" id="wideSky">Wide sky</button><button class="ctrl" id="templeView">Temple view</button><button class="ctrl" id="home">City view</button><button class="ctrl" id="evidence" aria-pressed="false">Interpretation Lens</button><button class="ctrl" id="connect" aria-expanded="false" aria-controls="connectPanel">Talk with Andrew ↗</button></div></div></div>
-<div id="legend">● Evidence-based<br>● Interpretive<br>● Imagined extension</div>
-<button class="ctrl primary" id="stoneHint" type="button" data-visible="false" aria-label="Read the note on the stone tablet">Read the stone tablet</button>
-<button class="ctrl" id="continueJourney" type="button" data-visible="false">Continue journey →</button>
-<div id="tabletCard" role="dialog" aria-modal="true" aria-label="Stone tablet build note"><div class="tag">MODERN BUILD NOTE · INTERPRETIVE DISPLAY</div><h2>What the Interpretation Lens is actually for</h2><p>A convincing scene is not the same as a checked scene. The tablet, its placement and this inscription are modern interpretation; planet positions are illustrative.</p><p>Mesopotamian celestial observation and cuneiform are evidence-based context. This object is not a transcription of an excavated tablet.</p><div class="evidence-actions"><a class="ctrl primary" href="/notes.html?from=tablet#001" target="_top">Read the full build note →</a><a class="ctrl" href="/interpretation-lens.html" target="_top">Interpretation Lens learning hub ↗</a><a class="ctrl" href="/base-60.html" target="_top">Explore base-60 mathematics ↗</a><a class="ctrl" href="/royal-game-of-ur.html" target="_top">Play the Royal Game of Ur ↗</a><button class="ctrl" type="button" id="closeTablet">Return to the world</button></div><div class="evidence-signup" id="evidenceSignupWrap" hidden><label for="evidenceEmail">Receive future build notes</label><form id="evidenceSignup"><div class="website-field" aria-hidden="true"><label for="evidenceWebsite">Website</label><input id="evidenceWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div><input id="evidenceEmail" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="your email" required><button class="ctrl" id="evidenceSubmit" type="submit">Subscribe</button></form></div><p class="signup-status" id="evidenceStatus" role="status" aria-live="polite"></p></div>
-<div id="mobile"><i></i><button data-move="w">▲</button><i></i><button data-move="a">◀</button><button data-move="s">▼</button><button data-move="d">▶</button></div>
-<div id="fallback" role="alert"><div><h2 id="fallbackTitle">3D rendering is unavailable.</h2><p id="fallbackReason">Try a current browser with WebGL and hardware acceleration enabled.</p><a class="ctrl primary" href="/notes.html" target="_top">Read the Sky Tablet notes ↗</a></div></div>
+<section id="world" data-scene="gate" data-mode="idle" aria-label="Interactive cinematic interpretation of ancient Mesopotamia">
+  <div id="sceneViewport" tabindex="0" aria-label="Cinematic scenes. In Explore scenes mode, swipe left or right or use arrow keys to change the view.">
+    <div class="scene active" data-view="gate"><video class="scene-media" poster="/assets/cinematic/ishtar-gate-still.webp" muted loop autoplay playsinline preload="metadata" aria-hidden="true"><source src="/assets/films/ishtar-gate.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-view="gardens"><video class="scene-media" poster="/assets/cinematic/gardens-still.webp" muted loop playsinline preload="none" aria-hidden="true"><source src="/assets/films/hanging-gardens.mp4" type="video/mp4"></video></div>
+    <div class="scene" data-view="temple"><img class="scene-media" src="/sky-atmosphere.webp" alt="" draggable="false"></div>
+    <div class="scene" data-view="sky"><img class="scene-media" src="/sky-atmosphere.webp" alt="" draggable="false"></div>
+    <div class="scene" data-view="tablet"><div id="tabletMonument"><small>MODERN BUILD NOTE · 001</small>A convincing scene is not the same as a checked scene.<small>INTERPRETIVE · NOT AN ANCIENT TEXT</small></div></div>
+    <div id="sceneTint"></div>
+  </div>
+  <div id="hud">
+    <div id="topline"><span id="brand">THE SKY TABLET · CINEMATIC INTERPRETATION</span><span id="mode">THE CITY GATE</span><a id="creator" href="https://authority-engine-app.vercel.app/about" target="_top">An exploration by Andrew Lam ↗</a></div>
+    <div id="lower"><div id="skyMeaning" hidden><strong>MUL — “star”</strong><small>The sky is illustrative, not a dated astronomical chart.</small></div><p id="caption" role="status" aria-live="polite">An ancient city imagined in motion. Begin the journey or explore its scenes.</p>
+      <nav id="controls" aria-label="Explore Sky Tablet"><button class="ctrl primary" id="start" type="button">Begin cinematic journey</button><button class="ctrl" id="free" type="button">Explore scenes</button><a class="ctrl" href="/babylon-film.html" target="_top">Babylon film previews ↗</a><button class="ctrl" id="wideSky" type="button">Wide sky</button><button class="ctrl" id="templeView" type="button">Temple view</button><button class="ctrl" id="home" type="button">City view</button><button class="ctrl" id="evidence" type="button" aria-pressed="false">Interpretation Lens</button><button class="ctrl" id="connect" type="button" aria-expanded="false" aria-controls="connectPanel">Talk with Andrew ↗</button></nav>
+    </div>
+  </div>
+  <div id="exploreHint" hidden>Swipe the scene to change views · ← → keys also work</div>
+  <div id="tabletPrompts" hidden><button class="ctrl primary" id="stoneHint" type="button">Read the stone tablet</button><button class="ctrl" id="continueJourney" type="button">Continue journey →</button></div>
+  <div id="legend" hidden>● Evidence-based context<br>● Interpretive setting<br>● Imagined continuity</div>
+  <section id="tabletCard" role="dialog" aria-modal="true" aria-label="Stone tablet build note" hidden><div class="tag">MODERN BUILD NOTE · INTERPRETIVE DISPLAY</div><h2>What the Interpretation Lens is actually for</h2><p>A convincing scene is not the same as a checked scene. The tablet and its inscription are modern interpretation, and the sky is illustrative.</p><p>Mesopotamian celestial observation and cuneiform are evidence-based context. This object is not a transcription of an excavated tablet.</p><div class="evidence-actions"><a class="ctrl primary" href="/notes.html?from=tablet#001" target="_top">Read the full build note →</a><a class="ctrl" href="/interpretation-lens.html" target="_top">Interpretation Lens learning hub ↗</a><a class="ctrl" href="/base-60.html" target="_top">Explore base-60 mathematics ↗</a><a class="ctrl" href="/royal-game-of-ur.html" target="_top">Play the Royal Game of Ur ↗</a><button class="ctrl" id="closeTablet" type="button">Return to the world</button></div><div class="evidence-signup" id="evidenceSignupWrap" hidden><label for="evidenceEmail">Receive future build notes</label><form id="evidenceSignup"><div class="website-field" aria-hidden="true"><label for="evidenceWebsite">Website</label><input id="evidenceWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div><input id="evidenceEmail" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="your email" required><button class="ctrl" id="evidenceSubmit" type="submit">Subscribe</button></form></div><p class="signup-status" id="evidenceStatus" role="status" aria-live="polite"></p></section>
+  <section id="connectPanel" hidden aria-label="Connect with Andrew Lam"><button id="closeConnect" type="button" aria-label="Close conversation invitation">Close ×</button><div class="tag">BEYOND THE JOURNEY</div><h2>What could we explore together?</h2><p>I’m Andrew Lam. I built The Sky Tablet to explore how technology can make complex ideas tangible. Have a research question, a project idea or a useful connection? I’d like to hear it.</p><a href="https://authority-engine-app.vercel.app/contact?source=sky-tablet&amp;intent=collaboration" target="_top">Discuss a project with Andrew ↗</a><a href="https://authority-engine-app.vercel.app/contact?source=sky-tablet&amp;intent=research" target="_top">Share a question or source ↗</a><a href="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a><details class="more-projects"><summary>Explore more of Andrew’s work</summary><nav aria-label="Andrew Lam projects"><a href="https://authority-engine-app.vercel.app/orqevia?utm_source=sky-tablet&amp;utm_medium=cross_app" target="_top">ORQEVIA · 奥启维亚 ↗</a><a href="https://authority-engine-app.vercel.app/" target="_top">Authority Engine ↗</a><a href="https://velyqua.vercel.app/" target="_top">VELYQUA ↗</a><a href="https://the-portal-ten.vercel.app/" target="_top">The Portal ↗</a><a href="https://game-platform-wine-nine.vercel.app/" target="_top">Living Worlds ↗</a></nav></details></section>
 </section>
-<section id="info"><div class="eyebrow">THE SKY TABLET · BEHIND THE EXPERIENCE</div><h1>An ancient city. A sky full of questions.</h1><p>The opening camera is composed as a historical tableau. Moving away from it reveals spatial geometry and clearly marked interpretive extensions. The experience preserves uncertainty instead of turning generated scenery into historical fact.</p><div class="cards"><div class="card"><b>Evidence-based</b>Monumental mud-brick architecture, glazed-brick visual language, cuneiform culture, celestial observation and the Three Paths tradition.</div><div class="card"><b>Interpretive</b>Exact architecture, placement, clothing, lighting, tablet display and cinematic choreography.</div><div class="card"><b>Imagined extension</b>Unobserved streets, courtyards and spatial continuity required for free exploration.</div></div></section>
-<script type="module">
-function showFallback(title,reason){document.querySelector('#world').dataset.render='unavailable';document.querySelector('#fallbackTitle').textContent=title;document.querySelector('#fallbackReason').textContent=reason;document.querySelector('#fallback').style.display='grid'}
-let THREE;try{THREE=await import('/vendor/three.module.js')}catch(e){showFallback('The 3D experience could not load.','Check your connection and try again. The notes remain available.');throw e}
-const reducedMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const root=document.querySelector('#world'),caption=document.querySelector('#caption'),modeLabel=document.querySelector('#mode'),legend=document.querySelector('#legend'),tabletCard=document.querySelector('#tabletCard');
-const connectPanel=document.querySelector('#connectPanel'),connectButton=document.querySelector('#connect');
-function showConnect(show=true){connectPanel.hidden=!show;connectButton.setAttribute('aria-expanded',String(show))}
-document.querySelector('#closeConnect').onclick=()=>{showConnect(false);connectButton.focus()};connectButton.onclick=()=>showConnect(connectPanel.hidden);
-const scene=new THREE.Scene();const celestialSky=new THREE.Group();scene.add(celestialSky);const celestialOrigin=new THREE.Vector3(0,70,250);scene.background=new THREE.Color(0x0f1625);scene.fog=new THREE.FogExp2(0x736255,.0032);
-const camera=new THREE.PerspectiveCamera(40,root.clientWidth/root.clientHeight,.1,1500);
-let baseFov=40;
-function setLens(f=baseFov){baseFov=f;camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(f)/2)*Math.max(1,1/camera.aspect)));camera.updateProjectionMatrix()}
-let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(error){showFallback('3D rendering is unavailable.','Try a browser with WebGL enabled. You can still read the notes.');throw error}const gl=renderer.getContext?.();const debug=gl?.getExtension('WEBGL_debug_renderer_info');const gpuName=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'';const softwareRendering=/swiftshader|llvmpipe|software/i.test(gpuName);root.dataset.quality=softwareRendering?'software':'standard';renderer.setSize(root.clientWidth,root.clientHeight);renderer.setPixelRatio(softwareRendering?.75:Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=!softwareRendering;renderer.shadowMap.type=THREE.PCFSoftShadowMap;root.prepend(renderer.domElement);
-// Generated photographic-style surface textures, not archaeological scans; the scene remains a spatial interpretation.
-const loader=new THREE.TextureLoader();
-function surface(path,repeat){const t=loader.load(path,loaded=>{loaded.colorSpace=THREE.SRGBColorSpace;loaded.wrapS=loaded.wrapT=THREE.RepeatWrapping;loaded.repeat.set(...repeat);loaded.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());loaded.needsUpdate=true});return t}
-const tBlue=surface('/assets/glazed-brick.webp',[3,5]),tClay=surface('/assets/mud-brick.webp',[3,3]),tRoad=surface('/assets/paving.webp',[10,24]),tStone=surface('/assets/clay.webp',[1,1]);
-function material(map,color,roughness,bumpScale){return new THREE.MeshStandardMaterial({map,bumpMap:map,bumpScale,color,roughness})}
-const M={blue:material(tBlue,0xb7c4cb,.46,.035),clay:material(tClay,0xcbb99b,.95,.11),road:material(tRoad,0xb6a58d,.96,.08),stone:material(tStone,0xc9b298,.92,.035),gold:new THREE.MeshStandardMaterial({color:0xc6a866,roughness:.66,metalness:.12}),dark:material(tStone,0x504338,.97,.025),leaf:new THREE.MeshStandardMaterial({color:0x53654a,roughness:.84,side:THREE.DoubleSide}),skin:new THREE.MeshPhysicalMaterial({color:0x966e50,roughness:.72,sheen:.12,sheenColor:new THREE.Color(0xc18c73)}),wood:material(tStone,0x48362a,.94,.06)};
-// Atmospheric sky dome with a warm horizon and deep twilight zenith.
-const skyDome=new THREE.Mesh(new THREE.SphereGeometry(650,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{zenith:{value:new THREE.Color(0x101e35)},horizon:{value:new THREE.Color(0xbb8862)}},vertexShader:'varying vec3 vWorld; void main(){vWorld=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vWorld; uniform vec3 zenith; uniform vec3 horizon; void main(){float h=max(normalize(vWorld).y,0.0);vec3 direction=normalize(vWorld);vec3 c=mix(horizon,zenith,pow(h,0.38));float band=exp(-pow((direction.x*0.55+direction.y*0.72+direction.z*0.42-0.28)*9.0,2.0));float wisps=0.65+0.18*sin(direction.x*31.0+sin(direction.z*23.0))*sin(direction.y*37.0);c+=vec3(0.025,0.033,0.055)*band*wisps*smoothstep(0.08,0.5,h);gl_FragColor=vec4(c,1.0); #include <tonemapping_fragment> #include <colorspace_fragment> }'.replaceAll(' #include','\n#include').replace('> }','>\n}') }));scene.add(skyDome);
-const tagged=[];function tag(o,k='interpretive'){o.userData.kind=k;tagged.push(o);return o}function add(o,k='interpretive'){scene.add(tag(o,k));return o}
-function box(x,y,z,w,h,d,m=M.clay,k='interpretive'){const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;return add(q,k)}
-function cyl(x,y,z,r,h,m=M.dark,k='interpretive',seg=12){const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.02,h,seg),m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;return add(q,k)}
-const ambientSky=new THREE.HemisphereLight(0x91a7c2,0x705038,1.25);scene.add(ambientSky);const sun=new THREE.DirectionalLight(0xffd3a1,2.6);sun.position.set(-65,35,48);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-75;sun.shadow.camera.right=75;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;sun.shadow.bias=-.0003;sun.shadow.normalBias=.06;sun.shadow.radius=3;scene.add(sun);const rim=new THREE.DirectionalLight(0x8197bd,.8);rim.position.set(55,32,-42);scene.add(rim);
-const moon=new THREE.Mesh(new THREE.SphereGeometry(2.1,32,24),new THREE.MeshBasicMaterial({color:0xffebbb}));moon.position.set(95,170,-450);celestialSky.add(moon);const moonGlow=new THREE.PointLight(0xbed5ff,1.2,220,2);moonGlow.position.copy(moon.position);scene.add(moonGlow);
-// Continuous landscape hides any finite platform edge from the aerial camera.
-const terrainMap=surface('/assets/mud-brick.webp',[1200,1200]);const terrainMaterial=material(terrainMap,0x806f58,.99,.025);
-const terrain=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000,1,1),terrainMaterial);terrain.rotation.x=-Math.PI/2;terrain.position.y=-.06;terrain.receiveShadow=true;scene.add(tag(terrain,'imagined'));terrain.userData.landscape=true;
-box(0,-.12,6,15,.2,330,M.road,'interpretive');box(-23,.05,4,24,.2,330,M.dark,'imagined');box(23,.05,4,24,.2,330,M.dark,'imagined');
-function battlements(x,y,z,w,count,m,k='interpretive'){const span=w/count;for(let i=0;i<count;i++)box(x-w/2+span*(i+.5),y,z,span*.64,3.1,7,m,k)}
-function frieze(x,y,z,w,count=8){for(let i=0;i<count;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(w/count*.5,.8,.5),M.gold);p.position.set(x-w/2+(i+.5)*(w/count),y,z);p.castShadow=true;scene.add(tag(p,'evidence'));}}
-function relief(side,z,y=7.2,scale=1){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(3.0*scale,.9*scale,.24),M.gold);const head=new THREE.Mesh(new THREE.SphereGeometry(.42*scale,8,6),M.gold);const neck=new THREE.Mesh(new THREE.BoxGeometry(.35*scale,.25*scale,.22),M.gold);const leg1=new THREE.Mesh(new THREE.BoxGeometry(.16*scale,.95*scale,.16),M.gold),leg2=leg1.clone(),leg3=leg1.clone(),leg4=leg1.clone();head.position.set(1.5*scale,.18*scale,.1);neck.position.set(1.0*scale,.05*scale,.1);leg1.position.set(-.85*scale,-.85*scale,0);leg2.position.set(-.2*scale,-.85*scale,0);leg3.position.set(.45*scale,-.85*scale,0);leg4.position.set(1.1*scale,-.85*scale,0);g.add(body,head,neck,leg1,leg2,leg3,leg4);g.position.set(side*18.8,y,z);g.scale.x=side;scene.add(tag(g,'evidence'))}
-function gateFacade(){
- const towerGeo=new THREE.BoxGeometry(16,28,14);
- const leftT=new THREE.Mesh(towerGeo,M.blue), rightT=leftT.clone(); leftT.position.set(-17,14,0); rightT.position.set(17,14,0); [leftT,rightT].forEach(m=>{m.castShadow=m.receiveShadow=true;scene.add(tag(m,'evidence'))});
- // A real opening keeps the threshold shot out of solid facade/door meshes.
- box(-6.8,8,0,4.4,16,9,M.blue,'evidence');
- box(6.8,8,0,4.4,16,9,M.blue,'evidence');
- box(0,23.5,0,18,15,9,M.blue,'evidence');
- const archOutline=new THREE.Shape();
- archOutline.moveTo(-4.6,0);archOutline.lineTo(-4.6,8.4);
- archOutline.quadraticCurveTo(0,16.8,4.6,8.4);
- archOutline.lineTo(4.6,0);archOutline.lineTo(5.6,0);
- archOutline.lineTo(5.6,8.4);archOutline.quadraticCurveTo(0,18.8,-5.6,8.4);
- archOutline.lineTo(-5.6,0);archOutline.closePath();
- const arch=new THREE.Mesh(new THREE.ExtrudeGeometry(archOutline,{depth:.5,bevelEnabled:false}),M.gold);
- arch.position.z=4.6;arch.castShadow=true;scene.add(tag(arch,'interpretive'));
- battlements(-17,29.6,0,16,4,M.blue,'interpretive'); battlements(17,29.6,0,16,4,M.blue,'interpretive'); battlements(0,33,0,18,5,M.blue,'interpretive');
- frieze(0,26.8,4.55,17,8);
- for(const s of[-1,1])for(let y=4.5;y<24;y+=4.0)box(s*10.15,y,4.2,.58,1.05,1.8,M.gold,'evidence');
- for(const z of[-3,3,9]){relief(-1,z,7.0);relief(1,z,7.0)}
- const shadowCurtain=new THREE.Mesh(new THREE.PlaneGeometry(11,20),new THREE.MeshBasicMaterial({color:0x060606,transparent:true,opacity:.11}));shadowCurtain.position.set(0,10,4.5);scene.add(shadowCurtain);
-}
-gateFacade();
-box(0,.08,-42,15,.16,90,M.dark,'imagined');
-box(14,1.6,-42,10,3.2,90,M.clay,'imagined');
-// Open the western court at the tablet: no retaining wall across its sightline.
-box(-14,1.6,-16.5,10,3.2,39,M.clay,'imagined');box(-14,1.6,-83,10,3.2,8,M.clay,'imagined');
-const livingFlames=[];
-for(const x of[-11.5,-7.5,7.5,11.5]){torch(x,-18,3.1);torch(x,-46,3.1)}
-for(const s of[-1,1]){box(s*33,9,4,18,18,20,M.clay,'interpretive');battlements(s*33,19.3,4,18,4,M.clay,'interpretive');box(s*50,8,16,16,16,26,M.clay,'imagined')}
-const windowLamps=[];
-function litWindow(x,y,z,seed,spill=false){
- const width=.66,height=1.06;
- box(x,y,z,width,height,.06,M.dark,'interpretive');
- // Light is recessed behind the projecting masonry reveal and wooden mullions.
- const glowMaterial=new THREE.MeshStandardMaterial({color:0x352313,emissive:new THREE.Color(seed%2?0xf7b35d:0xffc176),emissiveIntensity:.65,roughness:1});
- const pane=new THREE.Mesh(new THREE.PlaneGeometry(.45,.79),glowMaterial);pane.position.set(x,y,z+.033);scene.add(tag(pane,'interpretive'));
- for(const side of [-1,1])box(x+side*.30,y,z+.08,.11,1.14,.20,M.clay,'interpretive');
- box(x,y+.54,z+.10,.74,.14,.25,M.clay,'interpretive');box(x,y-.55,z+.10,.80,.12,.31,M.clay,'interpretive');
- box(x,y,z+.12,.025,.85,.028,M.wood,'interpretive');box(x,y+.06,z+.12,.50,.024,.028,M.wood,'interpretive');
- let light=null;if(spill){light=new THREE.PointLight(0xffb765,2.8,3.5,2);light.position.set(x,y,z+.35);scene.add(light)}
- windowLamps.push({material:glowMaterial,light,phase:seed*1.618,level:.48+(seed%4)*.10});
-}
-function steppedMass(side,z){const base=box(side*18.5,5.7,z,3.2,11.4,10,M.clay,'interpretive');for(let i=0;i<3;i++)box(side*(23.5+i*4.9),6.2+i*1.2,z,7.8,12.4+i*2.4,11.5,M.clay,z<52?'interpretive':'imagined');}
-for(const z of[18,32,46,60,74,88]){steppedMass(-1,z);steppedMass(1,z);for(const side of [-1,1])if((z+side)%3!==0)litWindow(side*23.5,6.1,z+5.55,z+side,z===74)}
-function torch(x,z,height=2.5){
- cyl(x,height/2,z,.11,height,M.dark,'interpretive',8);
- const flame=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),new THREE.MeshBasicMaterial({color:0xffd088}));flame.position.set(x,height+.15,z);scene.add(tag(flame,'interpretive'));flame.scale.set(.55,1.8,.55);
- const shadowCaster=(x===-7.5&&z===-18)||(x===-8.3&&z===-58);
- if((z<32&&z>-25)||shadowCaster){
-  const intensity=shadowCaster?22:5,light=new THREE.PointLight(0xffa65d,intensity,shadowCaster?14:7,2);light.position.set(x,height+.2,z);
-  // Two local shadow lights bound mobile cost; moon/sun shadows stay steady.
-  if(shadowCaster){light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.camera.near=.15;light.shadow.camera.far=14;light.shadow.bias=-.00015;light.shadow.normalBias=.025;light.shadow.radius=2;}
-  scene.add(light);livingFlames.push({flame,light,baseIntensity:intensity,origin:light.position.clone(),phase:x*.7+z*.13});
- }else livingFlames.push({flame,light:null,phase:x*.7+z*.13});
-}
-for(let z=12;z<90;z+=10){torch(-8.5,z);torch(8.5,z)}
-for(const x of[-13,13]){torch(x,10,2.9);torch(x,92,2.9)}
-const plantWind={value:0};
-const palmLeafMaterial=new THREE.MeshStandardMaterial({color:0x718151,roughness:.88,side:THREE.DoubleSide,vertexColors:true});
-palmLeafMaterial.onBeforeCompile=shader=>{shader.uniforms.plantTime=plantWind;shader.vertexShader='uniform float plantTime;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x += sin(plantTime * 0.65 + position.x * 0.4 + position.z * 0.3) * 0.045; transformed.z += sin(plantTime * 0.47 + position.y) * 0.028;');};
-const palmBark=new THREE.MeshStandardMaterial({color:0x80694e,roughness:.98,vertexColors:true});
-function palm(x,z,s=1){
- const profile=[];for(let i=0;i<=44;i++){const u=i/44;profile.push(new THREE.Vector2((.32-.15*u+Math.sin(i*3.1)*.018)*s,u*7.4*s));}
- const trunkGeometry=new THREE.LatheGeometry(profile,16),trunkPos=trunkGeometry.attributes.position,trunkColors=[];
- for(let i=0;i<trunkPos.count;i++){const y=trunkPos.getY(i),u=y/(7.4*s);trunkPos.setX(i,trunkPos.getX(i)+u*u*.25*s);const shade=.72+.22*(.5+.5*Math.sin(y*22));trunkColors.push(shade,shade*.96,shade*.88)}
- delete trunkGeometry.parameters;trunkGeometry.setAttribute('color',new THREE.Float32BufferAttribute(trunkColors,3));trunkGeometry.computeVertexNormals();const trunk=new THREE.Mesh(trunkGeometry,palmBark);trunk.position.set(x,0,z);trunk.castShadow=trunk.receiveShadow=true;scene.add(tag(trunk,'interpretive'));
- const vertices=[],colors=[];
- function tri(a,b,c,shade){vertices.push(...a,...b,...c);for(let i=0;i<3;i++)colors.push(shade,shade,.82*shade)}
- const phase=x*.23+z*.11;
- for(let frond=0;frond<15;frond++){
-  const angle=frond*2.39996+phase,length=(2.9+.85*Math.sin(frond*3.7+phase)**2)*s,drop=(frond%4===0?2.4:1.4)*s;
-  function stem(u){return[x+.25*s+Math.cos(angle)*u*length,7.4*s+Math.sin(u*Math.PI)*.82*s-u*u*drop,z+Math.sin(angle)*u*length]}
-  for(let j=1;j<20;j++){
-   const u=j/21,center=stem(u),next=stem(u+.025),ribWidth=.018*s;
-   tri([center[0]-ribWidth,center[1],center[2]],next,[center[0]+ribWidth,center[1],center[2]],.83);
-   for(const side of [-1,1]){
-    const leafletAngle=angle+side*(1.12-u*.25),len=Math.sin(u*Math.PI)*.82*s,width=.043*s*Math.sin(u*Math.PI);
-    let prevLeft=center,prevRight=center;
-    for(let segment=1;segment<=5;segment++){
-     const v=segment/5,tip=[center[0]+Math.cos(leafletAngle)*len*v,center[1]+Math.sin(v*Math.PI)*.065*s-v*v*.31*s,center[2]+Math.sin(leafletAngle)*len*v],half=width*Math.sin(v*Math.PI);
-     const left=[tip[0]-Math.sin(leafletAngle)*half,tip[1],tip[2]+Math.cos(leafletAngle)*half],right=[tip[0]+Math.sin(leafletAngle)*half,tip[1]-.012*s,tip[2]-Math.cos(leafletAngle)*half],shade=.63+.32*Math.sin(frond*2.8+j*.7)**2;
-     tri(prevLeft,prevRight,left,shade);tri(prevRight,right,left,shade);prevLeft=left;prevRight=right;
-    }
-   }
-  }
- }
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();const leaves=new THREE.Mesh(geo,palmLeafMaterial);leaves.castShadow=leaves.receiveShadow=true;scene.add(tag(leaves,'interpretive'));
-}
-for(const [x,z,s] of [[-30,20,.9],[30,22,1],[-33,48,1.05],[34,50,.95],[-28,84,.9],[31,88,1.1]])palm(x,z,s);
-const clothMaterials=[0x827c6a,0x695345,0x73715b,0xb3a183,0x5b6268,0x85745b,0x596d74,0x8b6857].map(color=>new THREE.MeshPhysicalMaterial({color,roughness:.96,sheen:.45,sheenRoughness:.9,sheenColor:new THREE.Color(color).multiplyScalar(1.2)}));
-const livingPeople=[];
-const skinMaterials=[0x966e50,0xa67d5b,0x815d45,0xb58b68,0x70503d].map(color=>{const m=M.skin.clone();m.color.set(color);return m});
-const eyeMaterial=new THREE.MeshStandardMaterial({color:0x30251e,roughness:.42});
-const lipMaterial=new THREE.MeshStandardMaterial({color:0x795046,roughness:.8});
-const hairMaterial=new THREE.MeshStandardMaterial({color:0x241e19,roughness:1});
-function human(x,z,s=1,robeIndex=0,pose=0,turn=0){
- const g=new THREE.Group(),cloth=clothMaterials[robeIndex%clothMaterials.length],skin=skinMaterials[pose%skinMaterials.length];g.userData.dynamic=pose<8;const female=pose%2===1;g.userData.characterPresentation=female?'woman':'man';
- function mesh(geometry,material,pos,scale){const m=new THREE.Mesh(geometry,material);m.position.set(...pos);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
- function limb(a,b,r,material){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const m=mesh(new THREE.CylinderGeometry(r*.88,r,delta.length(),10),material,start.clone().add(end).multiplyScalar(.5).toArray());m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());return m}
- // Adult proportions, grounded feet, shaped draped linen, relaxed asymmetric arms.
- const points=(female?[[.31,.15],[.33,.27],[.30,.65],[.25,.94],[.205,1.10],[.225,1.32],[.25,1.46],[.18,1.52]]:[[.30,.20],[.33,.30],[.29,.65],[.25,.94],[.21,1.08],[.24,1.32],[.28,1.46],[.19,1.52]]).map(([r,y])=>new THREE.Vector2(r,y));
- const robe=new THREE.LatheGeometry(points,48,0,Math.PI*2);
- const pos=robe.attributes.position;for(let i=0;i<pos.count;i++){const y=pos.getY(i),angle=Math.atan2(pos.getZ(i),pos.getX(i)),fold=1+Math.sin(angle*14+y*1.7)*.045;pos.setXYZ(i,pos.getX(i)*fold,y,pos.getZ(i)*fold*.72)}robe.computeVertexNormals();const clothing=mesh(robe,cloth,[0,0,0]);
- const belt=mesh(new THREE.TorusGeometry(.235,.018,6,36),M.wood,[0,1.07,0],[1,.72,1]);belt.rotation.x=Math.PI/2;
- for(const side of [-1,1]){const footZ=side*(pose%2?.12:.04);limb([side*.115,.1,footZ],[side*.11,.3,footZ],.065,skin);mesh(new THREE.SphereGeometry(1,12,8),M.wood,[side*.115,.065,footZ+.09],[.083,.047,.16]);
- const elbow=[side*.32,1.16,.035+side*.045],hand=[side*.32,.94,.12+side*.08];limb([side*.24,1.42,0],elbow,.10,cloth);limb(elbow,hand,.052,skin);mesh(new THREE.SphereGeometry(1,12,8),skin,hand,[.048,.085,.033]);}
- limb([0,1.48,0],[0,1.60,0],.075,skin);
- const head=mesh(new THREE.SphereGeometry(1,32,24),skin,[0,1.72,0],[.118,.166,.115]);
- mesh(new THREE.SphereGeometry(1,16,12),skin,[0,1.624,.026],[.078,.056,.074]);
- mesh(new THREE.SphereGeometry(1,16,8),lipMaterial,[0,1.667,.112],[.031,.008,.009]);
- for(const side of [-1,1]){mesh(new THREE.SphereGeometry(1,12,8),eyeMaterial,[side*.043,1.744,.108],[.016,.006,.006]);mesh(new THREE.SphereGeometry(1,12,8),skin,[side*.063,1.706,.074],[.048,.038,.044]);}
- if(!female&&pose%3===1)mesh(new THREE.SphereGeometry(1,20,12),hairMaterial,[0,1.626,.035],[.084,.07,.078]);
- if(female){
-  head.scale.set(.111,.16,.112);
-  mesh(new THREE.SphereGeometry(1,20,16),hairMaterial,[0,1.66,-.065],[.127,.19,.093]);
-  for(let braid=0;braid<7;braid++)mesh(new THREE.SphereGeometry(1,10,8),hairMaterial,[.105+Math.sin(braid*.5)*.009,1.58-braid*.038,-.045+braid*.007],[.025-braid*.0015,.029,.023]);
-  const wrap=mesh(new THREE.SphereGeometry(1,20,12),clothMaterials[(robeIndex+2)%clothMaterials.length],[-.07,1.405,-.025],[.235,.11,.16]);wrap.rotation.z=.16;
- }
- mesh(new THREE.SphereGeometry(1,16,12),hairMaterial,[0,1.79,-.025],[.13,.115,.12]);
- mesh(new THREE.SphereGeometry(1,10,8),skin,[0,1.715,.113],[.028,.045,.039]);
- for(const side of [-1,1]){mesh(new THREE.SphereGeometry(1,8,6),skin,[side*.121,1.715,0],[.024,.044,.025]);mesh(new THREE.SphereGeometry(1,8,6),hairMaterial,[side*.045,1.751,.103],[.025,.009,.008]);}
- if(pose%3===0){const wrap=mesh(new THREE.TorusGeometry(.119,.029,8,24),cloth,[0,1.82,0]);wrap.rotation.x=Math.PI/2;mesh(new THREE.SphereGeometry(1,16,10),cloth,[0,1.85,-.025],[.13,.06,.125]);}
- if(pose%4===0){mesh(new THREE.SphereGeometry(1,12,8),M.wood,[-.25,.98,-.08],[.14,.19,.075]);limb([.17,1.47,.08],[-.23,1.04,.12],.015,M.wood);}
- g.position.set(x,0,z);g.rotation.y=turn;g.scale.setScalar(s);scene.add(tag(g,'interpretive'));if(g.userData.dynamic)livingPeople.push({group:g,clothing,head,turn,phase:pose*1.37});
-}
-const crowd=[[-2,18],[1.4,18.8],[-1.2,21.2],[3,23],[-3.2,24],[0,25.5],[4.8,27.4],[-4.7,28.2],[1.2,30.4],[-2.2,31.7],[5,33],[-5.1,34.8],[0,36],[3.6,37.6],[-3.6,39.2],[6,41.5],[-5.7,42.6],[0,44],[2.2,47],[-2.7,49],[4.9,52],[-4.8,54],[0,58],[2.5,60],[-2.5,63],[4,67],[-4,69],[0,72],[2.7,76],[-2.7,80],[0,84]];
-for(let i=0;i<crowd.length;i++){const [x,z]=crowd[i];human(x,z,.94+(i%5)*.025,i,i,i%4===0?Math.PI*.7:(i%5-2)*.3)}
-function market(x,z,flip=1){box(x,1.6,z,6.2,3.2,5.2,M.clay,'imagined');const canopy=new THREE.Mesh(new THREE.BoxGeometry(6.6,.22,3.8),new THREE.MeshStandardMaterial({color:flip>0?0x7a3230:0x2b5773,roughness:.92}));canopy.position.set(x,3.45,z+1.25);canopy.rotation.z=flip*.08;canopy.castShadow=true;scene.add(tag(canopy,'imagined'));}
-market(-30,-20,1);market(30,-38,-1);market(-28,-62,-1);
-function compound(x,z,w,d,h,k='imagined'){box(x,h/2,z,w,h,d,M.clay,k);box(x+w*.24,h*.79,z-d*.08,w*.42,h*.56,d*.5,M.clay,k);if(Math.random()>.45)box(x-w*.2,h*.66,z+d*.12,w*.18,h*.36,d*.24,M.clay,k);battlements(x,h+.75,z,w,Math.max(3,Math.round(w/4)),M.clay,k);for(let dx=-w/2+2;dx<w/2;dx+=3.4){if(Math.round(dx*10+z)%3===0)litWindow(x+dx,h*.62,z+d/2+.03,Math.abs(Math.round(x+dx+z)));else box(x+dx,h*.62,z+d/2+.02,.65,1.1,.06,M.dark,k);box(x+dx,h*.62+.62,z+d/2+.1,1.0,.18,.24,M.wood,k)}box(x,1.25,z+d/2+.04,1.3,2.5,.08,M.wood,k)}
-for(const z of[-24,-44,-66,-90,-114])for(const s of[-1,1])compound(s*(29+(Math.abs(z)%3)*3),z,13+(Math.abs(z)%4)*2,14+(Math.abs(z)%5),7.5+(Math.abs(z)%4),z>-55?'interpretive':'imagined');
-// Architectural interpretation: layered masonry, human-scale access and recessed sanctuary.
-const districtMaterials=[0x9b8168,0xa68a6b,0x927b66,0xad9171].map(color=>material(tClay,color,.96,.06));
-const cityHomes=[];
-function courtyardHome(x,z,w,d,h,seed){
- const m=districtMaterials[seed%4],wall=2.5,courtW=w-wall*2,courtD=d-wall*2;
- // Four wings surround an open courtyard; flat inhabited roofs replace fortress blocks.
- const wings=[[x-wall/2-courtW/2,z,wall,d],[x+wall/2+courtW/2,z,wall,d],[x,z-d/2+wall/2,courtW,wall],[x,z+d/2-wall/2,courtW,wall]];
- for(const [cx,cz,ww,dd] of wings){box(cx,h/2,cz,ww,h,dd,m,'imagined');box(cx,h+.06,cz,ww+.12,.12,dd+.12,M.road,'imagined')}
- for(const side of [-1,1]){box(x+side*(w/2-.13),h+.24,z,.26,.48,d,m,'imagined');box(x,h+.24,z+side*(d/2-.13),w,.48,.26,m,'imagined')}
- box(x, .025,z,courtW,.05,courtD,M.road,'imagined');
- box(x+(seed%2?1:-1)*w*.2,1.15,z+d/2+.015,1.05,2.3,.035,M.wood,'imagined');
- if(seed%3===0)litWindow(x-w*.23,Math.min(h*.65,3.2),z+d/2+.04,seed);
- if(seed%4===0){box(x+w*.26,h+.8,z-d*.2,2.3,1.6,2.7,m,'imagined');box(x+w*.26,h+1.68,z-d*.2,2.5,.16,2.9,M.wood,'imagined')}
- cityHomes.push({x,z,w,d,h});
-}
-for(let row=0;row<15;row++)for(let col=0;col<18;col++){
- const seed=row*31+col*17,x=(col-8.5)*24+Math.sin(row*1.7)*3,z=(row-7)*25-30;
- if(Math.abs(x)<53&&z>-155&&z<125)continue;
- if((row===4||row===10)&&col>3&&col<15)continue; // Cross-city streets and small squares.
- courtyardHome(x,z,[12,14,16][seed%3],[12,16,18][(seed+1)%3],[3.2,4.6,6.2][(seed+2)%3],seed);
-}
-// Broad avenues remain flush with the terrain; no model-platform sidewalls.
-for(const z of [-105,45])box(0,-.018,z,450,.04,5,M.road,'imagined');
-function ziggurat(x,z){
- const tierHeight=3.4;
- const masonry=[0x9b8168,0xa1876c,0xa98d72,0xb29678].map(color=>material(tClay,color,.94,.07));
- for(let tier=0;tier<4;tier++){
-  const w=28-tier*5.7,d=22-tier*4.6,base=tier*tierHeight,top=base+tierHeight,m=masonry[tier];
-  box(x,base+tierHeight/2,z,w,tierHeight,d,m,'interpretive');
-  // Projecting buttresses break up the facade and receive directional shadows.
-  for(let offset=-w/2+1.2;offset<w/2;offset+=3.2){
-   if(Math.abs(offset)<2.2)continue;
-   box(x+offset,base+1.5,z+d/2+.14,.38,3,.36,m,'interpretive');
-   box(x+offset,base+1.5,z-d/2-.14,.38,3,.36,m,'interpretive');
-  }
-  for(const side of [-1,1]){
-   box(x+side*(w/2-.18),top+.23,z,.36,.46,d,m,'interpretive');
-   box(x+side*(w/4+1),top+.23,z+d/2-.18,w/2-2,.46,.36,m,'interpretive');
-  }
-  box(x,top+.23,z-d/2+.18,w,.46,.36,m,'interpretive');
-  box(x,top-.12,z,w+.22,.24,d+.22,m,'interpretive');
- }
- const rise=13.6/52;
- for(let step=0;step<52;step++){
-  const h=(step+1)*rise,depth=28-step*.5;
-  box(x,h/2,z+depth,3.6,h,.52,M.road,'interpretive');
-  for(const side of [-1,1])box(x+side*2.02,h/2+.25,z+depth,.4,h+.5,.52,masonry[1],'interpretive');
- }
- const top=13.6,wall=masonry[3];
- // Open central doorway with a thick lintel, deep reveal and shaded inner room.
- box(x-2.3,top+1.85,z+2.4,2.8,3.7,.65,wall,'interpretive');
- box(x+2.3,top+1.85,z+2.4,2.8,3.7,.65,wall,'interpretive');
- box(x,top+3.23,z+2.4,1.8,.94,.65,wall,'interpretive');
- for(const side of [-1,1])box(x+side*3.38,top+1.85,z,.64,3.7,5.2,wall,'interpretive');
- box(x,top+1.85,z-2.28,7.4,3.7,.64,wall,'interpretive');
- box(x,top+.04,z,6.7,.08,4.6,M.road,'interpretive');
- for(let beam=-3.25;beam<=3.25;beam+=.65)box(x+beam,top+3.72,z,.18,.23,5.65,M.wood,'interpretive');
- box(x,top+3.95,z,7.8,.32,5.7,wall,'interpretive');
- for(const side of [-1,1])box(x+side*3.7,top+4.33,z,.3,.5,5.7,wall,'interpretive');
- box(x,top+4.33,z-2.7,7.8,.5,.3,wall,'interpretive');
- for(const side of [-1,1])box(x+side*2.25,top+4.33,z+2.7,3.3,.5,.3,wall,'interpretive');
- // Recessed bays, masonry seams and stepped corner pilasters catch the dusk light.
- for(let tier=0;tier<4;tier++){
-  const w=28-tier*5.7,d=22-tier*4.6,base=tier*tierHeight,m=masonry[tier];
-  for(const side of [-1,1]){
-   box(x+side*(w/2-.36),base+1.7,z+d/2+.18,.72,3.25,.48,m,'interpretive');
-   box(x+side*(w/2-.36),base+1.7,z-d/2-.18,.72,3.25,.48,m,'interpretive');
-  }
-  for(let seam=1;seam<4;seam++){
-   box(x,base+seam*.85,z+d/2+.014,w-.5,.045,.035,M.dark,'interpretive');
-  }
-  for(let bay=-w/2+3.2;bay<w/2-2;bay+=4.2){
-   if(Math.abs(bay)<2.1)continue;
-   box(x+bay,base+1.85,z+d/2+.035,1.4,1.85,.055,M.dark,'interpretive');
-   box(x+bay,base+2.86,z+d/2+.13,1.65,.18,.26,m,'interpretive');
-  }
- }
- // The sanctuary doorway reads as an actual shaded recess from the temple camera.
- box(x,top+1.68,z+2.03,1.9,2.94,.12,M.dark,'interpretive');
- for(const side of [-1,1]){
-  box(x+side*1.04,top+1.9,z+2.79,.16,3.35,.23,M.wood,'interpretive');
-  box(x+side*3.45,top+2.18,z+2.78,.32,3.3,.3,M.wood,'interpretive');
- }
-}
-ziggurat(0,-124);
-function roundedTablet(){
- const w=.48,h=.72,r=.045,depth=.065,shape=new THREE.Shape();
- shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.quadraticCurveTo(w/2,h/2,w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
- const artifactMaterial=material(tStone,0xa68c70,.97,.0015);
- const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSize:.012,bevelThickness:.009,bevelSegments:5,curveSegments:16,material:0,extrudeMaterial:1}),[new THREE.MeshBasicMaterial({visible:false}),artifactMaterial]);
- const tabletGroup=new THREE.Group();tabletGroup.add(body);
- const back=new THREE.Mesh(new THREE.ShapeGeometry(shape,16),artifactMaterial);back.rotation.y=Math.PI;back.position.z=-.009;tabletGroup.add(back);
- // Cut wedge-shaped depressions into a dense surface mesh. These are interpretive
- // marks, not a transcription or a claim to reproduce an excavated artifact.
- const cuts=[];
- for(let row=0;row<10;row++)for(let col=0;col<6;col++){
-  const x=-.185+col*.068+Math.sin(row*13+col)*.004,y=.28-row*.059;
-  const vertical=(row+col)%3===0,dx=vertical?.009:.044,dy=vertical?.037:.009;
-  cuts.push([[x-dx*.45,y-dy],[x-dx*.45,y+dy],[x+dx,y]]);
- }
- function incision(x,y){let depression=0;for(const [a,b,c] of cuts){const den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,q=1-u-v;if(u>=0&&v>=0&&q>=0)depression=Math.max(depression,Math.min(u,v,q)*.018)}return depression}
- const face=new THREE.PlaneGeometry(w,h,144,216),vertices=face.attributes.position;
- for(let i=0;i<vertices.count;i++){
-  let x=vertices.getX(i),y=vertices.getY(i);const cx=Math.max(-w/2+r,Math.min(w/2-r,x)),cy=Math.max(-h/2+r,Math.min(h/2-r,y)),d=Math.hypot(x-cx,y-cy);
-  if(d>r){x=cx+(x-cx)*r/d;y=cy+(y-cy)*r/d}
-  const wear=Math.sin(x*113+y*83)*Math.sin(y*97-x*71)*.00045;
-  vertices.setXYZ(i,x,y,depth+.010+wear-incision(x,y));
- }
- face.computeVertexNormals();const front=new THREE.Mesh(face,artifactMaterial);tabletGroup.add(front);
- // A modern interpretive note is printed on the actual tablet surface. Its
- // English text is deliberately identified as a build note, never as cuneiform.
- const noteCanvas=document.createElement('canvas');noteCanvas.width=1024;noteCanvas.height=1536;
- const ink=noteCanvas.getContext('2d');ink.fillStyle='#806044';ink.fillRect(0,0,1024,1536);
- ink.strokeStyle='#c5a47a';ink.lineWidth=14;ink.strokeRect(42,42,940,1452);
- ink.fillStyle='#f4dfbb';ink.textAlign='center';ink.font='bold 56px Georgia';ink.fillText('MODERN BUILD NOTE 001',512,190);
- ink.fillRect(140,245,744,4);ink.font='bold 90px Georgia';
- ['A convincing scene','is not the same as','a checked scene.'].forEach((line,i)=>ink.fillText(line,512,410+i*135));
- ink.font='bold 72px Georgia';['Explore the','Interpretation Lens.','Touch to read more.'].forEach((line,i)=>ink.fillText(line,512,970+i*125));
- ink.font='bold 43px Georgia';ink.fillText('INTERPRETIVE · NOT AN ANCIENT TEXT',512,1430);
- const noteTexture=new THREE.CanvasTexture(noteCanvas);noteTexture.colorSpace=THREE.SRGBColorSpace;
- const stoneNote=new THREE.Mesh(new THREE.PlaneGeometry(.38,.57),new THREE.MeshStandardMaterial({map:noteTexture,roughness:1,polygonOffset:true,polygonOffsetFactor:-1}));
- stoneNote.position.set(0,0,depth+.025);stoneNote.userData.stoneNote=true;tabletGroup.add(stoneNote);
- tabletGroup.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
- // Restore the monumental tablet display while retaining physically recessed marks.
- box(-12,.45,-61,3.8,.9,3.3,M.road,'interpretive');
- box(-12,.94,-61,4.6,.10,3.6,M.stone,'interpretive');
- tabletGroup.scale.set(4.3/.48,6.8/.72,.8/.065);tabletGroup.userData.monumentalDisplay=true;
- tabletGroup.position.set(-12,4.4,-60.5);tabletGroup.rotation.set(0,.25,0);scene.add(tag(tabletGroup,'interpretive'));return tabletGroup;
-}
-const tablet=roundedTablet();torch(-8.3,-58,2.3);
-const dustPositions=new Float32Array(480*3);for(let i=0;i<480;i++){dustPositions[i*3]=(Math.random()-.5)*120;dustPositions[i*3+1]=Math.random()*26;dustPositions[i*3+2]=Math.random()*220-120}
-const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
-const dust=new THREE.Points(dustGeometry,new THREE.PointsMaterial({color:0xe8ccb0,size:.055,transparent:true,opacity:.24,depthWrite:false}));scene.add(dust);
-// Angularly distant point sources, with a steep brightness distribution and subtle twinkle.
-// This is a naturalistic artistic sky, not a dated astronomical reconstruction.
-const starPositions=[],starColors=[],starSizes=[],starPhases=[];
-for(let i=0;i<6500;i++){const az=Math.random()*Math.PI*2,alt=Math.asin(.06+Math.random()*.94),r=520;
- starPositions.push(Math.cos(az)*Math.cos(alt)*r,Math.sin(alt)*r,Math.sin(az)*Math.cos(alt)*r-40);
- const c=new THREE.Color([0xe7edff,0xf6f0df,0xffe0b5,0xc6d8ff][i%4]);starColors.push(c.r,c.g,c.b);
- starSizes.push(.65+Math.pow(Math.random(),9)*2.4);starPhases.push(Math.random()*6.283);}
-const starGeometry=new THREE.BufferGeometry();starGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));starGeometry.setAttribute('color',new THREE.Float32BufferAttribute(starColors,3));starGeometry.setAttribute('starSize',new THREE.Float32BufferAttribute(starSizes,1));starGeometry.setAttribute('phase',new THREE.Float32BufferAttribute(starPhases,1));
-const starMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexColors:true,blending:THREE.AdditiveBlending,uniforms:{time:{value:0},pixelRatio:{value:Math.min(devicePixelRatio||1,1.6)}},vertexShader:'attribute float starSize; attribute float phase; uniform float time; uniform float pixelRatio; varying vec3 starColor; varying float brightness; void main(){starColor=color;brightness=(0.96+0.018*sin(time*1.2+phase))*smoothstep(25.0,150.0,position.y);gl_PointSize=starSize*pixelRatio*2.0;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 starColor; varying float brightness; void main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float light=exp(-d*d*4.5)*brightness;gl_FragColor=vec4(starColor,light);}' });celestialSky.add(new THREE.Points(starGeometry,starMaterial));
-const milky=[];for(let i=0;i<7000;i++){const a=(Math.random()-.5)*2.5,r=500,spread=(Math.random()+Math.random()+Math.random()-1.5)*.10;milky.push(Math.cos(a)*r,Math.sin(a*.35+.72+spread)*r,Math.sin(a)*r-40)}
-const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.Float32BufferAttribute(milky,3));celestialSky.add(new THREE.Points(mg,new THREE.PointsMaterial({color:0xbfc7d6,size:.22,transparent:true,opacity:.085,depthWrite:false,blending:THREE.AdditiveBlending})));
-function ellipseTube(color,rad,y){const pts=[];for(let i=0;i<=144;i++){const a=i/144*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*rad,y+Math.sin(a*.7)*3,Math.sin(a)*rad*.34-30))}const curve=new THREE.CatmullRomCurve3(pts,true);const m=new THREE.Mesh(new THREE.TubeGeometry(curve,220,.17,10,true),new THREE.MeshBasicMaterial({color,transparent:true,opacity:0}));scene.add(m);return m}
-const paths=[ellipseTube(0x83d2a7,76,58),ellipseTube(0xe3bb60,64,70),ellipseTube(0x74a9dc,52,82)];
-function labelSprite(text,color,pos){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.font='700 54px Georgia';x.textAlign='center';x.fillStyle=color;x.shadowColor='#000';x.shadowBlur=12;x.fillText(text,256,80);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,opacity:0}));s.scale.set(16,4,1);s.position.set(...pos);scene.add(s);return s}
-const pathLabels=[labelSprite('Enlil','#86d4aa',[0,63,-88]),labelSprite('Anu','#e4bc63',[-24,74,-76]),labelSprite('Ea','#78abdd',[24,85,-63])];const threePathsLabel=labelSprite('The Three Paths','#f1e0b8',[0,92,-40]);
-const venusDirection=new THREE.Vector3(14,58,-50).normalize().multiplyScalar(480);
-const venusGeometry=new THREE.BufferGeometry();venusGeometry.setAttribute('position',new THREE.Float32BufferAttribute(venusDirection.toArray(),3));
-const venus=new THREE.Points(venusGeometry,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{pointSize:{value:22},pixelRatio:{value:Math.min(devicePixelRatio||1,1.6)}},vertexShader:'uniform float pointSize; uniform float pixelRatio; void main(){gl_PointSize=pointSize*pixelRatio;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'void main(){float r=length(gl_PointCoord-0.5)*2.0;if(r>1.0)discard;gl_FragColor=vec4(1.0,0.94,0.82,min(1.0,exp(-r*r*18.0)+0.35*exp(-r*r*3.0)));}'}));celestialSky.add(venus);
-const mulLabel=labelSprite('MUL — “star”','#f5ead4',[-38,116,-55]);mulLabel.scale.set(34,8.5,1);
-const venusLabel=labelSprite('Venus','#f5dfb2',venusDirection.clone().add(new THREE.Vector3(0,24,0)).toArray());venusLabel.scale.set(48,12,1);
-// MUL is a vocabulary annotation, not a named star or an astronomical coordinate.
-function illustrativePlanet(name,direction,color){
- const position=new THREE.Vector3(...direction).normalize().multiplyScalar(480);
- const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(position.toArray(),3));
- const material=venus.material.clone();material.uniforms.pointSize.value=13;material.fragmentShader='void main(){float r=length(gl_PointCoord-0.5)*2.0;if(r>1.0)discard;gl_FragColor=vec4('+color+',exp(-r*r*7.0));}';
- const point=new THREE.Points(geometry,material);celestialSky.add(point);
- const label=labelSprite(name,'#f5ead4',position.clone().add(new THREE.Vector3(0,24,0)).toArray());label.scale.set(48,12,1);
- return {position,label};
-}
-// Illustrative placements only; no date-specific planetary configuration is asserted.
-const jupiter=illustrativePlanet('Jupiter',[-30,66,-65],'1.0,0.88,0.68');
-const mars=illustrativePlanet('Mars',[40,35,-75],'1.0,0.58,0.36');
-const skyLabels=[mulLabel,venusLabel,jupiter.label,mars.label];
-const skyPoints=[venusDirection,jupiter.position,mars.position];
-skyLabels.forEach(label=>{label.visible=false;celestialSky.add(label)}); // Semantic positions retained; readable names are DOM overlays.
-const planetAnnotations=[
- {position:venusDirection,name:document.querySelector('#venusName'),leader:document.querySelector('#venusLeader')},
- {position:jupiter.position,name:document.querySelector('#jupiterName'),leader:document.querySelector('#jupiterLeader')},
- {position:mars.position,name:document.querySelector('#marsName'),leader:document.querySelector('#marsLeader')}
-];
-// Fixed CSS type size, anchored to the actual visible point; never shrink with distance.
-function layoutSkyAnnotations(){
- const w=root.clientWidth,h=root.clientHeight,meaning=document.querySelector('#skyMeaning');
- const revealed=venusLabel.material.opacity>.15;
- meaning.style.display=revealed?'block':'none';
- const bottom=h-(document.querySelector('#lower').offsetHeight||200)-12;
- const top=h<560?92:110,used=[];
- camera.updateMatrixWorld(true);
- for(const item of planetAnnotations){
-  item.name.hidden=item.leader.hidden=true;
-  const point=item.position.clone().add(celestialSky.position).project(camera);
-  if(!revealed||point.z< -1||point.z>1||Math.abs(point.x)>1||Math.abs(point.y)>1)continue;
-  const px=(point.x+1)*w/2,py=(1-point.y)*h/2;
-  if(py<top||py>bottom)continue;
-  const width=108,height=54;
-  const candidates=[[px-width/2,py-72],[px-width/2,py+20],[px+20,py-27],[px-width-20,py-27],[px-width/2,py-132],[px-width/2,py+80]];
-  for(const [cx,cy] of candidates){
-   const x=Math.max(10,Math.min(w-width-10,cx)),y=cy;
-   if(y<top||y+height>bottom||used.some(r=>x<r.x+width+8&&x+width+8>r.x&&y<r.y+height+8&&y+height+8>r.y))continue;
-   used.push({x,y});item.name.style.left=x+'px';item.name.style.top=y+'px';
-   item.name.style.opacity=venusLabel.material.opacity;item.name.hidden=item.leader.hidden=false;
-   const tx=Math.max(x,Math.min(x+width,px)),ty=Math.max(y,Math.min(y+height,py));
-   item.leader.style.left=px+'px';item.leader.style.top=py+'px';item.leader.style.width=Math.hypot(tx-px,ty-py)+'px';item.leader.style.transform='rotate('+Math.atan2(ty-py,tx-px)+'rad)';break;
-  }
- }
-}
-
-function syncSky(){celestialSky.position.copy(camera.position).sub(celestialOrigin);skyDome.position.copy(camera.position);celestialSky.updateMatrixWorld(true);layoutSkyAnnotations()}
-const vg={intensity:0},venusTrail=[]; // Venus has no visible comet tail.
-// Instance repeated opaque geometry/material pairs to keep the detailed crowd mobile-friendly.
-scene.updateMatrixWorld(true);
-const instanceGroups=new Map();
-scene.traverse(o=>{if(!o.isMesh||!o.material?.isMeshStandardMaterial||o.material.transparent)return;let ancestor=o,kind='interpretive';while(ancestor){if(ancestor.userData.dynamic)return;if(ancestor.userData.kind){kind=ancestor.userData.kind;break}ancestor=ancestor.parent}const geometryKey=o.geometry.parameters?o.geometry.type+JSON.stringify(o.geometry.parameters):o.geometry.uuid;const key=geometryKey+o.material.uuid+kind;if(!instanceGroups.has(key))instanceGroups.set(key,{geometry:o.geometry,material:o.material,kind,items:[]});instanceGroups.get(key).items.push(o)});
-for(const group of instanceGroups.values()){if(group.items.length<3)continue;const batch=new THREE.InstancedMesh(group.geometry,group.material,group.items.length);group.items.forEach((o,i)=>{batch.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});batch.castShadow=batch.receiveShadow=true;scene.add(tag(batch,group.kind))}
-const canonicalPos=new THREE.Vector3(0,10.2,101),canonicalTarget=new THREE.Vector3(0,11,8);camera.position.copy(canonicalPos);camera.lookAt(canonicalTarget);
-let state='idle',tourElapsed=0,tabletDismissed=false,tabletReading=false,tabletEncounterPaused=false,tabletEncounterCompleted=false,evidenceOn=false,drag=false,lx=0,ly=0,yaw=Math.PI,pitch=0;const keys={},orig=new Map();
-const stoneHint=document.querySelector('#stoneHint'),continueJourney=document.querySelector('#continueJourney'),stoneNote=tablet.children.find(child=>child.userData.stoneNote);
-function openStoneNote(){tabletReading=true;tabletDismissed=false;tabletCard.style.display='block';stoneHint.dataset.visible='false';continueJourney.dataset.visible='false';clearInput();document.querySelector('#closeTablet').focus()}
-function closeStoneNote(){tabletReading=false;tabletDismissed=true;tabletCard.style.display='none';stoneHint.dataset.visible=String(tabletEncounterPaused||camera.position.distanceTo(tablet.position)<19);continueJourney.dataset.visible=String(tabletEncounterPaused);(stoneHint.dataset.visible==='true'?stoneHint:document.querySelector('#evidence')).focus()}
-function continueFromTablet(){tabletReading=false;tabletEncounterPaused=false;tabletEncounterCompleted=true;tabletCard.style.display='none';stoneHint.dataset.visible='false';continueJourney.dataset.visible='false'}
-const shots=[{p:[0,10.2,101],t:[0,11,8],f:40,d:4.8,c:'A monumental city at dusk — held still like a painting.'},{p:[0,8.8,78],t:[0,11,5],f:36,d:4.6,c:'Torchlight, figures and glazed brick separate into depth.'},{p:[0,6.9,55],t:[0,10,2],f:33,d:4.8,c:'The gate grows from image into architecture.'},{p:[0,5.5,28],t:[0,7,-4],f:32,d:4.8,c:'Cross the threshold.'},{p:[2.2,4.7,-5],t:[-2,4.5,-28],f:38,d:4.5,c:'Beyond the gate, the processional world continues beyond the canvas.'},{p:[-3.5,5.8,-40],t:[-12,4.4,-60.5],f:34,d:5.4,c:'The tablet waits in the side court — encountered, not blocking the way.'},{p:[-7.4,5.3,-46],t:[-12,4.4,-60.5],f:38,d:4.7,c:'Marks pressed into clay become a way of holding the sky.'},{p:[0,70,250],t:[0,150,-120],f:72,d:6.6,c:'From clay to cosmos. The city rests beneath a wide, open sky.'},{p:[0,80,265],t:[0,155,-120],f:72,d:5.2,c:'MUL means “star”. Venus, Jupiter and Mars shine across an illustrative night sky.'},{p:[95,98,145],t:[0,4,-38],f:58,d:8,c:'The city below — courtyards, quiet streets and warm light beneath the stars.'}];
-function ease(t){return t<.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2}
-function clearInput(){drag=false;for(const key of Object.keys(keys))delete keys[key]}
-function home(){if(evidenceOn)setEvidence(false);sun.intensity=2.6;ambientSky.intensity=1.25;rim.intensity=.8;scene.fog.color.set(0x736255);skyDome.material.uniforms.horizon.value.set(0xbb8862);skyDome.material.uniforms.zenith.value.set(0x101e35);showConnect(false);state='idle';root.dataset.mode=state;clearInput();tourElapsed=0;tabletDismissed=false;tabletReading=false;tabletEncounterPaused=false;tabletEncounterCompleted=false;stoneHint.dataset.visible='false';continueJourney.dataset.visible='false';camera.position.copy(canonicalPos);setLens(40);camera.lookAt(canonicalTarget);modeLabel.textContent='CANONICAL TABLEAU';caption.textContent=shots[0].c;paths.forEach(p=>p.material.opacity=0);pathLabels.forEach(s=>s.material.opacity=0);threePathsLabel.material.opacity=0;skyLabels.forEach(s=>s.material.opacity=0);tabletCard.style.display='none';syncSky()}
-function freeMode(){const direction=camera.getWorldDirection(new THREE.Vector3());yaw=Math.atan2(direction.x,direction.z);pitch=Math.asin(THREE.MathUtils.clamp(direction.y,-1,1));state='free';root.dataset.mode=state;clearInput();tabletReading=false;tabletEncounterPaused=false;continueJourney.dataset.visible='false';modeLabel.textContent='FREE EXPLORE';caption.textContent='Drag to look. Use WASD / arrow keys or mobile controls to move.';tabletCard.style.display='none'}
-function startTour(){home();state='tour';root.dataset.mode=state;modeLabel.textContent='GUIDED JOURNEY';tour(0)}
-function tour(sec){let acc=0,i=0;for(;i<shots.length-1;i++){if(sec<acc+shots[i].d)break;acc+=shots[i].d}if(i>=shots.length-1&&sec>acc+shots[i].d){freeMode();showConnect();return}const A=shots[i],B=shots[Math.min(i+1,shots.length-1)],u=ease(Math.max(0,Math.min(1,(sec-acc)/A.d)));camera.position.lerpVectors(new THREE.Vector3(...A.p),new THREE.Vector3(...B.p),u);if(i===6)camera.position.y+=Math.sin(Math.PI*u)*60;camera.lookAt(new THREE.Vector3(...A.t).lerp(new THREE.Vector3(...B.t),u));setLens(THREE.MathUtils.lerp(A.f,B.f,u));caption.textContent=A.c;stoneHint.dataset.visible=String((i===5||i===6)&&!tabletReading&&!tabletEncounterCompleted);const reveal=Math.max(0,Math.min(1,(sec-28)/6));paths.forEach((p,n)=>p.material.opacity=evidenceOn?reveal*(.10+n*.035):0);pathLabels.forEach((s,n)=>s.material.opacity=evidenceOn?reveal*(.68+n*.1):0);threePathsLabel.material.opacity=evidenceOn?reveal*.75:0;skyLabels.forEach(s=>s.material.opacity=reveal);sun.intensity=THREE.MathUtils.lerp(2.6,.65,reveal);ambientSky.intensity=THREE.MathUtils.lerp(1.25,.95,reveal);rim.intensity=THREE.MathUtils.lerp(.8,1.1,reveal);scene.fog.color.set(0x736255).lerp(new THREE.Color(0x75666d),reveal);skyDome.material.uniforms.horizon.value.set(0xbb8862).lerp(new THREE.Color(0x75666d),reveal);skyDome.material.uniforms.zenith.value.set(0x101e35).lerp(new THREE.Color(0x030817),reveal);const glow=Math.max(0,Math.sin(Math.min(1,reveal)*Math.PI));vg.intensity=7+glow*2.6;venusTrail.forEach((b,idx)=>b.material.opacity=(0.02*idx)+glow*(0.01*idx));syncSky()}
-const evidenceMaterials={evidence:new THREE.MeshBasicMaterial({color:0x62d39a,transparent:true,opacity:.87}),imagined:new THREE.MeshBasicMaterial({color:0xa989e3,transparent:true,opacity:.87}),interpretive:new THREE.MeshBasicMaterial({color:0xe0b65e,transparent:true,opacity:.87})};
-function setEvidence(on){evidenceOn=on;document.querySelector('#evidence').setAttribute('aria-pressed',String(on));legend.style.display=on?'block':'none';tagged.forEach(o=>{if(!o.material)return;if(!orig.has(o))orig.set(o,o.material);o.material=on?(evidenceMaterials[o.userData.kind]||evidenceMaterials.interpretive):orig.get(o)})}
-function evidence(){setEvidence(!evidenceOn);if(evidenceOn)openStoneNote();else closeStoneNote()}
-document.querySelector('#templeView').onclick=()=>{home();camera.position.set(32,23,-76);camera.lookAt(new THREE.Vector3(0,9,-120));setLens(48);freeMode();modeLabel.textContent='TEMPLE · ARCHITECTURAL INTERPRETATION';caption.textContent='Masonry terraces, a stepped ascent and the sanctuary above. Drag to explore.'};
-document.querySelector('#wideSky').onclick=()=>{showConnect(false);tour(shots.slice(0,7).reduce((sum,shot)=>sum+shot.d,0));freeMode();root.dataset.mode='panorama';modeLabel.textContent='WIDE SKY · ILLUSTRATIVE PLANET POSITIONS';caption.textContent='MUL — “star” · Venus, Jupiter and Mars. Drag to look around.'};
-document.querySelector('#start').onclick=startTour;document.querySelector('#free').onclick=freeMode;document.querySelector('#home').onclick=home;document.querySelector('#evidence').onclick=evidence;document.querySelector('#closeTablet').onclick=closeStoneNote;stoneHint.onclick=openStoneNote;continueJourney.onclick=continueFromTablet;
-const signupWrap=document.querySelector('#evidenceSignupWrap'),signupForm=document.querySelector('#evidenceSignup'),signupEmail=document.querySelector('#evidenceEmail'),signupWebsite=document.querySelector('#evidenceWebsite'),signupSubmit=document.querySelector('#evidenceSubmit'),signupStatus=document.querySelector('#evidenceStatus');
-fetch('/api/evidence-updates').then(response=>response.ok?response.json():null).then(data=>{if(data?.configured)signupWrap.hidden=false;else signupStatus.textContent='Email updates are not available yet. All build notes remain public.'}).catch(()=>{signupStatus.textContent='Email updates are temporarily unavailable. All build notes remain public.'});
-signupForm.onsubmit=async event=>{event.preventDefault();if(!signupEmail.reportValidity())return;signupSubmit.disabled=true;signupSubmit.textContent='Sending…';signupStatus.textContent='';signupStatus.dataset.error='false';try{const response=await fetch('/api/evidence-updates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:signupEmail.value.trim(),website:signupWebsite.value})});if(!response.ok)throw new Error('Subscription failed');signupStatus.textContent='Check your email to confirm your subscription.';signupSubmit.textContent='Requested';signupEmail.disabled=true}catch(error){signupStatus.textContent='Could not subscribe. Please try again.';signupStatus.dataset.error='true';signupSubmit.disabled=false;signupSubmit.textContent='Subscribe'}};
-addEventListener('keydown',e=>{const key=e.key.toLowerCase();if(key==='escape'&&tabletReading){closeStoneNote();return}if(key==='tab'&&tabletReading){const items=[...tabletCard.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"])')].filter(el=>el.getClientRects().length);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}return}if(state==='free'&&!tabletReading&&connectPanel.hidden&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){e.preventDefault();keys[key]=1}});
-addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
-addEventListener('blur',clearInput);
-document.addEventListener('visibilitychange',()=>{clearInput();last=performance.now()});
-document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.onpointerdown=e=>{if(state!=='free')return;e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=1};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[k]=0});
-let pressX=0,pressY=0;renderer.domElement.onpointerdown=e=>{pressX=e.clientX;pressY=e.clientY;if(state!=='free'||tabletReading)return;drag=true;lx=e.clientX;ly=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)};
-renderer.domElement.onpointermove=e=>{if(!drag||state!=='free')return;yaw-=(e.clientX-lx)*.0042;pitch=Math.max(-1.48,Math.min(1.48,pitch-(e.clientY-ly)*.0042));lx=e.clientX;ly=e.clientY};
-renderer.domElement.onpointerup=e=>{drag=false;if(tabletReading||Math.hypot(e.clientX-pressX,e.clientY-pressY)>8)return;const rect=renderer.domElement.getBoundingClientRect();const pointer=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(pointer,camera);if(ray.intersectObject(stoneNote,false).length)openStoneNote()};
-renderer.domElement.onpointercancel=renderer.domElement.onlostpointercapture=()=>drag=false;
-function roam(dt){const f=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)),s=new THREE.Vector3(f.z,0,-f.x),v=14.4*dt;if(keys.w||keys.arrowup)camera.position.addScaledVector(f,v);if(keys.s||keys.arrowdown)camera.position.addScaledVector(f,-v);if(keys.a||keys.arrowleft)camera.position.addScaledVector(s,-v);if(keys.d||keys.arrowright)camera.position.addScaledVector(s,v);camera.position.y=Math.max(1.6,Math.min(100,camera.position.y));camera.position.x=Math.max(-100,Math.min(100,camera.position.x));camera.position.z=Math.max(-170,Math.min(320,camera.position.z));camera.lookAt(camera.position.clone().add(new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))))}
-let renderRequested=true;for(const event of ['pointerdown','pointermove','keydown','keyup','click','resize'])addEventListener(event,()=>{renderRequested=true});let lastRender=-Infinity;let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.04,(now-last)/1000));last=now;if(document.hidden)return;if(state==='tour'&&connectPanel.hidden&&!tabletReading&&!tabletEncounterPaused){const pauseAt=shots.slice(0,6).reduce((sum,shot)=>sum+shot.d,0);tourElapsed=Math.min(tourElapsed+dt,tabletEncounterCompleted?Infinity:pauseAt);tour(tourElapsed);if(!tabletEncounterCompleted&&tourElapsed>=pauseAt){tabletEncounterPaused=true;stoneHint.dataset.visible='true';continueJourney.dataset.visible='true';modeLabel.textContent='TABLET ENCOUNTER';caption.textContent='Read the note on the stone, then continue when you are ready.'}}if(state==='free'&&connectPanel.hidden&&!tabletReading)roam(dt);if(state==='free'&&!tabletReading)stoneHint.dataset.visible=String(camera.position.distanceTo(tablet.position)<19);const atmosphereTime=reducedMotion||softwareRendering?0:now/1000;plantWind.value=atmosphereTime;for(const lamp of windowLamps){const variation=1+.055*Math.sin(atmosphereTime*2.9+lamp.phase)+.025*Math.sin(atmosphereTime*6.7+lamp.phase*1.7);lamp.material.emissiveIntensity=lamp.level*variation;if(lamp.light)lamp.light.intensity=2.8*variation;}for(const item of livingFlames){const flicker=1+Math.sin(atmosphereTime*9+item.phase)*.09+Math.sin(atmosphereTime*17+item.phase)*.045;item.flame.scale.y=1.8*flicker;if(item.light){item.light.intensity=item.baseIntensity*flicker;item.light.position.x=item.origin.x+Math.sin(atmosphereTime*5.3+item.phase)*.014;item.light.position.y=item.origin.y+Math.sin(atmosphereTime*7.1+item.phase)*.022;item.light.position.z=item.origin.z+Math.sin(atmosphereTime*4.7+item.phase)*.011}}for(const person of livingPeople){person.clothing.scale.y=1+Math.sin(atmosphereTime*1.3+person.phase)*.002;person.head.rotation.y=Math.sin(atmosphereTime*.38+person.phase)*.045;person.group.rotation.y=person.turn+Math.sin(atmosphereTime*.45+person.phase)*.015}dust.rotation.y+=(reducedMotion||softwareRendering?0:dt)*.0007;starMaterial.uniforms.time.value+=reducedMotion||softwareRendering?0:dt;syncSky();if(!softwareRendering||((renderRequested||(state==='tour'&&!tabletEncounterPaused&&!tabletReading&&connectPanel.hidden)||(state==='free'&&Object.values(keys).some(Boolean)))&&now-lastRender>=1000/12)){renderer.render(scene,camera);lastRender=now;renderRequested=false}}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=root.clientWidth/root.clientHeight;setLens();renderer.setSize(root.clientWidth,root.clientHeight)});home();if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('scene')==='tablet'){state='tour';root.dataset.mode=state;tourElapsed=shots.slice(0,6).reduce((sum,shot)=>sum+shot.d,0);tour(tourElapsed);tabletEncounterPaused=true;stoneHint.dataset.visible='true';continueJourney.dataset.visible='true';modeLabel.textContent='TABLET ENCOUNTER';caption.textContent='Read the note on the stone, then continue when you are ready.'}
-</script>
-</body></html>
+<section id="info"><div class="eyebrow">THE SKY TABLET · BEHIND THE EXPERIENCE</div><h1>An ancient city. A sky full of questions.</h1><p>The cinematic views are modern artistic interpretations. Short pre-rendered sequences and still panoramas keep the journey accessible without a live 3D graphics engine. Swipe between viewpoints and follow the historical learning links to see what is known, inferred or imagined.</p><div class="cards"><div class="card"><b>Evidence-based</b>Mesopotamian monumental architecture, cuneiform culture, celestial observation and historical sky vocabulary.</div><div class="card"><b>Interpretive</b>The exact buildings, their appearance, the tablet encounter, lighting, figures and cinematic choreography.</div><div class="card"><b>Imagined extension</b>Transitions between locations and perspectives that surviving evidence does not establish.</div></div></section>
+<script src="/cinematic-experience.js" defer></script>
+</body>
+</html>

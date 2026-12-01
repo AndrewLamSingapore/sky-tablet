@@ -80,3 +80,9 @@ Repository advertising creative, generated through the bounded Higgsfield
 campaign (batch 2026-10-22, zero retries, under the US$0.03 cap):
 
 ![Sky Tablet campaign visual](docs/ads/ad-1600x900.png)
+
+## Cinematic experience standard
+
+[Shared Authority cinematic design standard](https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md) · [Cinematic showcase source](https://github.com/AndrewLamSingapore/authority-engine/blob/main/src/pages/CinematicShowcase.jsx).
+
+The [cinematic release](https://github.com/AndrewLamSingapore/sky-tablet/pull/34) replaces the public WebGL scene with pre-rendered media, prepared viewpoints, still fallbacks and touch navigation. Use the [interpretive sky artwork](sky-atmosphere.webp) as a reference; richer city, tablet and temple key art remains an opportunity. Label all artistic interpretations separately from historical evidence. Physical-device acceptance is separate from source and deployment checks.

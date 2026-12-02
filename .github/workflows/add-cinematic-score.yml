@@ -26,6 +26,9 @@ jobs:
           from pathlib import Path
           required = [
               Path('index.html'),
+              Path('heritage.html'),
+              Path('commerce.css'),
+              Path('legacy-scene.js'),
               Path('experience.html'),
               Path('cinematic-score.js'),
           ]
@@ -33,10 +36,10 @@ jobs:
           if missing:
               raise SystemExit(f"Missing required assets: {', '.join(missing)}")
 
-          index = Path('index.html').read_text(encoding='utf-8')
+          index = Path('heritage.html').read_text(encoding='utf-8')
           score = Path('cinematic-score.js').read_text(encoding='utf-8')
           if 'cinematic-score.js' not in index:
-              raise SystemExit('index.html does not load cinematic-score.js')
+              raise SystemExit('heritage.html does not load cinematic-score.js')
           if 'SkyTabletScore' not in index or 'SkyTabletScore' not in score:
               raise SystemExit('cinematic score controls are not wired')
           for contract in (

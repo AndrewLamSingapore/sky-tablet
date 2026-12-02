@@ -5,6 +5,7 @@ on:
       - main
       - genesis/evidence-intelligence-v2
       - genesis/cloud-governance-v5
+      - genesis/scientific-atlas-v6
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +19,7 @@ jobs:
           persist-credentials: false
       - name: Research regression tests
         run: |
-          for lab in evidence observatory api public operations atlas; do
+          for lab in evidence observatory api public operations atlas education; do
             python3 -m unittest discover -s "labs/$lab" -v || exit 1
           done
       - name: Recovery receipt

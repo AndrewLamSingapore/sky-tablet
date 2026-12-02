@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "mode": "development_preview",
+  "checkout_enabled": false,
+  "collections": [
+    "workspace",
+    "everyday-carry",
+    "discovery"
+  ],
+  "products": []
+}

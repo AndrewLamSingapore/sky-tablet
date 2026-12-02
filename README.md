@@ -8,7 +8,9 @@ Sky Tablet is being repositioned from cinematic storytelling to independent cura
 
 ## Editorial foundation
 
-The homepage, collections, selection standard and journal present the new identity without an approved catalogue or checkout. Original geometric SVG illustrations are concepts, not supplier photographs. Product sourcing and ORQEVIA integration remain parked.
+The homepage, collections, selection standard, journal, About and catalogue status present the new identity without an approved catalogue or checkout. Original geometric SVG illustrations are concepts, not supplier photographs. Product sourcing and ORQEVIA integration remain parked.
+
+See [brand and catalogue foundation](docs/BRAND-AND-CATALOGUE.md). The source-only catalogue is intentionally empty, with a fail-closed build check while sourcing is parked.
 
 ## Development
 

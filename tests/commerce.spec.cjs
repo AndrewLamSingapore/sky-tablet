@@ -50,3 +50,16 @@ test('public research centre links resolve and graph and Observatory are interac
   await expect(page.locator('#angles tr')).toHaveCount(3);
   expect(errors).toEqual([]);
 });
+
+test('V6 atlas preserves provenance and expanded graph is navigable',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/research/index.html');
+ await page.getByRole('link',{name:'Enter the Scientific Discovery Atlas'}).click();
+ await expect(page.getByRole('heading',{name:'Seven research programmes.'})).toBeVisible();
+ await expect(page.locator('article.panel')).toHaveCount(7);
+ await expect(page.getByRole('link',{name:'Read source',exact:true})).toHaveCount(6);
+ await page.getByRole('link',{name:'Explore the expanded knowledge graph'}).click();
+ await page.locator('#query').fill('A01-S');
+ await expect(page.locator('#matches')).toHaveText('1 matching records');
+ expect(errors).toEqual([]);
+});

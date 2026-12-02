@@ -8,6 +8,18 @@ One mission, three aligned wings: independent research, immersive educational ex
 
 Research begins with the exploratory Earth–pyramid calculator; Experience reuses the cinematic journey, Interpretation Lens, Base-60, Royal Game of Ur and source library. Commerce concepts are educational only and not purchasable. Generic retail remains preserved at [commerce archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202); original cinematic source remains at [cinematic archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
 
+## How it works — public engine and evidence
+
+**Project Genesis — evidence registry, scientific graph, Observatory, research API, cloud engineering, free learning and collections in qualification.**
+
+**Decision/data flow:** Public sources → SQLite constraints → typed graph and numerical models → generated HTML/JSON → learning and correction.
+
+**Inspect the implementation:** [Registry](labs/evidence/registry.py), [graph](labs/evidence/graph.py), [astronomy](labs/observatory/model.py), [API](labs/api/server.py), [recovery](labs/operations/operations.py), [atlas](labs/atlas/atlas.py), [education](labs/education/education.py), [public generator](labs/public/publish.py).
+
+**Reproduce and understand the limits:** Run `npm run check` and `npm run test:browser`. Candidate has 59 research tests; expanded graph 38 nodes and 32 edges. Fixed-star model is not historical reconstruction. No independent discoveries, Azure deployment, qualified products or verified live orchestration.
+
+[Public CI history](https://github.com/AndrewLamSingapore/sky-tablet/actions). Source, automated checks, live deployment and independent real-world outcomes are separate. Public source is inspectable; secrets, private records and authenticated runtime contents remain protected. AI-assisted development is not a claim of unaided authorship.
+
 ## Explore the public research and education programme
 
 The complete V1–V7 candidate contains the evidence registry, versioned scientific graph, Observatory, read-only research API, recovery/container exercises, seven-programme atlas and free learning edition. Start with the [readable Operation 43,200 edition and learning programme](docs/GENESIS-PUBLICATIONS-V7.md), [Scientific Discovery Atlas](docs/GENESIS-SCIENTIFIC-ATLAS-V6.md), [Cloud Engineering](docs/GENESIS-CLOUD-V5.md), [public research architecture](docs/GENESIS-PUBLIC-RESEARCH.md) and [Observatory methodology](docs/GENESIS-OBSERVATORY-V3.md). The original V4 API and V2 graph remain reproducible. Website routes are release candidates until deployment checks establish availability. No live ORQEVIA integration, peer-reviewed discoveries, completed new documentary or qualified physical products are claimed.

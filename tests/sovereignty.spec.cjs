@@ -36,7 +36,7 @@ test('learning, saved checklist and game remain usable with optional integration
 test('cinematic tablet and public notes survive unavailable signup and sovereign peers',async({page},testInfo)=>{
   const external=await isolate(page),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/?scene=tablet');
+  await page.goto('/heritage.html?scene=tablet');
   const scene=page.frameLocator('#experience');
   await expect(scene.locator('#mode')).toHaveText('TABLET ENCOUNTER',{timeout:45000});
   await expect(scene.locator('.scene[data-view="tablet"]')).toHaveClass(/active/);

@@ -13,7 +13,7 @@ test('public notes and learning pages work independently from the cinematic play
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/notes.html?from=tablet#001');
   await expect(page.locator('#article-body h1')).toBeVisible();
-  await expect(page.locator('#return-to-scene')).toHaveAttribute('href','/?scene=tablet');
+  await expect(page.locator('#return-to-scene')).toHaveAttribute('href','/heritage.html?scene=tablet');
   await page.goto('/interpretation-lens.html');
   await page.getByRole('link',{name:'Read the mathematics article →'}).click();
   await expect(page.locator('h1')).toContainText('Base-60');
@@ -24,7 +24,7 @@ test('public notes and learning pages work independently from the cinematic play
 test('cinematic tablet encounter works on desktop and mobile without a graphics engine',async({page})=>{
   const errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(r.url().includes('jsdelivr'))external.push(r.url())});
-  await page.goto('/?scene=tablet');
+  await page.goto('/heritage.html?scene=tablet');
   const scene=page.frameLocator('#experience');
   await expect(scene.locator('.scene[data-view="tablet"]')).toHaveClass(/active/);
   await expect(scene.locator('#mode')).toHaveText('TABLET ENCOUNTER');
@@ -39,7 +39,7 @@ test('cinematic tablet encounter works on desktop and mobile without a graphics 
 
 test('cinematic scenes change from touch-like swipe and keyboard exploration',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/heritage.html');
   const scene=page.frameLocator('#experience');
   await scene.locator('#free').click();
   await expect(scene.locator('#world')).toHaveAttribute('data-mode','explore');
@@ -59,7 +59,7 @@ test('cinematic scenes change from touch-like swipe and keyboard exploration',as
 
 test('the top labels and sound control do not overlap on narrow screens',async({page},testInfo)=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
+  await page.goto('/heritage.html');
   const scene=page.frameLocator('#experience');
   const label=await scene.locator('#brand').boundingBox();
   const sound=await page.locator('#skySound').boundingBox();

@@ -2,16 +2,16 @@
 
 **The archaeology of civilisation. The architecture of reality.**
 
-Independent research into ancient knowledge, astronomy, prehistoric civilisation and the mathematical foundations of reality. This is a development candidate, not a verified scientific discovery or live deployment.
+One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified site is a development candidate, not a verified production release or trading store.
 
-[Research charter](docs/PROJECT-GENESIS.md) · [Sky Tablet](https://sky-tablet.vercel.app/) · [Cinematic heritage](https://sky-tablet.vercel.app/heritage.html)
+[Research charter](docs/PROJECT-GENESIS.md) · [Evolution and evaluation](docs/GENESIS-EVOLUTION.md) · [Sky Tablet](https://sky-tablet.vercel.app/) · [Original cinematic journey](https://sky-tablet.vercel.app/heritage.html)
 
-Commerce is retired as legacy by owner direction on 2 December 2026. Preserve its source and decision record in Git history and [commerce pivot record](docs/COMMERCE-PIVOT.md). Do not resume sourcing or checkout. Historical cinematic source remains in [the preservation branch](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
+Research begins with the exploratory Earth–pyramid calculator; Experience reuses the cinematic journey, Interpretation Lens, Base-60, Royal Game of Ur and source library. Commerce concepts are educational only and not purchasable. Generic retail remains preserved at [commerce archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202); original cinematic source remains at [cinematic archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
 
 ## Development
 
 `npm ci` · `npm run check` · `npm run test:browser` · `npm run serve`
 
-The candidate includes a static research landing and exploratory dimension calculator. No AI service, source ingestion, knowledge graph, or verified scientific results are claimed.
+No active AI service, automated source ingestion, scientific knowledge graph, commercial fulfilment or verified scientific discoveries are claimed. ORQEVIA is the active orchestration system, replacing the retired JARVIS PRIME. No live ORQEVIA integration is implemented here.
 
-Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment and scientific acceptance are distinct.
+Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment, research findings and commercial acceptance are distinct.

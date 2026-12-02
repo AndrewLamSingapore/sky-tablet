@@ -1,3 +1,5 @@
+> **Historical record — generic commerce was superseded.** The later unified Genesis direction restores mission-aligned commerce as a qualification-stage wing, not an active trading store. See [Project Genesis](PROJECT-GENESIS.md), [evaluation](GENESIS-EVOLUTION.md) and [preserved source](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202).
+
 # Sky Tablet commerce pivot — 2 December 2026
 
 Decision: pivot to curated commerce; retain dropshipping as one potential fulfilment method. The original cinematic experience becomes heritage. ORQEVIA integration is explicitly parked. No private systems, new paid services or commercial transactions are authorized by this release.

@@ -9,12 +9,12 @@ port="$(docker port "$cid" 8765/tcp | sed -n 's/^127\.0\.0\.1://p')"
 [[ "$port" =~ ^[0-9]+$ ]]
 base="http://127.0.0.1:$port"
 for i in $(seq 1 30); do
-  if curl --fail --silent --max-time 2 "$base/health" >/dev/null; then break; fi
+  if curl -H 'Host: localhost:8765' --fail --silent --max-time 2 "$base/health" >/dev/null; then break; fi
   sleep 1
 done
-curl --fail --silent --max-time 5 "$base/health" | python3 -c 'import json,sys; assert json.load(sys.stdin)["status"]=="ok"'
-curl --fail --silent --max-time 5 "$base/v1/graph" | python3 -c 'import json,sys; g=json.load(sys.stdin); assert len(g["nodes"])==20 and len(g["edges"])==14'
-[[ "$(curl --silent --max-time 5 -o /dev/null -w '%{http_code}' -X POST "$base/v1/claims")" == "405" ]]
+curl -H 'Host: localhost:8765' --fail --silent --max-time 5 "$base/health" | python3 -c 'import json,sys; assert json.load(sys.stdin)["status"]=="ok"'
+curl -H 'Host: localhost:8765' --fail --silent --max-time 5 "$base/v1/graph" | python3 -c 'import json,sys; g=json.load(sys.stdin); assert len(g["nodes"])==20 and len(g["edges"])==14'
+[[ "$(curl -H 'Host: localhost:8765' --silent --max-time 5 -o /dev/null -w '%{http_code}' -X POST "$base/v1/claims")" == "405" ]]
 [[ "$(docker inspect --format '{{.Config.User}}' "$cid")" == "65532:65532" ]]
 [[ "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$cid")" == "true" ]]
 echo 'PASS: container health, graph, write rejection, non-root identity, read-only root'

@@ -1,4 +1,4 @@
-> **Historical record — superseded by the owner-directed Project Genesis pivot on 2 December 2026. Commerce is retired, not merely paused.** See [Project Genesis](PROJECT-GENESIS.md) and the [preserved commerce source](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202).
+> **Historical record — generic commerce was superseded.** The later unified Genesis direction restores mission-aligned commerce as a qualification-stage wing, not an active trading store. See [Project Genesis](PROJECT-GENESIS.md), [evaluation](GENESIS-EVOLUTION.md) and [preserved source](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202).
 
 # Sky Tablet commerce pivot — 2 December 2026
 

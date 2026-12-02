@@ -1,10 +1,10 @@
 import { cp, mkdir, copyFile, rm, readFile, writeFile, stat } from 'node:fs/promises';
-const pages = ['babylon-film.html', 'index.html', 'experience.html', 'interpretation-lens.html', 'base-60.html', 'royal-game-of-ur.html', 'sources.html', 'notes.html', 'scored-shell.html'];
+const pages = ['babylon-film.html', 'index.html', 'heritage.html', 'experience.html', 'interpretation-lens.html', 'base-60.html', 'royal-game-of-ur.html', 'sources.html', 'notes.html', 'scored-shell.html'];
 await rm('public', {recursive:true, force:true});
 await mkdir('public', {recursive:true});
-for (const file of [...pages, 'cinematic-experience.js', 'cinematic-score.js', 'cinematic-score-loader.js', 'authority-family.css', 'editorial.css', 'robots.txt', 'sitemap.xml', 'sky-atmosphere.webp']) await copyFile(file, `public/${file}`);
+for (const file of [...pages, 'commerce.css', 'legacy-scene.js', 'cinematic-experience.js', 'cinematic-score.js', 'cinematic-score-loader.js', 'authority-family.css', 'editorial.css', 'robots.txt', 'sitemap.xml', 'sky-atmosphere.webp']) await copyFile(file, `public/${file}`);
 await cp('assets', 'public/assets', {recursive:true});
-console.log('Built static cinematic site with pre-rendered scenes and no WebGL dependency.');
+console.log('Built Sky Tablet discovery preview and preserved cinematic heritage.');
 
 // Master illustrations are an atomic asset pack. Existing media stays usable when absent.
 const masterNames = ['gate', 'gardens', 'temple', 'sky'];

@@ -1,74 +1,11 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>The Sky Tablet — An Ancient City, An Open Sky</title>
-  <meta name="description" content="Enter a cinematic, touch-friendly interpretation of Mesopotamia. Explore ancient architecture, clay tablets, astronomy and the evidence behind the imagery.">
-  <meta property="og:title" content="The Sky Tablet — An Ancient City, An Open Sky">
-  <meta property="og:description" content="Explore cinematic scenes, clay tablets and the night sky across phones, tablets and computers.">
-  <meta property="og:image" content="https://sky-tablet.vercel.app/sky-atmosphere.webp">
-  <meta property="og:url" content="https://sky-tablet.vercel.app/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="The Sky Tablet">
-  <meta name="twitter:title" content="The Sky Tablet — An Ancient City, An Open Sky">
-  <meta name="twitter:description" content="Explore cinematic scenes inspired by ancient Mesopotamia, clay tablets and the open night sky.">
-  <meta name="twitter:image" content="https://sky-tablet.vercel.app/sky-atmosphere.webp">
-  <link rel="canonical" href="https://sky-tablet.vercel.app/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://sky-tablet.vercel.app/","name":"The Sky Tablet","description":"Enter ancient Mesopotamia. Explore clay tablets and the night sky, then connect with creator Andrew Lam about research, technology and collaboration.","author":{"@type":"Person","name":"Andrew Lam","url":"https://github.com/AndrewLamSingapore"}}</script>
-  <style>
-    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08101b}
-    .sky-introduction{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-    iframe{display:block;border:0;width:100%;height:100%;background:#08101b}
-    #skySound{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));min-height:44px;border:1px solid #f0ca78aa;border-radius:999px;padding:10px 15px;background:#07111de8;color:#fff;font:700 14px/1 system-ui,sans-serif;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(9px);box-shadow:0 8px 30px #0008}
-    #skySound[aria-pressed="true"]{background:#9a6a2e;color:#fff4d8}
-    #skySound[data-state="blocked"],#skySound[data-state="unavailable"]{border-color:#ff9d9d;color:#ffd0d0}
-    #skySoundStatus{position:fixed;z-index:20;top:66px;right:14px;max-width:min(25rem,calc(100vw - 28px));padding:8px 10px;border-radius:8px;background:#421313ed;color:#ffe0e0;font:600 14px/1.35 system-ui,sans-serif}
-    #skySoundStatus:not([data-error="true"]){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:700px){
-      #skySound{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:40px;padding:9px 10px;font-size:11px;letter-spacing:.04em}
-      #skySoundStatus{top:58px;right:12px;font-size:12px}
-    }
-  </style>
-  <link rel="stylesheet" href="/authority-family.css?v=1">
-  <script src="/cinematic-score.js"></script>
-<meta property="og:image:alt" content="An atmospheric interpretation of an ancient city beneath the night sky">
-<meta name="twitter:image:alt" content="An atmospheric interpretation of an ancient city beneath the night sky">
-</head>
-<body>
-  <main class="sky-introduction"><h1>The Sky Tablet: an ancient city, an open sky.</h1><p>A cinematic interpretation of Mesopotamia, cuneiform and ancient astronomy by Andrew Lam. Historical references and artistic interpretation remain distinct. No WebGL required.</p><a href="/notes.html">Read the build notes</a> · <a href="/sources.html">Explore the historical sources</a></main>
-  <button id="skySound" type="button" aria-pressed="false" data-state="ready">SOUND READY</button>
-  <p id="skySoundStatus" role="status" aria-live="polite">Cinematic score is ready to play.</p>
-  <iframe id="experience" src="/experience.html" title="The Sky Tablet cinematic experience" allow="autoplay"></iframe>
-  <script>
-    const frame = document.querySelector('#experience');
-    if (new URLSearchParams(location.search).get('scene') === 'tablet') frame.src = '/experience.html?scene=tablet';
-    const sound = document.querySelector('#skySound');
-    const status = document.querySelector('#skySoundStatus');
-    const startScore = () => window.SkyTabletScore?.start();
-    const stopScore = () => window.SkyTabletScore?.stop();
-
-    sound.addEventListener('click', () => {
-      if (sound.getAttribute('aria-pressed') === 'true') stopScore();
-      else startScore();
-    });
-    window.addEventListener('sky-tablet:audio-state', event => {
-      const { state, message } = event.detail;
-      sound.dataset.state = state;
-      sound.setAttribute('aria-pressed', String(state === 'playing'));
-      sound.textContent = state === 'playing' ? 'SOUND PLAYING' : state === 'ready' ? 'SOUND READY' : 'SOUND BLOCKED — RETRY';
-      status.textContent = message;
-      status.dataset.error = String(state === 'blocked' || state === 'unavailable');
-    });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopScore(); });
-    frame.addEventListener('load', () => {
-      const documentInFrame = frame.contentDocument;
-      if (!documentInFrame) return;
-      documentInFrame.querySelector('#start')?.addEventListener('click', startScore, { capture: true });
-      documentInFrame.querySelector('#free')?.addEventListener('click', stopScore);
-      documentInFrame.querySelector('#home')?.addEventListener('click', stopScore);
-    });
-  </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Tablet — The art of choosing well</title>
+<meta name="description" content="Sky Tablet is developing a curated discovery and commerce experience for thoughtful everyday objects. Explore the direction and our selection standard.">
+<meta property="og:title" content="Sky Tablet — The art of choosing well"><meta property="og:description" content="Curated commerce in development. Thoughtful design, practical function and transparent selection."><meta property="og:url" content="https://sky-tablet.vercel.app/"><meta property="og:type" content="website"><link rel="canonical" href="https://sky-tablet.vercel.app/"><link rel="stylesheet" href="/commerce.css"><script src="/legacy-scene.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="brand" href="/">SKY TABLET<span>THE ART OF CHOOSING WELL</span></a><nav aria-label="Main"><a href="#collections">Collections</a><a href="#standard">Our standard</a><a href="/heritage.html">Heritage</a></nav></header>
+<main id="main" class="shell"><section class="hero"><div><p class="eyebrow">INDEPENDENT DISCOVERY · IN DEVELOPMENT</p><h1>Less noise.<br>Better objects.</h1><p class="intro">A considered approach to everyday living. We are building a curated destination for useful design, practical essentials and objects that inspire curiosity.</p><a class="primary" href="#collections">Explore our direction</a><p class="status">Preview only · Products are not yet available for purchase.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 360 360"><circle cx="180" cy="180" r="118" fill="none" stroke="#8e9683"/><circle cx="180" cy="180" r="83" fill="none" stroke="#8e9683"/><path d="M76 245 182 55l106 190z" fill="#a0a78f" opacity=".65"/><rect x="108" y="151" width="144" height="144" rx="8" transform="rotate(-18 180 223)" fill="#d1b38e" opacity=".9"/><circle cx="180" cy="180" r="48" fill="#343d34"/></svg><span>FORM / FUNCTION / DISCOVERY</span></div></section>
+<section id="collections"><p class="eyebrow">THE FIRST EDITS</p><h2>Three directions. One standard.</h2><div class="collections"><article><span>01 / RESEARCH</span><h3>Workspace</h3><p>Thoughtful desk accessories, organisation and passive device supports.</p></article><article><span>02 / RESEARCH</span><h3>Everyday Carry</h3><p>Practical organisers and compact essentials for work and travel.</p></article><article><span>03 / RESEARCH</span><h3>Discovery</h3><p>Curious objects at the intersection of design, science and craft.</p></article></div><p class="status">These are research categories, not approved listings. No suppliers, prices or delivery promises have been verified.</p></section>
+<section id="standard" class="standard"><div><p class="eyebrow">THE SELECTION STANDARD</p><h2>Every object needs a reason to belong.</h2><p>We intend to evaluate usefulness, construction, design, value and delivery reliability. Safety, lawful sourcing and accurate product information are required before a listing can go live.</p></div><ol><li>Discover and compare</li><li>Obtain evidence and inspect samples</li><li>Validate delivered cost and fulfilment</li><li>Publish only qualified products</li></ol></section>
+<section class="heritage"><img src="/sky-atmosphere.webp" alt="Artistic interpretation of an ancient city under a star-filled sky" loading="lazy"><div><p class="eyebrow">OUR ORIGINS</p><h2>Where curiosity began.</h2><p>The original Sky Tablet cinematic and historical learning experience remains available as our heritage project. Artistic interpretation is not archaeological evidence.</p><a href="/heritage.html">Explore the heritage experience →</a></div></section>
+</main><footer class="shell foot"><span>Sky Tablet · Commerce in development</span><a href="https://github.com/AndrewLamSingapore/sky-tablet">Source &amp; development</a><a href="https://authority-engine-app.vercel.app/contact?source=sky-tablet&amp;intent=collaboration">Discuss a collaboration</a></footer></body></html>

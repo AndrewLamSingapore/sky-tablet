@@ -253,7 +253,7 @@ More of these as the build continues. If you want the next one when it's up, the
 <div class="reader-glow" id="glow"></div>
 
 <div class="wrap">
-  <nav aria-label="Sky Tablet"><a class="back" id="return-to-scene" href="/" style="display:inline-block;text-decoration:none">← Return to Sky Tablet</a></nav>
+  <nav aria-label="Sky Tablet"><a class="back" id="return-to-scene" href="/heritage.html" style="display:inline-block;text-decoration:none">← Return to Sky Tablet</a></nav>
   <p class="page-sub">The current public journey uses pre-rendered cinematic scenes rather than a live 3D engine. These dated build notes document the earlier prototype and retain their original wording. The feature is now called Interpretation Lens (formerly Evidence Lens).</p>
   <div id="list-view" class="list">
     <h1 class="page-title">Notes from the build</h1>
@@ -269,7 +269,7 @@ More of these as the build continues. If you want the next one when it's up, the
 
 <script>
   if (new URLSearchParams(location.search).get('from') === 'tablet') {
-    document.getElementById('return-to-scene').href = '/?scene=tablet';
+    document.getElementById('return-to-scene').href = '/heritage.html?scene=tablet';
     document.getElementById('return-to-scene').textContent = '← Return to the stone tablet';
   }
   function renderInline(text){

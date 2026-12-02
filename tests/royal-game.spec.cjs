@@ -38,7 +38,7 @@ test('stone tablet link and return path are present', async ({ page }) => {
   const html=fs.readFileSync(path.join(__dirname,'..','experience.html'),'utf8');
   expect(html).toContain('href="/royal-game-of-ur.html"');
   await page.goto(gameUrl);
-  await expect(page.getByRole('link',{name:/Return to Sky Tablet/})).toHaveAttribute('href','/?scene=tablet');
+  await expect(page.getByRole('link',{name:/Return to Sky Tablet/})).toHaveAttribute('href','/heritage.html?scene=tablet');
 });
 
 test('full deterministic game completes with seven pieces', async ({page})=>{

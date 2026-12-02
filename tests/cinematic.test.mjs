@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('../experience.html', import.meta.url), 'utf8');
 const script = readFileSync(new URL('../cinematic-experience.js', import.meta.url), 'utf8');
-const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../heritage.html', import.meta.url), 'utf8');
 
 test('public experience has no WebGL, Three.js or canvas rendering path', () => {
   assert.doesNotMatch(html + script, /THREE\.|new WebGLRenderer|<canvas\b|\/vendor\/three/);

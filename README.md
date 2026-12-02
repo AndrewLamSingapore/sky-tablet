@@ -1,17 +1,17 @@
-# Sky Tablet
+# Sky Tablet — Project Genesis
 
-**The art of choosing well.**
+**The archaeology of civilisation. The architecture of reality.**
 
-Sky Tablet is being repositioned from cinematic storytelling to independent curated product discovery and commerce. The public candidate is a development preview, not a trading store. No products, suppliers, payment or shipping arrangements have been qualified.
+Independent research into ancient knowledge, astronomy, prehistoric civilisation and the mathematical foundations of reality. This is a development candidate, not a verified scientific discovery or live deployment.
 
-[Visit Sky Tablet](https://sky-tablet.vercel.app/) · [Original heritage experience](https://sky-tablet.vercel.app/heritage.html) (after candidate deployment) · [Selection and launch gates](docs/COMMERCE-PIVOT.md)
+[Research charter](docs/PROJECT-GENESIS.md) · [Sky Tablet](https://sky-tablet.vercel.app/) · [Cinematic heritage](https://sky-tablet.vercel.app/heritage.html)
+
+Commerce is retired as legacy by owner direction on 2 December 2026. Preserve its source and decision record in Git history and [commerce pivot record](docs/COMMERCE-PIVOT.md). Do not resume sourcing or checkout. Historical cinematic source remains in [the preservation branch](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
 
 ## Development
 
-Initial research collections: Workspace, Everyday Carry and Discovery. The first release preserves all historical routes and keeps checkout disabled. No external AI integration is in scope.
-
 `npm ci` · `npm run check` · `npm run test:browser` · `npm run serve`
 
-Historical cinematic source and provenance are retained at [the pre-pivot revision](https://github.com/AndrewLamSingapore/sky-tablet/tree/85fb8ec39aee5b8b036665dc1a6214cfbaaacfff) and in [the preservation branch](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202). The earlier README is retained in [docs/history/CINEMATIC-README.md](docs/history/CINEMATIC-README.md).
+The candidate includes a static research landing and exploratory dimension calculator. No AI service, source ingestion, knowledge graph, or verified scientific results are claimed.
 
-Current portfolio references remain unchanged: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment and commercial acceptance are distinct.
+Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment and scientific acceptance are distinct.

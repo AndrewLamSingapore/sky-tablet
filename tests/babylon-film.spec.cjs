@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 test('Babylon previews stay opt-in, readable and return to the journey',async({page})=>{
  await page.goto('/babylon-film.html');
  await expect(page.getByRole('heading',{name:'Babylon, imagined in motion.'})).toBeVisible();
- await expect(page.getByRole('link',{name:'← Return to the interactive Sky Tablet'})).toHaveAttribute('href','/');
+ await expect(page.getByRole('link',{name:'← Return to the interactive Sky Tablet'})).toHaveAttribute('href','/heritage.html');
  const videos=page.locator('video');
  expect(await videos.count()).toBeGreaterThan(0);
  for(const video of await videos.all()){

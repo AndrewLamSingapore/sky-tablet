@@ -63,3 +63,24 @@ test('V6 atlas preserves provenance and expanded graph is navigable',async({page
  await expect(page.locator('#matches')).toHaveText('1 matching records');
  expect(errors).toEqual([]);
 });
+
+test('V7 learning edition and course are public and non-transactional',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');
+ await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Publications',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Operation 43,200',exact:true})).toBeVisible();
+ await expect(page.getByText('43,390.799',{exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Take the learning course'}).click();
+ await expect(page.locator('fieldset')).toHaveCount(6);
+ for(const [i,v] of [1,0,1,2,0,1].entries()) await page.locator('input[name="q'+i+'"][value="'+v+'"]').check();
+ await page.getByRole('button',{name:'Check answers'}).click();
+ await expect(page.locator('#score')).toContainText('6 / 6 correct');
+ await page.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(page.locator('#score')).toHaveText('');
+ await page.goto('/research/documentary.html');
+ await expect(page.getByText(/not a completed film/)).toBeVisible();
+ await page.goto('/research/collections.html');
+ await expect(page.getByText(/No checkout, price/)).toBeVisible();
+ await expect(page.getByRole('button',{name:/buy|checkout|preorder/i})).toHaveCount(0);
+ expect(errors).toEqual([]);
+});

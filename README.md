@@ -18,3 +18,13 @@ Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/
 
 ## Cloud Engineering Lab
 [Practical cloud and DevOps learning](docs/CLOUD-ENGINEERING-LAB.md) connects Linux, Python, Shell, Git, Azure and infrastructure automation to Genesis. Start locally with `python3 labs/cloud/pyramid_lab.py` and `python3 -m unittest discover -s labs/cloud -p 'test_*.py'`. This is a learning track, not a new cloud deployment or certification claim.
+
+<!-- portfolio-cinematic-alignment-20261202 -->
+## The wider journey — from experience to possibility
+
+Project Genesis: research, cinematic education, mission-aligned collections in qualification and applied cloud engineering. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
+
+[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
+
+Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
+<!-- /portfolio-cinematic-alignment-20261202 -->

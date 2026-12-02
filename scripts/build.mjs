@@ -1,4 +1,5 @@
 import { cp, mkdir, copyFile, rm, readFile, writeFile, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 const pages = ['babylon-film.html', 'index.html', 'heritage.html', 'experience.html', 'interpretation-lens.html', 'base-60.html', 'royal-game-of-ur.html', 'sources.html', 'notes.html', 'scored-shell.html'];
 await rm('public', {recursive:true, force:true});
 await mkdir('public', {recursive:true});
@@ -33,3 +34,7 @@ if (masterStatus.every(Boolean)) {
 } else {
   console.log('Master artwork pack not present; using verified existing stills.');
 }
+
+// Fail closed if the public research pages cannot be generated from their versioned sources.
+execFileSync('python3', ['labs/public/publish.py','public'], {stdio:'inherit',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
+console.log('Built public Genesis research centre, interactive labs and read-only JSON snapshots.');

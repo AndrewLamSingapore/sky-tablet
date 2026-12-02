@@ -24,3 +24,6 @@ Every claim record must carry a stable ID, exact claim, source URL or bibliograp
 5. Preserve historical routes and security policy. Publish via existing repository checks. Source, CI, deployment, scholarly and commercial acceptance are independent; do not update portfolio runtime claims without observed evidence.
 
 See [full evaluation and evolution](GENESIS-EVOLUTION.md) and [historical commerce pivot](COMMERCE-PIVOT.md).
+
+## Cloud Engineering Lab
+A cross-cutting practical learning track for Linux, Python, shell, Git, DevOps, Azure fundamentals and administration, infrastructure automation and security. Apply coursework to local research and engineering exercises. Azure is a learning reference, not a migration decision. Preserve existing hosting, release freeze, data boundaries and zero unapproved spend. See [Cloud Engineering Lab](CLOUD-ENGINEERING-LAB.md).

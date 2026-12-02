@@ -2,9 +2,13 @@
 
 **The art of choosing well.**
 
-Sky Tablet is being repositioned from cinematic storytelling to independent curated product discovery and commerce. The public candidate is a development preview, not a trading store. No products, suppliers, payment or shipping arrangements have been qualified.
+Sky Tablet is being repositioned from cinematic storytelling to independent curated product discovery and commerce. The public website is a development preview, not a trading store. No products, suppliers, payment or shipping arrangements have been qualified.
 
-[Visit Sky Tablet](https://sky-tablet.vercel.app/) · [Original heritage experience](https://sky-tablet.vercel.app/heritage.html) (after candidate deployment) · [Selection and launch gates](docs/COMMERCE-PIVOT.md)
+[Visit Sky Tablet](https://sky-tablet.vercel.app/) · [Original heritage experience](https://sky-tablet.vercel.app/heritage.html) · [Selection and launch gates](docs/COMMERCE-PIVOT.md)
+
+## Editorial foundation
+
+The homepage, collections, selection standard and journal present the new identity without an approved catalogue or checkout. Original geometric SVG illustrations are concepts, not supplier photographs. Product sourcing and ORQEVIA integration remain parked.
 
 ## Development
 

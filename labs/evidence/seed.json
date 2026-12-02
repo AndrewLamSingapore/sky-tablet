@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "source": [
+    {
+      "id": "S01",
+      "title": "Fixing Figure 59: The Great Pyramid Models the Earth — Doug Keenan (2016)",
+      "url": "https://grahamhancock.com/keenand1/",
+      "kind": "guest commentary",
+      "scope": "Article read; not Hancock's own text; referenced book figure not directly inspected"
+    },
+    {
+      "id": "S02",
+      "title": "The Great Pyramid — Egyptian Ministry of Tourism and Antiquities",
+      "url": "https://egymonuments.gov.eg/monuments/the-great-pyramid/",
+      "kind": "institutional summary",
+      "scope": "Public monument summary; not an original survey"
+    },
+    {
+      "id": "S03",
+      "title": "Earth Fact Sheet — NASA NSSDC",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "kind": "reference data",
+      "scope": "Indexed fact sheet values; direct URL redirected during review; original table requires recheck"
+    },
+    {
+      "id": "S04",
+      "title": "Great Pyramid of Giza — Google Arts & Culture",
+      "url": "https://artsandculture.google.com/entity/m036mk?hl=en",
+      "kind": "secondary summary",
+      "scope": "Indexed summary; original survey not inspected"
+    },
+    {
+      "id": "S05",
+      "title": "Christopher Bartlett, The Design of The Great Pyramid of Khufu (2014)",
+      "url": "https://doi.org/10.1007/s00004-014-0193-9",
+      "kind": "scholarly article",
+      "scope": "Abstract and accessible notes inspected; full text not reviewed"
+    }
+  ],
+  "claim": [
+    {
+      "id": "C01",
+      "statement": "Keenan proposes that multiplying pyramid height and base perimeter by 43,200 approximates Earth dimensions, and interprets the design as intentional.",
+      "source_id": "S01",
+      "locator": "Discussion of Figure 59, 27 September 2016",
+      "evidence_type": "attributed hypothesis",
+      "uncertainty": "Author's argument, not proof; book edition and page still to verify.",
+      "review": "source attribution checked"
+    },
+    {
+      "id": "C02",
+      "statement": "Egypt's antiquities ministry gives an original height of 146.5 metres and identifies the monument as Khufu's tomb.",
+      "source_id": "S02",
+      "locator": "Monument summary",
+      "evidence_type": "reported measurement and context",
+      "uncertainty": "Rounded reconstructed height; survey uncertainty unavailable in summary.",
+      "review": "indexed source checked"
+    },
+    {
+      "id": "C03",
+      "statement": "NASA's indexed Earth reference lists polar radius 6356.752 km and equatorial radius 6378.137 km.",
+      "source_id": "S03",
+      "locator": "Bulk parameters",
+      "evidence_type": "reported reference values",
+      "uncertainty": "Reference ellipsoid values, not an ancient measurement; direct source recheck needed.",
+      "review": "provisional indexed values"
+    },
+    {
+      "id": "C04",
+      "statement": "A secondary summary gives the approximate original square base side as 230.3 metres.",
+      "source_id": "S04",
+      "locator": "Monument description",
+      "evidence_type": "reported measurement",
+      "uncertainty": "Rounded side length; original four-side survey and uncertainty needed.",
+      "review": "indexed source checked"
+    },
+    {
+      "id": "C05",
+      "statement": "Bartlett proposes an Egyptian human-proportion explanation for the pyramid's design and discusses competing geometric interpretations.",
+      "source_id": "S05",
+      "locator": "Abstract and public notes; 2014, pp. 299–311",
+      "evidence_type": "scholarly interpretation",
+      "uncertainty": "Alternative hypothesis, not definitive ancient intent; full text not reviewed.",
+      "review": "abstract checked"
+    }
+  ],
+  "hypothesis": [
+    {
+      "id": "H01",
+      "statement": "The builders intentionally encoded Earth's dimensions using 43,200.",
+      "test": "Seek independently dated contemporary evidence for the scale and target quantities; test predictions fixed before examining new monuments.",
+      "status": "Unresolved; numerical match alone insufficient"
+    },
+    {
+      "id": "H02",
+      "statement": "The design reflects Egyptian architectural proportions or construction practice rather than Earth encoding.",
+      "test": "Compare documented cubit and slope conventions and contemporary pyramid dimensions using a fixed protocol.",
+      "status": "Unresolved; alternative explanations available"
+    },
+    {
+      "id": "H03",
+      "statement": "The resemblance is a consequence of selecting the scale, monument, metrics or tolerances after inspecting the data.",
+      "test": "Define a comparator population, allowed scales and metrics before analysis; use an explicit multiple-comparison-aware null model.",
+      "status": "Unresolved; no calibrated probability or null test yet"
+    }
+  ],
+  "relation": [
+    {
+      "claim_id": "C01",
+      "hypothesis_id": "H01",
+      "role": "motivates",
+      "note": "Records a proposed interpretation, not independent confirmation."
+    },
+    {
+      "claim_id": "C02",
+      "hypothesis_id": "H01",
+      "role": "context",
+      "note": "Rounded height input, not a statement of intent."
+    },
+    {
+      "claim_id": "C03",
+      "hypothesis_id": "H01",
+      "role": "context",
+      "note": "Modern reference quantities."
+    },
+    {
+      "claim_id": "C04",
+      "hypothesis_id": "H01",
+      "role": "context",
+      "note": "Rounded base input."
+    },
+    {
+      "claim_id": "C05",
+      "hypothesis_id": "H02",
+      "role": "alternative",
+      "note": "A distinct scholarly design explanation."
+    },
+    {
+      "claim_id": "C01",
+      "hypothesis_id": "H03",
+      "role": "limitation",
+      "note": "The scale is already selected; this is exploratory, not preregistered."
+    }
+  ]
+}

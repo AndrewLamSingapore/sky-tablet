@@ -1,3 +1,5 @@
+> **Historical record — superseded by the owner-directed Project Genesis pivot on 2 December 2026. Commerce is retired, not merely paused.** See [Project Genesis](PROJECT-GENESIS.md) and the [preserved commerce source](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202).
+
 # Sky Tablet commerce pivot — 2 December 2026
 
 Decision: pivot to curated commerce; retain dropshipping as one potential fulfilment method. The original cinematic experience becomes heritage. ORQEVIA integration is explicitly parked. No private systems, new paid services or commercial transactions are authorized by this release.

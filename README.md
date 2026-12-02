@@ -15,3 +15,6 @@ Research begins with the exploratory Earth–pyramid calculator; Experience reus
 No active AI service, automated source ingestion, scientific knowledge graph, commercial fulfilment or verified scientific discoveries are claimed. ORQEVIA is the active orchestration system, replacing the retired JARVIS PRIME. No live ORQEVIA integration is implemented here.
 
 Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment, research findings and commercial acceptance are distinct.
+
+## Cloud Engineering Lab
+[Practical cloud and DevOps learning](docs/CLOUD-ENGINEERING-LAB.md) connects Linux, Python, Shell, Git, Azure and infrastructure automation to Genesis. Start locally with `python3 labs/cloud/pyramid_lab.py` and `python3 -m unittest discover -s labs/cloud -p 'test_*.py'`. This is a learning track, not a new cloud deployment or certification claim.

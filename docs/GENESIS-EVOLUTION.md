@@ -42,3 +42,6 @@ Commercial launch requires confirmed hosting terms and account plan, merchant an
 
 ## Metrics
 Research: provenance completeness, unresolved counterevidence, replication success, correction turnaround. Experience: learning completion, accessibility, navigation success, performance. Commerce: qualified demand, sample acceptance, contribution margin, returns, fulfilment reliability. Engineering: CI results, exact deployment revision, rollback success, security and dependency checks. Establish baselines before numeric targets; do not invent measurements.
+
+## Cloud learning evolution
+The [Cloud Engineering Lab](CLOUD-ENGINEERING-LAB.md) supports all three wings with reproducible engineering exercises and independently demonstrable learning evidence. Start with local Linux, Python, Shell and Git, then existing CI, Azure design, identity and infrastructure automation. No cloud resource creation, migration or cost without explicit authorization. Course completion and certification are separate from project implementation.

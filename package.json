@@ -10,7 +10,8 @@
     "build": "node scripts/build.mjs",
     "serve": "npm run build && node scripts/serve.mjs",
     "test:browser": "playwright test --workers=1",
-    "check": "npm test && node scripts/check-status-authority.mjs && npm run build"
+    "check": "npm test && npm run test:research && node scripts/check-status-authority.mjs && npm run build",
+    "test:research": "python3 -m unittest discover -s labs/evidence -v && python3 -m unittest discover -s labs/observatory -v && python3 -m unittest discover -s labs/api -v && python3 -m unittest discover -s labs/public -v"
   },
   "engines": {
     "node": "24.x"

@@ -1,0 +1,65 @@
+"""Generate only allowlisted public research pages and JSON. No private or runtime records."""
+import argparse
+import json
+import sqlite3
+import sys
+from contextlib import closing
+from pathlib import Path
+
+LABS = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(LABS / p) for p in ('evidence','observatory','api')]
+from registry import build, render as evidence_html
+from graph import project
+from explorer import render as graph_html
+from preview import render as observatory_html
+from server import ResearchService
+
+BASE = 'https://sky-tablet.vercel.app/research/'
+SOURCE = 'https://github.com/AndrewLamSingapore/sky-tablet'
+NAV = '<nav aria-label="Research navigation" style="padding:12px 0;display:flex;gap:16px;flex-wrap:wrap"><a href="/">Sky Tablet</a><a href="/research/index.html">Research centre</a><a href="/research/evidence.html">Evidence</a><a href="/research/graph.html">Knowledge graph</a><a href="/research/observatory.html">Observatory</a><a href="/research/api.html">Research data</a></nav>'
+STYLE = 'body{margin:0;background:#101922;color:#eee8da;font:16px/1.6 system-ui,sans-serif}main,header,footer{max-width:1080px;margin:auto;padding:clamp(16px,4vw,40px)}a{color:#e5ca92}a:focus-visible{outline:3px solid #e5ca92;outline-offset:4px}h1{font:clamp(2.5rem,7vw,5rem)/1.05 Georgia,serif;margin:.4em 0}h2{line-height:1.2}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.panel{border:1px solid #435361;border-radius:12px;padding:20px;background:#172633;overflow-wrap:anywhere}.muted{color:#b8c4d0}.tag{color:#e5ca92;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}code{overflow-wrap:anywhere}li{margin:.6rem 0}'
+
+
+def page(title, name, content):
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — Genesis</title><link rel="canonical" href="{BASE}{name}"><style>{STYLE}</style></head><body><header>{NAV}</header><main>{content}</main><footer><p class="muted">Independent educational research. <a href="{SOURCE}">Source and development history</a> · <a href="/research/NOTICE.txt">Astronomy attribution and licence</a></p></footer></body></html>'
+
+
+def add_nav(html, name):
+    canonical = f'<link rel="canonical" href="{BASE}{name}">'
+    if '</head>' in html:
+        html = html.replace('</head>', canonical+'</head>', 1)
+    else:
+        html = html.replace('<title>', canonical+'<title>', 1)
+    if '<body>' in html:
+        return html.replace('<body>', '<body><div style="max-width:1080px;margin:auto;padding:0 16px">'+NAV+'</div>', 1)
+    return html.replace('<header>', '<header>'+NAV, 1)
+
+
+def generate(output):
+    root = Path(output)/'research'
+    root.mkdir(parents=True,exist_ok=True)
+    data = root/'data'
+    data.mkdir(exist_ok=True)
+    with closing(build(sqlite3.connect(':memory:'))) as db:
+        graph = project(db)
+        pages = {'evidence.html':evidence_html(db),'graph.html':graph_html(graph),'observatory.html':observatory_html()}
+    for name,html in pages.items():
+        (root/name).write_text(add_nav(html,name),encoding='utf-8')
+    service = ResearchService()
+    routes = {'claims':'/v1/claims','graph':'/v1/graph','experiment':'/v1/experiment?scale=43200','observatory':'/v1/observatory?epoch=-2500'}
+    for name,route in routes.items():
+        (data/f'{name}.json').write_text(json.dumps(service.dispatch(route),indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
+    manifest={'version':1,'mode':'public static snapshots','query_processing':'none; browser explorer performs interactive calculations and filtering','resources':{n:f'/research/data/{n}.json' for n in routes},'limitation':'Exploratory research, not proof of ancient intent or an independently validated scientific result.'}
+    (data/'index.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+    (root/'NOTICE.txt').write_text((LABS/'observatory'/'NOTICE').read_text(encoding='utf-8'),encoding='utf-8')
+    hub = '''<p class="tag">Sky Tablet · Project Genesis</p><h1>Research in the open.</h1><p>Explore the evidence, test the numerical claims and follow the changing celestial pole. The sources, uncertainty and alternative explanations stay visible. No scientific discovery, ancient intent or commercial outcome is asserted.</p><div class="grid"><article class="panel"><p class="tag">V1 · Evidence Intelligence</p><h2>Operation 43,200</h2><p>Five attributed sources, five claims, three unresolved hypotheses and a reproducible geometry experiment.</p><a href="/research/evidence.html">Inspect the research registry</a> · <a href="/#lab">Adjust the original calculator</a></article><article class="panel"><p class="tag">V2 · Knowledge Graph</p><h2>Follow the relationships</h2><p>Search 20 nodes and 14 explicit relationships. Six programme categories are still empty; the astronomy lab is separate.</p><a href="/research/graph.html">Explore the knowledge graph</a></article><article class="panel"><p class="tag">V3 · Observatory</p><h2>The changing north</h2><p>Explore 1,121 modelled epochs over 28,000 years. Fixed star coordinates are illustrative and not historical sky reconstructions.</p><a href="/research/observatory.html">Open the Observatory</a></article><article class="panel"><p class="tag">V4 · Research data</p><h2>Data you can inspect</h2><p>Public, machine-readable snapshots of the same Python research outputs; no hidden processing or private data.</p><a href="/research/api.html">Explore research data and API contract</a></article><article class="panel"><p class="tag">Cloud engineering</p><h2>Reproduce the work</h2><p>Python, SQLite, HTTP, graph traversal, numerical verification, container design and regression tests. Azure deployment, Docker execution and ORQEVIA integration are not yet verified.</p><a href="https://github.com/AndrewLamSingapore/sky-tablet/tree/genesis/evidence-intelligence-v2/labs">Engineering source</a></article><article class="panel"><p class="tag">Education and collections</p><h2>Bring research to life</h2><p>Explore heritage and concept collections. No qualified products or checkout.</p><a href="/#experience">Experience</a> · <a href="/#collections">Collections</a></article></div><p><a href="https://authority-engine-app.vercel.app/cinematic">Explore the wider professional journey</a></p>'''
+    api = '''<p class="tag">Public data interface · V4</p><h1>Inspect the research data.</h1><p>The following static JSON resources are generated from the same Python research service. They are public read-only snapshots, not a hosted query server. Search the evidence and graph in your browser; use the Observatory timeline for epoch changes.</p><ul><li><a href="/research/data/index.json">Data manifest</a></li><li><a href="/research/data/claims.json">Claims and source references</a></li><li><a href="/research/data/graph.json">Knowledge graph</a></li><li><a href="/research/data/experiment.json">Operation 43,200 default experiment</a></li><li><a href="/research/data/observatory.json">Observatory benchmark epoch −2500</a></li></ul><h2>Research API contract</h2><p>The reusable Python HTTP service is intentionally loopback-only by default. Its source includes six routes and HTTP validation tests. The public data layer avoids server compute and exposes only reviewed public records. A live query API is a separate release requirement, not claimed here.</p><p><a href="https://github.com/AndrewLamSingapore/sky-tablet/blob/genesis/evidence-intelligence-v2/docs/GENESIS-RESEARCH-API-V4.md">Read the API contract and reproducible commands</a>.</p>'''
+    (root/'index.html').write_text(page('Research centre','index.html',hub),encoding='utf-8')
+    (root/'api.html').write_text(page('Public data interface','api.html',api),encoding='utf-8')
+    return root
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output',type=Path)
+    generate(parser.parse_args().output)

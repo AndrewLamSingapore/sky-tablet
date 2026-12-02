@@ -8,13 +8,27 @@ One mission, three aligned wings: independent research, immersive educational ex
 
 Research begins with the exploratory Earth–pyramid calculator; Experience reuses the cinematic journey, Interpretation Lens, Base-60, Royal Game of Ur and source library. Commerce concepts are educational only and not purchasable. Generic retail remains preserved at [commerce archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202); original cinematic source remains at [cinematic archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
 
+## Explore the public research and education programme
+
+The complete V1–V7 candidate contains the evidence registry, versioned scientific graph, Observatory, read-only research API, recovery/container exercises, seven-programme atlas and free learning edition. Start with the [readable Operation 43,200 edition and learning programme](docs/GENESIS-PUBLICATIONS-V7.md), [Scientific Discovery Atlas](docs/GENESIS-SCIENTIFIC-ATLAS-V6.md), [Cloud Engineering](docs/GENESIS-CLOUD-V5.md), [public research architecture](docs/GENESIS-PUBLIC-RESEARCH.md) and [Observatory methodology](docs/GENESIS-OBSERVATORY-V3.md). The original V4 API and V2 graph remain reproducible. Website routes are release candidates until deployment checks establish availability. No live ORQEVIA integration, peer-reviewed discoveries, completed new documentary or qualified physical products are claimed.
+
 ## Development
 
 `npm ci` · `npm run check` · `npm run test:browser` · `npm run serve`
 
-No active AI service, automated source ingestion, scientific knowledge graph, commercial fulfilment or verified scientific discoveries are claimed. ORQEVIA is the active orchestration system, replacing the retired JARVIS PRIME. No live ORQEVIA integration is implemented here.
+The candidate implements a source-linked scientific knowledge graph; no active AI service, automated source ingestion, commercial fulfilment or verified scientific discoveries are claimed. ORQEVIA is the active orchestration system, replacing the retired JARVIS PRIME. No live ORQEVIA integration is implemented here.
 
 Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment, research findings and commercial acceptance are distinct.
 
 ## Cloud Engineering Lab
 [Practical cloud and DevOps learning](docs/CLOUD-ENGINEERING-LAB.md) connects Linux, Python, Shell, Git, Azure and infrastructure automation to Genesis. Start locally with `python3 labs/cloud/pyramid_lab.py` and `python3 -m unittest discover -s labs/cloud -p 'test_*.py'`. This is a learning track, not a new cloud deployment or certification claim.
+
+<!-- portfolio-cinematic-alignment-20261202 -->
+## The wider journey — from experience to possibility
+
+Project Genesis: research, cinematic education, mission-aligned collections in qualification and applied cloud engineering. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
+
+[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
+
+This consolidated source candidate adds the Genesis research and education releases. Actual website availability and independent acceptance remain separate from source visibility. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
+<!-- /portfolio-cinematic-alignment-20261202 -->

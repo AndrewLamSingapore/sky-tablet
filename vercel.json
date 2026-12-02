@@ -28,5 +28,11 @@
   ],
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "installCommand": "npm ci --ignore-scripts"
+  "installCommand": "npm ci --ignore-scripts",
+  "functions": {
+    "api/research.py": {
+      "includeFiles": "labs/**",
+      "excludeFiles": "{assets/**,public/**,node_modules/**,tests/**,**/test_*.py,**/browser_qa.py,**/__pycache__/**}"
+    }
+  }
 }

@@ -8,9 +8,13 @@ class PublishTests(unittest.TestCase):
     def test_public_manifest_and_integrity(self):
         with tempfile.TemporaryDirectory() as directory:
             root=generate(directory)
-            self.assertEqual({p.name for p in root.iterdir()},{'index.html','evidence.html','graph.html','observatory.html','api.html','data','NOTICE.txt'})
+            self.assertEqual({p.name for p in root.iterdir()},{'index.html','evidence.html','graph.html','observatory.html','api.html','atlas.html','atlas-graph.html','data','NOTICE.txt'})
             graph=json.loads((root/'data/graph.json').read_text())
             self.assertEqual((len(graph['nodes']),len(graph['edges'])),(20,14))
+            expanded=json.loads((root/'data/atlas-graph.json').read_text())
+            self.assertEqual((len(expanded['nodes']),len(expanded['edges'])),(38,32))
+            self.assertEqual(len(json.loads((root/'data/atlas.json').read_text())['records']),6)
+            self.assertIn('Discovery Atlas',(root/'index.html').read_text())
             self.assertEqual(json.loads((root/'data/claims.json').read_text())['count'],5)
             self.assertEqual(json.loads((root/'data/experiment.json').read_text())['scaled_height_km'],6328.8)
             self.assertIn('No proper motion',json.loads((root/'data/observatory.json').read_text())['limitation'])

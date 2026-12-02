@@ -4,8 +4,8 @@ test('Genesis three wings are navigable and collections are non-transactional',a
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Project Genesis',exact:true})).toBeVisible();
   const nav=page.getByRole('navigation',{name:'Main'});
-  await nav.getByRole('link',{name:'Research',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Six frontiers'})).toBeVisible();
+  await nav.getByRole('link',{name:'Programmes',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Research frontiers'})).toBeVisible();
   await nav.getByRole('link',{name:'Collections',exact:true}).click();
   await expect(page.getByText(/Nothing is available for purchase/)).toBeVisible();
   await expect(page.getByRole('button',{name:/buy|checkout|preorder/i})).toHaveCount(0);
@@ -29,4 +29,24 @@ test('legacy deep link keeps the tablet encounter',async({page})=>{
   await page.goto('/?scene=tablet');
   await expect(page).toHaveURL(/heritage\.html\?scene=tablet/);
   await expect(page.frameLocator('#experience').locator('#mode')).toHaveText('TABLET ENCOUNTER');
+});
+
+test('public research centre links resolve and graph and Observatory are interactive',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Research centre',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Research in the open.'})).toBeVisible();
+  for(const [route,heading] of [['evidence.html','Operation 43,200'],['graph.html','Explore the evidence.'],['observatory.html','The changing north.'],['api.html','Inspect the research data.']]){
+    await page.goto('/research/'+route);
+    await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
+    await expect(page.getByRole('navigation',{name:'Research navigation'})).toBeVisible();
+  }
+  await page.goto('/research/graph.html');
+  await page.locator('#query').fill('Keenan');
+  await expect(page.locator('#matches')).toHaveText('2 matching records');
+  await page.goto('/research/observatory.html');
+  await page.getByRole('button',{name:'J2000',exact:true}).click();
+  await expect(page.locator('#closest')).toHaveText('Polaris');
+  await expect(page.locator('#angles tr')).toHaveCount(3);
+  expect(errors).toEqual([]);
 });

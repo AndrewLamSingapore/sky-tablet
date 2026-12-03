@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "scope": "Six initial source-linked research records; original Operation 43,200 seed preserved",
+  "records": [
+    {
+      "id": "A01",
+      "programme": "P01",
+      "title": "Göbekli Tepe — UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1572/",
+      "kind": "institutional archaeological synthesis",
+      "locator": "2018 inscription; site description and criterion (i)",
+      "statement": "Monumental structures at Göbekli Tepe were built during the transition from hunting and gathering toward farming; UNESCO dates the enclosures to roughly 9600–8200 BCE.",
+      "hypothesis": "The site's early monumentality can be investigated through local social organisation and construction knowledge, without assuming a lost advanced civilisation.",
+      "test": "Compare radiocarbon dates, stratigraphy, tool marks and settlement evidence with nearby sites. Specify what evidence would distinguish local development from transmission.",
+      "limitation": "Institutional summary, not a raw excavation dataset. Chronology alone cannot identify technological ancestry.",
+      "review": "Initial source or abstract reviewed; independent expert review pending",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "id": "A02",
+      "programme": "P03",
+      "title": "Vondrák, Capitaine & Wallace — New precession expressions (2011)",
+      "url": "https://doi.org/10.1051/0004-6361/201117274",
+      "kind": "peer-reviewed mathematical model",
+      "locator": "A&A 534 A22; abstract and model context",
+      "statement": "The paper develops precession expressions for extended time intervals, including applications to archaeoastronomy.",
+      "hypothesis": "The changing mean celestial pole can explain changes in stellar proximity without invoking a hidden astronomical code.",
+      "test": "Compare multi-epoch vectors against independent reference software, then include proper motion and survey uncertainty before testing monument alignment.",
+      "limitation": "A model paper is not archaeological evidence; the existing fixed-star Observatory omits stellar motion and local horizon geometry.",
+      "review": "Initial source or abstract reviewed; independent expert review pending",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "id": "A03",
+      "programme": "P04",
+      "title": "IPCC AR6 WGI — Ocean, Cryosphere and Sea Level Change",
+      "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-9/",
+      "kind": "scientific assessment",
+      "locator": "2021, chapter 9, table 9.6 and section 9.6.2",
+      "statement": "The assessment places global mean sea level at the Last Glacial Maximum roughly 125–134 metres below the present reference.",
+      "hypothesis": "Postglacial sea-level rise can explain the submergence of some previously exposed landscapes; the presence of settlements must be tested separately.",
+      "test": "Combine regional relative sea-level reconstructions, bathymetry and dated archaeological finds; distinguish exposed terrain from actual occupation.",
+      "limitation": "Global mean sea level cannot be used as a local coastline or archaeological site map; no lost civilisation is established.",
+      "review": "Initial source or abstract reviewed; independent expert review pending",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "id": "A04",
+      "programme": "P05",
+      "title": "The Sumerian King List — Oxford ETCSL translation",
+      "url": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm",
+      "kind": "translated ancient literary text",
+      "locator": "Composition 2.1.1, lines 1–94",
+      "statement": "The King List places a flood between sequences of kingship; the translation also records unusually long reigns.",
+      "hypothesis": "The flood passage may reflect literary, political or historical traditions; shared motifs alone cannot establish a single global event.",
+      "test": "Compare manuscript variants, transmission dates, genre and independently dated regional flood deposits; test alternative local-event and literary explanations.",
+      "limitation": "A translated literary composition, not a contemporary geological observation or literal chronology.",
+      "review": "Initial source or abstract reviewed; independent expert review pending",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "id": "A05",
+      "programme": "P06",
+      "title": "Cogitate Consortium — Adversarial testing of theories of consciousness (2025)",
+      "url": "https://doi.org/10.1038/s41586-025-08888-1",
+      "kind": "peer-reviewed experimental study",
+      "locator": "Nature; abstract and study overview",
+      "statement": "An adversarial collaboration compared predictions of integrated information theory and global neuronal workspace theory using empirical neuroscience methods.",
+      "hypothesis": "Competing consciousness theories can be evaluated by specifying distinct measurable predictions before testing.",
+      "test": "Review preregistered predictions, reported results and replication limitations; separate observed neural signals from philosophical interpretation.",
+      "limitation": "The paper does not establish a final theory of consciousness or prove consciousness exists outside the brain.",
+      "review": "Initial source or abstract reviewed; independent expert review pending",
+      "reviewed_on": "2026-12-02"
+    },
+    {
+      "id": "A06",
+      "programme": "P07",
+      "title": "Nick Bostrom — Are We Living in a Computer Simulation? (2003)",
+      "url": "https://doi.org/10.1111/1467-9213.00309",
+      "kind": "philosophical conditional argument",
+      "locator": "Philosophical Quarterly 53(211), 243–255; abstract",
+      "statement": "Bostrom presents a conditional argument involving the possibility of future civilisations producing ancestor simulations.",
+      "hypothesis": "A simulation hypothesis is distinguishable from a physical model only if it yields specified discriminating observations or assumptions.",
+      "test": "Audit the argument's assumptions and identify predictions that differ from ordinary physical models; if no such prediction is specified, record the empirical question as unresolved.",
+      "limitation": "Philosophical reasoning is not experimental detection of a simulator, executable cosmic code or an estimate of actual simulation probability.",
+      "review": "Initial source or abstract reviewed; independent expert review pending",
+      "reviewed_on": "2026-12-02"
+    }
+  ]
+}

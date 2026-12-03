@@ -4,8 +4,8 @@ test('Genesis three wings are navigable and collections are non-transactional',a
   await page.goto('/');
   await expect(page.getByRole('heading',{name:'Project Genesis',exact:true})).toBeVisible();
   const nav=page.getByRole('navigation',{name:'Main'});
-  await nav.getByRole('link',{name:'Research',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Six frontiers'})).toBeVisible();
+  await nav.getByRole('link',{name:'Programmes',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Research frontiers'})).toBeVisible();
   await nav.getByRole('link',{name:'Collections',exact:true}).click();
   await expect(page.getByText(/Nothing is available for purchase/)).toBeVisible();
   await expect(page.getByRole('button',{name:/buy|checkout|preorder/i})).toHaveCount(0);
@@ -29,4 +29,58 @@ test('legacy deep link keeps the tablet encounter',async({page})=>{
   await page.goto('/?scene=tablet');
   await expect(page).toHaveURL(/heritage\.html\?scene=tablet/);
   await expect(page.frameLocator('#experience').locator('#mode')).toHaveText('TABLET ENCOUNTER');
+});
+
+test('public research centre links resolve and graph and Observatory are interactive',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');
+  await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Research centre',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Research in the open.'})).toBeVisible();
+  for(const [route,heading] of [['evidence.html','Operation 43,200'],['graph.html','Explore the evidence.'],['observatory.html','The changing north.'],['api.html','Inspect the research data.']]){
+    await page.goto('/research/'+route);
+    await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
+    await expect(page.getByRole('navigation',{name:'Research navigation'})).toBeVisible();
+  }
+  await page.goto('/research/graph.html');
+  await page.locator('#query').fill('Keenan');
+  await expect(page.locator('#matches')).toHaveText('2 matching records');
+  await page.goto('/research/observatory.html');
+  await page.getByRole('button',{name:'J2000',exact:true}).click();
+  await expect(page.locator('#closest')).toHaveText('Polaris');
+  await expect(page.locator('#angles tr')).toHaveCount(3);
+  expect(errors).toEqual([]);
+});
+
+test('V6 atlas preserves provenance and expanded graph is navigable',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/research/index.html');
+ await page.getByRole('link',{name:'Enter the Scientific Discovery Atlas'}).click();
+ await expect(page.getByRole('heading',{name:'Seven research programmes.'})).toBeVisible();
+ await expect(page.locator('article.panel')).toHaveCount(7);
+ await expect(page.getByRole('link',{name:'Read source',exact:true})).toHaveCount(6);
+ await page.getByRole('link',{name:'Explore the expanded knowledge graph'}).click();
+ await page.locator('#query').fill('A01-S');
+ await expect(page.locator('#matches')).toHaveText('1 matching records');
+ expect(errors).toEqual([]);
+});
+
+test('V7 learning edition and course are public and non-transactional',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');
+ await page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Publications',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Operation 43,200',exact:true})).toBeVisible();
+ await expect(page.getByText('43,390.799',{exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Take the learning course'}).click();
+ await expect(page.locator('fieldset')).toHaveCount(6);
+ for(const [i,v] of [1,0,1,2,0,1].entries()) await page.locator('input[name="q'+i+'"][value="'+v+'"]').check();
+ await page.getByRole('button',{name:'Check answers'}).click();
+ await expect(page.locator('#score')).toContainText('6 / 6 correct');
+ await page.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(page.locator('#score')).toHaveText('');
+ await page.goto('/research/documentary.html');
+ await expect(page.getByText(/not a completed film/)).toBeVisible();
+ await page.goto('/research/collections.html');
+ await expect(page.getByText(/No checkout, price/)).toBeVisible();
+ await expect(page.getByRole('button',{name:/buy|checkout|preorder/i})).toHaveCount(0);
+ expect(errors).toEqual([]);
 });

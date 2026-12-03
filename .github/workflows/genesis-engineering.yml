@@ -1,0 +1,46 @@
+name: Genesis engineering validation
+on:
+  pull_request:
+    branches:
+      - main
+      - genesis/evidence-intelligence-v2
+      - genesis/cloud-governance-v5
+      - genesis/scientific-atlas-v6
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Research regression tests
+        run: |
+          for lab in evidence observatory api public operations atlas education; do
+            python3 -m unittest discover -s "labs/$lab" -v || exit 1
+          done
+      - name: Recovery receipt
+        run: python3 labs/operations/operations.py recover "$RUNNER_TEMP/genesis-recovery"
+      - name: Static generation
+        run: python3 labs/public/publish.py "$RUNNER_TEMP/genesis-public"
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Isolated Docker build and HTTP acceptance
+        run: bash labs/operations/container-smoke.sh
+  infrastructure-design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile design only; no login or deployment
+        run: az bicep build --file labs/operations/archive.bicep --stdout > "$RUNNER_TEMP/genesis-archive.json"

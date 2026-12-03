@@ -2,7 +2,7 @@
 
 **The archaeology of civilisation. The architecture of reality.**
 
-One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified site is a development candidate, not a verified production release or trading store.
+One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified V1–V7 site is published at the canonical domain. Its 3 December 2026 independent public audit passed 29/29 checks, including read-only API responses. It is not a trading store or independently validated science.
 
 [Research charter](docs/PROJECT-GENESIS.md) · [Evolution and evaluation](docs/GENESIS-EVOLUTION.md) · [Sky Tablet](https://sky-tablet.vercel.app/) · [Original cinematic journey](https://sky-tablet.vercel.app/heritage.html)
 
@@ -16,19 +16,19 @@ Research begins with the exploratory Earth–pyramid calculator; Experience reus
 
 **Inspect the implementation:** [Registry](labs/evidence/registry.py), [graph](labs/evidence/graph.py), [astronomy](labs/observatory/model.py), [API](labs/api/server.py), [recovery](labs/operations/operations.py), [atlas](labs/atlas/atlas.py), [education](labs/education/education.py), [public generator](labs/public/publish.py).
 
-**Reproduce and understand the limits:** Run `npm run check` and `npm run test:browser`. Candidate has 59 research tests; expanded graph 38 nodes and 32 edges. Fixed-star model is not historical reconstruction. No independent discoveries, Azure deployment, qualified products or verified live orchestration.
+**Reproduce and understand the limits:** Run `npm run check` and `npm run test:browser`. The V1–V7 release includes 59 research tests; expanded graph 38 nodes and 32 edges. Fixed-star model is not historical reconstruction. No independent discoveries, Azure deployment, qualified products or verified live orchestration.
 
 [Public CI history](https://github.com/AndrewLamSingapore/sky-tablet/actions). Source, automated checks, live deployment and independent real-world outcomes are separate. Public source is inspectable; secrets, private records and authenticated runtime contents remain protected. AI-assisted development is not a claim of unaided authorship.
 
 ## Explore the public research and education programme
 
-The complete V1–V7 candidate contains the evidence registry, versioned scientific graph, Observatory, read-only research API, recovery/container exercises, seven-programme atlas and free learning edition. Start with the [readable Operation 43,200 edition and learning programme](docs/GENESIS-PUBLICATIONS-V7.md), [Scientific Discovery Atlas](docs/GENESIS-SCIENTIFIC-ATLAS-V6.md), [Cloud Engineering](docs/GENESIS-CLOUD-V5.md), [public research architecture](docs/GENESIS-PUBLIC-RESEARCH.md) and [Observatory methodology](docs/GENESIS-OBSERVATORY-V3.md). The original V4 API and V2 graph remain reproducible. Website routes are release candidates until deployment checks establish availability. No live ORQEVIA integration, peer-reviewed discoveries, completed new documentary or qualified physical products are claimed.
+The published V1–V7 release contains the evidence registry, versioned scientific graph, Observatory, read-only research API, recovery/container exercises, seven-programme atlas and free learning edition. Start with the [readable Operation 43,200 edition and learning programme](docs/GENESIS-PUBLICATIONS-V7.md), [Scientific Discovery Atlas](docs/GENESIS-SCIENTIFIC-ATLAS-V6.md), [Cloud Engineering](docs/GENESIS-CLOUD-V5.md), [public research architecture](docs/GENESIS-PUBLIC-RESEARCH.md) and [Observatory methodology](docs/GENESIS-OBSERVATORY-V3.md). The original V4 API and V2 graph remain reproducible. The dated [public acceptance receipt](https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47033894032/attempts/2) covers selected desktop/mobile routes and API responses, not exhaustive interaction or scientific validation. No live ORQEVIA integration, peer-reviewed discoveries, completed new documentary or qualified physical products are claimed.
 
 ## Development
 
 `npm ci` · `npm run check` · `npm run test:browser` · `npm run serve`
 
-The candidate implements a source-linked scientific knowledge graph; no active AI service, automated source ingestion, commercial fulfilment or verified scientific discoveries are claimed. ORQEVIA is the active orchestration system, replacing the retired JARVIS PRIME. No live ORQEVIA integration is implemented here.
+The release implements a source-linked scientific knowledge graph; no active AI service, automated source ingestion, commercial fulfilment or verified scientific discoveries are claimed. ORQEVIA is the active orchestration system, replacing the retired JARVIS PRIME. No live ORQEVIA integration is implemented here.
 
 Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md) and [dated component reference](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json). Each product owns its source, configuration, contracts and domain records. Source, tests, deployment, research findings and commercial acceptance are distinct.
 

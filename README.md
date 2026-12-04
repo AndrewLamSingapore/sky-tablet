@@ -50,3 +50,7 @@ Project Genesis: research, cinematic education, mission-aligned collections in q
 
 This consolidated source candidate adds the Genesis research and education releases. Actual website availability and independent acceptance remain separate from source visibility. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
+
+## Cosmic Address Laboratory — synthetic research candidate
+
+[Method, scope and reproduction](docs/GENESIS-COSMIC-ADDRESS.md) · [Python source](labs/observatory/cosmic_address.py) · [Unit tests](labs/observatory/test_cosmic_address.py). A dependency-free finite Bayesian experiment extends the Observatory with synthetic pulsar timing, rare-event matching and Earth-rotation ambiguity. It does not recover an ancient code or demonstrate a real cosmic address. The full V7 continuous solver remains separate. The new generated research route requires release verification before being represented as live.

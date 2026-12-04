@@ -9,7 +9,7 @@ import { once } from 'node:events';
 const settings = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
 const headers = Object.fromEntries(settings.headers[0].headers.map(({key, value}) => [key, value]));
 const mime = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2',
   '.mp4': 'video/mp4'

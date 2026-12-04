@@ -30,6 +30,10 @@ Authority Engine's live browser evidence pipeline captures its public production
 
 The published V1–V7 release contains the evidence registry, versioned scientific graph, Observatory, read-only research API, recovery/container exercises, seven-programme atlas and free learning edition. Start with the [readable Operation 43,200 edition and learning programme](docs/GENESIS-PUBLICATIONS-V7.md), [Scientific Discovery Atlas](docs/GENESIS-SCIENTIFIC-ATLAS-V6.md), [Cloud Engineering](docs/GENESIS-CLOUD-V5.md), [public research architecture](docs/GENESIS-PUBLIC-RESEARCH.md) and [Observatory methodology](docs/GENESIS-OBSERVATORY-V3.md). The original V4 API and V2 graph remain reproducible. The dated [public acceptance receipt](https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47033894032/attempts/2) covers selected desktop/mobile routes and API responses, not exhaustive interaction or scientific validation. No live ORQEVIA integration, peer-reviewed discoveries, completed new documentary or qualified physical products are claimed.
 
+## Reproduce the geometry experiment independently
+
+The homepage geometry calculator now exposes the scale fitting each Earth reference separately. It uses rounded illustrative references matching `labs/cloud/pyramid_lab.py`; the evidence registry uses its separately documented, higher-precision references. Numerical proximity and fitted values are not evidence of ancient intent. The browser calculation is local; no model, credentials or backend are needed. Run `python3 labs/cloud/pyramid_lab.py --height 146.5 --side 230.3 --scale 43200` or `node --test tests/geometry-lab.test.mjs` to compare browser arithmetic against the owning Python implementation across changed inputs. `npm run check` includes these tests. Use `npm run serve` for the full local site. Deployment acceptance remains separate.
+
 ## Development
 
 `npm ci` · `npm run check` · `npm run test:browser` · `npm run serve`

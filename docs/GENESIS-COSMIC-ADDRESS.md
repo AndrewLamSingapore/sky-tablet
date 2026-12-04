@@ -17,8 +17,8 @@ A bounded, reproducible educational extension of Project Genesis Observatory, in
 The full NumPy/SciPy V7 continuous inverse solver is separate research; this candidate ports its finite hypothesis-testing concepts, not its complete implementation or reported simulation statistics. Future integration requires verified catalogue provenance, covariance, real ephemerides, calibrated nulls, off-grid tests and independent review. The project retains its historical evidence labels and existing deployment gates.
 
 ## Scientific context
-- Bailer-Jones, *Can interstellar space travel be navigated using stars?* (2021), https://arxiv.org/abs/2103.10363
-- NASA, SEXTANT pulsar navigation demonstration, https://www.nasa.gov/
+- Bailer-Jones, *Lost in space? Relativistic interstellar navigation using an astrometric star catalogue* (2021), https://arxiv.org/abs/2103.10389
+- NASA, SEXTANT pulsar navigation demonstration, https://www.nasa.gov/centers-and-facilities/goddard/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/
 - IERS Conventions, Earth rotation and terrestrial/celestial systems, https://iers-conventions.obspm.fr/
 
 These are background references, not evidence of a connection to ancient Giza.

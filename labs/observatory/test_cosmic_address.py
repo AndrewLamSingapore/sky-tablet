@@ -29,6 +29,27 @@ class CosmicAddressTests(unittest.TestCase):
         self.assertAlmostEqual(r["candidate_probability"],.5)
         self.assertEqual(r["candidate_count"],2)
 
+    def test_decoder_exact_reference_parity(self):
+        def original_phase(error, sigma):
+            error=c.wrap(error)
+            return c.logsumexp([-0.5*((error+k)/sigma)**2 for k in (-1,0,1)])-math.log(sigma*math.sqrt(2*math.pi))
+
+        def original(observed, candidates, signatures, sigma):
+            scores=[sum(original_phase(a-b,sigma) for a,b in zip(observed,s)) for s in signatures]
+            z=c.logsumexp(scores)
+            i=max(range(len(scores)),key=scores.__getitem__)
+            return {"best":candidates[i],"candidate_probability":math.exp(scores[i]-z),
+                    "log_bayes_factor":z-math.log(len(scores)),"candidate_count":len(scores)}
+
+        days=tuple(range(400))
+        grid=tuple(c.event_signature(d) for d in days)
+        for sigma in (.0003,.003,.1):
+            for observed in (grid[0],grid[199],(.999,.001,.5,.7)):
+                with self.subTest(sigma=sigma,observed=observed):
+                    self.assertEqual(c.decode(observed,days,grid,sigma), original(observed,days,grid,sigma))
+        for sigma in (0,-1,.11,float("nan")):
+            with self.assertRaises(ValueError): c.decode(grid[0],days,grid,sigma)
+
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError): c.decode((.1,),[],[],.01)
         with self.assertRaises(ValueError): c.posterior(0,1)

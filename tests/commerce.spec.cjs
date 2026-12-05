@@ -19,6 +19,7 @@ test('pyramid calculator updates and rejects invalid data',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#radius')).toHaveText('6,328.8 km');
   await expect(page.locator('#circ')).toHaveText('39,795.84 km');
+  await expect(page.locator('#scale-controls')).toContainText('Scale fitting height alone:');
   await page.getByLabel('Scale factor').fill('40000');
   await expect(page.locator('#radius')).toHaveText('5,860 km');
   await page.getByLabel('Pyramid height (m)').fill('0');

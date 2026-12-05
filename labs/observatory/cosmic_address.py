@@ -25,11 +25,17 @@ def logsumexp(values):
     m=max(values)
     return m+math.log(math.fsum(math.exp(v-m) for v in values))
 
-def phase_logpdf(error, sigma):
+def _phase_normalizer(sigma):
     if not 0 < sigma <= .1:
         raise ValueError("phase sigma must be in (0, 0.1]")
+    return math.log(sigma*math.sqrt(2*math.pi))
+
+def _phase_logpdf(error, sigma, normalizer):
     error=wrap(error)
-    return logsumexp([-0.5*((error+k)/sigma)**2 for k in (-1,0,1)])-math.log(sigma*math.sqrt(2*math.pi))
+    return logsumexp([-0.5*((error+k)/sigma)**2 for k in (-1,0,1)])-normalizer
+
+def phase_logpdf(error, sigma):
+    return _phase_logpdf(error, sigma, _phase_normalizer(sigma))
 
 def pulse_signature(state):
     x,y,z,t=state
@@ -44,7 +50,10 @@ def decode(observed, candidates, signatures, sigma):
         raise ValueError("empty or mismatched candidate grid")
     if any(len(s)!=len(observed) for s in signatures):
         raise ValueError("signature length mismatch")
-    scores=[sum(phase_logpdf(a-b,sigma) for a,b in zip(observed,s)) for s in signatures]
+    # The same sigma applies to every phase and every candidate. Validate and
+    # compute its log normalization once, preserving all likelihood arithmetic.
+    normalizer=_phase_normalizer(sigma)
+    scores=[sum(_phase_logpdf(a-b,sigma,normalizer) for a,b in zip(observed,s)) for s in signatures]
     z=logsumexp(scores)
     i=max(range(len(scores)),key=scores.__getitem__)
     return {"best":candidates[i],"candidate_probability":math.exp(scores[i]-z),

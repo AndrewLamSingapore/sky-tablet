@@ -30,6 +30,10 @@ Authority Engine's live browser evidence pipeline captures its public production
 
 The published V1–V7 release contains the evidence registry, versioned scientific graph, Observatory, read-only research API, recovery/container exercises, seven-programme atlas and free learning edition. Start with the [readable Operation 43,200 edition and learning programme](docs/GENESIS-PUBLICATIONS-V7.md), [Scientific Discovery Atlas](docs/GENESIS-SCIENTIFIC-ATLAS-V6.md), [Cloud Engineering](docs/GENESIS-CLOUD-V5.md), [public research architecture](docs/GENESIS-PUBLIC-RESEARCH.md) and [Observatory methodology](docs/GENESIS-OBSERVATORY-V3.md). The original V4 API and V2 graph remain reproducible. The dated [public acceptance receipt](https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47033894032/attempts/2) covers selected desktop/mobile routes and API responses, not exhaustive interaction or scientific validation. No live ORQEVIA integration, peer-reviewed discoveries, completed new documentary or qualified physical products are claimed.
 
+## Reproduce the geometry experiment independently
+
+The homepage geometry calculator now exposes the scale fitting each Earth reference separately. It uses rounded illustrative references matching `labs/cloud/pyramid_lab.py`; the evidence registry uses its separately documented, higher-precision references. Numerical proximity and fitted values are not evidence of ancient intent. The browser calculation is local; no model, credentials or backend are needed. Run `python3 labs/cloud/pyramid_lab.py --height 146.5 --side 230.3 --scale 43200` or `node --test tests/geometry-lab.test.mjs` to compare browser arithmetic against the owning Python implementation across changed inputs. `npm run check` includes these tests. Use `npm run serve` for the full local site. Deployment acceptance remains separate.
+
 ## Development
 
 `npm ci` · `npm run check` · `npm run test:browser` · `npm run serve`
@@ -54,3 +58,22 @@ This consolidated source candidate adds the Genesis research and education relea
 ## Cosmic Address Laboratory — synthetic research candidate
 
 [Method, scope and reproduction](docs/GENESIS-COSMIC-ADDRESS.md) · [Python source](labs/observatory/cosmic_address.py) · [Unit tests](labs/observatory/test_cosmic_address.py). A dependency-free finite Bayesian experiment extends the Observatory with synthetic pulsar timing, rare-event matching and Earth-rotation ambiguity. It does not recover an ancient code or demonstrate a real cosmic address. The full V7 continuous solver remains separate. The new generated research route requires release verification before being represented as live.
+
+## 中文几何实验 · Chinese geometry lab
+
+`geometry-zh.html` reuses the existing local geometry module and Python parity tests; no model or API is needed. Chinese results and parameter-fitting limitations are explicit. Source candidate only; mainland availability and manual accessibility acceptance remain separate.
+
+## Portable Python research laboratory / 独立 Python 科学实验室
+
+The reviewed candidate provides a standalone ZIP application using the existing geometry and synthetic Cosmic Address engines, without Node, pip, cloud inference or external runtime dependencies. It is separate from the full website and the evidence registry.
+
+```sh
+python labs/cloud/build_portable.py --output release/genesis.pyz
+python -I -S release/genesis.pyz geometry --height 146.5 --side 230.3 --scale 43200
+python -I -S release/genesis.pyz cosmic --seed 20261204
+python -m unittest discover -s labs/cloud -p 'test_*.py' -v
+```
+
+Use Python 3.10 or newer. Retain the independently trusted SHA-256 receipt; transfer the single .pyz file to a Python-equipped machine. JSON uses ASCII escapes for Chinese text to remain compatible with terminal encodings; a JSON reader displays the translated disclosure normally. The package includes only the two original engines and a bounded entry point. Geometry reports both separately fitted scales and explicitly retains the rounded reference values. Cosmic Address reports the entire original synthetic result unchanged. No real astronomical data, archive, website, historic proof or physical device acceptance is implied. The full finite-grid experiment can take longer on slower CPUs; no runtime benchmark is asserted.
+
+中文：只需 Python，无需第三方依赖。几何比例和合成天文实验不能证明古代意图；结果保留原始计算与证据边界。

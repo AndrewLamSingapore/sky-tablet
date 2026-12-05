@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FILES = {
     "__main__.py": "labs/cloud/portable_entry.py",
     "pyramid_lab.py": "labs/cloud/pyramid_lab.py",

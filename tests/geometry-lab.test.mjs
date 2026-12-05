@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { compareGeometry } from '../geometry-lab.mjs';
+import { compareGeometry, geometryCopy } from '../geometry-lab.mjs';
 test('local geometry matches owning Python reference for changed inputs', () => {
   const saved = globalThis.fetch;
   globalThis.fetch = () => { throw Error('network forbidden'); };
@@ -15,4 +15,12 @@ test('local geometry matches owning Python reference for changed inputs', () => 
     }
     for (const args of [[0,230,43200],[146,-1,43200],[146,230,Infinity],[NaN,230,43200],[1e308,1e308,1e308]]) assert.throws(()=>compareGeometry(...args));
   } finally { globalThis.fetch = saved; }
+});
+
+test('Chinese presentation preserves the shared scientific results and limits', () => {
+ const r=compareGeometry(146.5,230.3,43200), en=geometryCopy('en'), zh=geometryCopy('zh-CN');
+ assert.match(en.distance(r.scaled_height_km),/6,328\.8 km/);
+ assert.match(zh.distance(r.scaled_height_km),/6,328\.8 公里/);
+ assert.match(zh.fit(r),/不是独立预测/);
+ assert.match(zh.invalid,/有效正数/);
 });

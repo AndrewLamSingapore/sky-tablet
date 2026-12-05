@@ -58,3 +58,7 @@ This consolidated source candidate adds the Genesis research and education relea
 ## Cosmic Address Laboratory — synthetic research candidate
 
 [Method, scope and reproduction](docs/GENESIS-COSMIC-ADDRESS.md) · [Python source](labs/observatory/cosmic_address.py) · [Unit tests](labs/observatory/test_cosmic_address.py). A dependency-free finite Bayesian experiment extends the Observatory with synthetic pulsar timing, rare-event matching and Earth-rotation ambiguity. It does not recover an ancient code or demonstrate a real cosmic address. The full V7 continuous solver remains separate. The new generated research route requires release verification before being represented as live.
+
+## 中文几何实验 · Chinese geometry lab
+
+`geometry-zh.html` reuses the existing local geometry module and Python parity tests; no model or API is needed. Chinese results and parameter-fitting limitations are explicit. Source candidate only; mainland availability and manual accessibility acceptance remain separate.

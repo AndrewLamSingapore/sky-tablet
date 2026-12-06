@@ -1,5 +1,7 @@
 # Sky Tablet — Project Genesis
 
+> 简体中文：[README.zh-CN.md](README.zh-CN.md)
+
 **The archaeology of civilisation. The architecture of reality.**
 
 One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified V1–V7 site is published at the canonical domain. Its 3 December 2026 independent public audit passed 29/29 checks, including read-only API responses. It is not a trading store or independently validated science.

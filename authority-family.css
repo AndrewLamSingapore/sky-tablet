@@ -16,3 +16,11 @@ html,body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",san
 #topline,#creator{overflow-wrap:break-word}
 #tabletCard,#connectPanel{overflow:auto}
 @media(max-width:420px){#creator{max-width:calc(100vw - 32px)}#controls{gap:6px}.ctrl{padding:9px 8px;min-height:44px}}
+
+
+/* Neutral cinematic controls; the world scene and its original art stay intact. */
+.ctrl{background:#0B0B0B;color:#FFFFFF;border-color:#777777;font-size:1rem}
+.ctrl.primary,#connectPanel a:first-of-type{background:#FFFFFF;color:#000000;border-color:#FFFFFF;box-shadow:none}
+#tabletCard,#connectPanel{background:#0B0B0B;color:#FFFFFF;border-color:#777777}
+.ctrl:focus-visible,#creator:focus-visible,#connectPanel a:focus-visible{outline-color:#FFFFFF}
+#topline,#caption{font-size:.875rem;color:#FFFFFF}

@@ -13,3 +13,11 @@ body.sky-editorial { --paper: #f1e9d6; --gold: #e4bd73; background: #0b1423; col
 .sky-editorial small, .sky-editorial .tag, .sky-editorial .eyebrow { font-size: .875rem; }
 .sky-editorial video, .sky-editorial img { max-width: 100%; border-radius: 14px; }
 @media(max-width:600px) { .sky-editorial > main, .sky-editorial > article { padding: 32px 20px; } .sky-editorial > nav, .sky-editorial > header { padding: 18px 20px; } .sky-editorial h1 { font-size: clamp(2.4rem, 10vw, 3.4rem); } }
+
+
+body.sky-editorial{--paper:#FFFFFF;--gold:#FFFFFF;background:#000000;color:#FFFFFF;font-size:1.0625rem}
+.sky-editorial>nav,.sky-editorial>header{border-color:#303030;font-size:1rem}
+.sky-editorial h1,.sky-editorial h2,.sky-editorial h3,.sky-editorial a{color:#FFFFFF}
+.sky-editorial p,.sky-editorial li{color:#B3B3B3;font-size:1.0625rem}
+.sky-editorial .card,.sky-editorial article article,.sky-editorial main>article,.sky-editorial .panel{background:#0B0B0B;border-color:#303030}
+.sky-editorial :focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}

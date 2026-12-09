@@ -79,3 +79,7 @@ python -m unittest discover -s labs/cloud -p 'test_*.py' -v
 Use Python 3.10 or newer. Retain the independently trusted SHA-256 receipt; transfer the single .pyz file to a Python-equipped machine. JSON uses ASCII escapes for Chinese text to remain compatible with terminal encodings; a JSON reader displays the translated disclosure normally. The package includes only the two original engines and a bounded entry point. Geometry reports both separately fitted scales and explicitly retains the rounded reference values. Cosmic Address reports the entire original synthetic result unchanged. No real astronomical data, archive, website, historic proof or physical device acceptance is implied. The full finite-grid experiment can take longer on slower CPUs; no runtime benchmark is asserted.
 
 中文：只需 Python，无需第三方依赖。几何比例和合成天文实验不能证明古代意图；结果保留原始计算与证据边界。
+
+## Scientific intelligence foundation
+
+[Computational architecture](COMPUTATIONAL-ARCHITECTURE.md) · [Offline candidate intake](labs/evidence/intelligence.py) · [Synthetic intake example](labs/evidence/intelligence-example.json). This source increment provides structural review gating only; automated collection, independent reviewer identity, scientific acceptance and public publication are not enabled.

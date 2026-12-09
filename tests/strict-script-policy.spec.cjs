@@ -15,7 +15,7 @@ test('strict script policy keeps static and generated public experiences functio
   for(const path of paths){
     const response=await page.request.get(path,{maxRedirects:0});
     expect(response?.status(),path).toBe(200);
-    const csp=await response.headerValue('content-security-policy');
+    const csp=response.headers()['content-security-policy'];
     const scriptDirective=csp.split(';').map(x=>x.trim()).find(x=>x.startsWith('script-src '));
     expect(scriptDirective,path).toBe("script-src 'self'");
     expect(csp,path).toContain("script-src-attr 'none'");

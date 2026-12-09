@@ -38,3 +38,6 @@ if (masterStatus.every(Boolean)) {
 // Fail closed if the public research pages cannot be generated from their versioned sources.
 execFileSync('python3', ['labs/public/publish.py','public'], {stdio:'inherit',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
 console.log('Built public Genesis research centre, interactive labs and read-only JSON snapshots.');
+
+// Enforce same-origin scripts on static and generated research pages alike.
+execFileSync('python3', ['scripts/externalize-public-scripts.py', 'public'], {stdio:'inherit'});

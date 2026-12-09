@@ -24,7 +24,7 @@ class InlineScripts(HTMLParser):
         self.active = None
         self.scripts = []
 
-    def offset(self):
+    def source_position(self):
         line, col = self.getpos()
         return self.lines[line - 1] + col
 
@@ -41,14 +41,14 @@ class InlineScripts(HTMLParser):
             raise ValueError("duplicate script attribute")
         typ = (values.get("type") or "").strip().lower()
         raw = self.get_starttag_text()
-        self.active = (self.offset(), raw, values, typ)
+        self.active = (self.source_position(), raw, values, typ)
 
     def handle_endtag(self, tag):
         if tag != "script" or self.active is None:
             return
         start, raw, values, typ = self.active
         self.active = None
-        stop = self.offset()
+        stop = self.source_position()
         body = self.html[start + len(raw):stop]
         if "src" in values or typ in DATA_TYPES or not body.strip():
             return

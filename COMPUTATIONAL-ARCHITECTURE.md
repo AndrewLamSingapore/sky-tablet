@@ -31,10 +31,10 @@ All collected material is untrusted data. Role names or actor identifiers alone 
 
 ## First implementation
 
-`labs/evidence/intelligence.py` validates a local JSON candidate, assigns a deterministic SHA-256 fingerprint to the immutable claim/source fields and assesses role-bound review records. It never fetches a URL, writes the registry or changes the public API. A review must bind to the exact candidate fingerprint. A blocking verdict remains blocking even when later supplied alongside another review; duplicates per role are rejected. Editorial eligibility is not scientific approval.
+`labs/evidence/intelligence.py` validates a local JSON candidate, assigns a deterministic SHA-256 fingerprint to the immutable claim/source fields and assesses role-bound review records. It never fetches a URL, writes the registry or changes the public API. A review must bind to the exact candidate fingerprint. A blocking verdict dominates within the submitted review set; duplicates per role are rejected. This stateless first increment does not enforce historical review retention. Editorial eligibility is not scientific approval.
 
 ```sh
-python3 labs/evidence/intelligence.py example.json
+python3 labs/evidence/intelligence.py labs/evidence/intelligence-example.json
 python3 -m unittest discover -s labs/evidence -v
 npm run check
 npm run test:browser

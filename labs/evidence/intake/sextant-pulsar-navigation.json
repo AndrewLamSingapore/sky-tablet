@@ -1,0 +1,13 @@
+{
+  "candidate": {
+    "programme": "P03",
+    "claim": "NASA reports that SEXTANT demonstrated autonomous X-ray pulsar navigation in space in late 2017.",
+    "source_url": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-team-first-to-demonstrate-x-ray-navigation-in-space/",
+    "locator": "NASA Goddard mission report, demonstration description",
+    "retrieved_on": "2026-12-09",
+    "evidence_type": "testimony",
+    "limitations": "Institutional report, not independently replicated telemetry or a full technical assessment; no relationship to ancient monuments is established.",
+    "alternative": "Modern instrument timing and navigation can explain this result without any ancient encoding hypothesis."
+  },
+  "reviews": []
+}

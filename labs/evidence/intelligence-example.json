@@ -1,0 +1,13 @@
+{
+  "candidate": {
+    "programme": "P02",
+    "claim": "Synthetic intake example; no scientific finding",
+    "source_url": "https://example.org/method",
+    "locator": "Illustrative example only",
+    "retrieved_on": "2026-12-09",
+    "evidence_type": "synthetic_experiment",
+    "limitations": "Not a real source or reviewed claim",
+    "alternative": "No inference warranted"
+  },
+  "reviews": []
+}

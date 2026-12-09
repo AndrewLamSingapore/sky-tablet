@@ -1,0 +1,13 @@
+{
+  "candidate": {
+    "programme": "P03",
+    "claim": "Vondrak, Capitaine and Wallace published long-term precession expressions intended to improve applicability beyond the limited interval of the IAU 2006 model.",
+    "source_url": "https://doi.org/10.1051/0004-6361/201117274",
+    "locator": "Astronomy & Astrophysics 534, A22 (2011), abstract and introduction",
+    "retrieved_on": "2026-12-09",
+    "evidence_type": "peer_reviewed_interpretation",
+    "limitations": "Initial bibliographic and abstract retrieval only; check the 2012 corrigendum DOI 10.1051/0004-6361/201117274e, corrected coefficients and numerical fixtures before accepting the implementation.",
+    "alternative": "An appropriate independent ephemeris or precession implementation may provide a better reference for a specific epoch; no ancient alignment follows from model availability."
+  },
+  "reviews": []
+}

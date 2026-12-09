@@ -1,6 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const scriptTypes = new Set(['','text/javascript','application/javascript','module']);
 test('strict script policy keeps static and generated public experiences functional',async({page})=>{
+  test.setTimeout(120000);
   const errors=[],violations=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.exposeFunction('__recordSkyPolicyViolation',detail=>violations.push(detail));
@@ -12,12 +13,15 @@ test('strict script policy keeps static and generated public experiences functio
   });
   const paths=['/','/geometry-zh.html','/heritage.html','/experience.html','/interpretation-lens.html','/base-60.html','/royal-game-of-ur.html','/sources.html','/notes.html','/scored-shell.html','/babylon-film.html','/research/index.html','/research/evidence.html','/research/graph.html','/research/atlas-graph.html','/research/observatory.html','/research/academy.html'];
   for(const path of paths){
-    const response=await page.goto(path,{waitUntil:'domcontentloaded'});
+    const response=await page.request.get(path,{maxRedirects:0});
     expect(response?.status(),path).toBe(200);
     const csp=await response.headerValue('content-security-policy');
     const scriptDirective=csp.split(';').map(x=>x.trim()).find(x=>x.startsWith('script-src '));
     expect(scriptDirective,path).toBe("script-src 'self'");
     expect(csp,path).toContain("script-src-attr 'none'");
+    await page.goto(path,{waitUntil:'domcontentloaded'});
+    if(path==='/scored-shell.html') await page.waitForURL(url=>url.pathname==='/',{waitUntil:'domcontentloaded'});
+    else expect(new URL(page.url()).pathname,path).toBe(path);
     const scripts=await page.locator('script').evaluateAll(nodes=>nodes.map(n=>({type:(n.getAttribute('type')||'').toLowerCase(),src:n.getAttribute('src'),body:n.textContent.trim().length})));
     expect(scripts.filter(s=>scriptTypes.has(s.type)&&!s.src&&s.body),path).toEqual([]);
     if(path==='/research/graph.html'||path==='/research/atlas-graph.html'){

@@ -1,0 +1,12 @@
+# Sky Tablet — Project Genesis
+
+> Source-linked research and education. Exploratory hypotheses are not established scientific findings; collections are not a trading store.
+
+- [Overview](https://sky-tablet.vercel.app/)
+- [Research centre](https://sky-tablet.vercel.app/research/index.html)
+- [Evidence](https://sky-tablet.vercel.app/research/evidence.html)
+- [Sources](https://sky-tablet.vercel.app/sources.html)
+- [中文几何实验](https://sky-tablet.vercel.app/geometry-zh.html)
+- [Source and tests](https://github.com/AndrewLamSingapore/sky-tablet)
+
+Optional navigation aid, not evidence of indexing, AI ingestion or independent scientific validation.

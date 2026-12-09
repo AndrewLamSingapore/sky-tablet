@@ -64,6 +64,17 @@ class AcquisitionTests(unittest.TestCase):
         opener.return_value.open.assert_called_once()
         result.read.assert_called_once_with(MAX_BYTES + 1)
 
+    @patch("intelligence_acquire.build_opener")
+    def test_provider_media_type(self, opener):
+        result = opener.return_value.open.return_value.__enter__.return_value
+        result.status = 200
+        result.headers.get_content_type.return_value = "application/vnd.crossref-api-message+json"
+        result.read.return_value = response([ITEM])
+        self.assertEqual(fetch("P03", 1), response([ITEM]))
+        result.headers.get_content_type.return_value = "text/html"
+        with self.assertRaises(ValueError):
+            fetch("P03", 1)
+
     def test_stable_response_fingerprint(self):
         raw = response([ITEM])
         self.assertEqual(parse(raw)["response_sha256"], parse(raw)["response_sha256"])

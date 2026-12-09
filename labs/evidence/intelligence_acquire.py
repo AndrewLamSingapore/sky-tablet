@@ -22,6 +22,7 @@ QUERIES = {
 ENDPOINT = "https://api.crossref.org/works"
 MAX_BYTES = 524288
 MAX_ROWS = 10
+JSON_TYPES = ("application/json", "application/vnd.crossref-api-message+json")
 DOI = re.compile(r"10\.[0-9]{4,9}/[A-Za-z0-9._;()/+:\-]+", re.ASCII)
 
 
@@ -83,9 +84,9 @@ def normalize(raw, programme, rows, captured_at, origin):
 def fetch(programme, rows):
     url = request_url(programme, rows)
     opener = build_opener(ProxyHandler({}), NoRedirect())
-    req = Request(url, headers={"Accept": "application/json", "User-Agent": "SkyTabletGenesis/1.0 (manual bibliographic research)"})
+    req = Request(url, headers={"Accept": ", ".join(JSON_TYPES), "User-Agent": "SkyTabletGenesis/1.0 (manual bibliographic research)"})
     with opener.open(req, timeout=10) as response:
-        if response.status != 200 or response.headers.get_content_type() != "application/json":
+        if response.status != 200 or response.headers.get_content_type() not in JSON_TYPES:
             raise ValueError("Unexpected response status or media type")
         raw = response.read(MAX_BYTES + 1)
     return raw

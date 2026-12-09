@@ -83,3 +83,8 @@ Use Python 3.10 or newer. Retain the independently trusted SHA-256 receipt; tran
 ## Scientific intelligence foundation
 
 [Computational architecture](COMPUTATIONAL-ARCHITECTURE.md) · [Offline candidate intake](labs/evidence/intelligence.py) · [Synthetic intake example](labs/evidence/intelligence-example.json). This source increment provides structural review gating only; automated collection, independent reviewer identity, scientific acceptance and public publication are not enabled.
+
+
+## Technical interview and independent reproduction
+
+[Technical assessment, reproduction exercise and reviewer criteria](TECHNICAL_ASSESSMENT.md). Independent execution and interview results are not yet certified.

@@ -21,7 +21,12 @@ DAYS = tuple(range(36525))
 MIN_PHASE_SIGMA = 1e-12
 
 def _finite_number(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 def _unit_phase(value):
     return _finite_number(value) and 0 <= value <= 1
@@ -68,7 +73,10 @@ def decode(observed, candidates, signatures, sigma):
     scores=[sum(_phase_logpdf(a-b,sigma,normalizer) for a,b in zip(observed,s)) for s in signatures]
     z=logsumexp(scores)
     i=max(range(len(scores)),key=scores.__getitem__)
-    return {"best":candidates[i],"candidate_probability":math.exp(scores[i]-z),
+    # Subtract the maximum before normalization. Adding log(sum) to a
+    # large negative score can erase the normalization term entirely.
+    relative_mass=math.fsum(math.exp(score-scores[i]) for score in scores)
+    return {"best":candidates[i],"candidate_probability":1.0/relative_mass,
             "log_bayes_factor":z-math.log(len(scores)),"candidate_count":len(scores)}
 
 def posterior(log_bf, prior=.01):

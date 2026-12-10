@@ -50,6 +50,21 @@ class CosmicAddressTests(unittest.TestCase):
         for sigma in (0,-1,.11,float("nan")):
             with self.assertRaises(ValueError): c.decode(grid[0],days,grid,sigma)
 
+    def test_reject_nonfinite_and_extreme_noise(self):
+        for sigma in (1e-300, float("inf"), True):
+            with self.subTest(sigma=sigma), self.assertRaises(ValueError):
+                c.decode((.5,), ("a",), [(0.,)], sigma)
+        for phase in (float("nan"), float("inf"), -0.1, 1.1):
+            with self.subTest(phase=phase), self.assertRaises(ValueError):
+                c.decode((phase,), ("a",), [(0.,)], .01)
+            with self.assertRaises(ValueError):
+                c.decode((.5,), ("a",), [(phase,)], .01)
+        with self.assertRaises(ValueError):
+            c.posterior(float("nan"))
+        result = c.decode((.5,), ("a", "b"), [(.5,), (0.,)], c.MIN_PHASE_SIGMA)
+        self.assertTrue(math.isfinite(result["log_bayes_factor"]))
+        self.assertEqual(result["best"], "a")
+
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError): c.decode((.1,),[],[],.01)
         with self.assertRaises(ValueError): c.posterior(0,1)

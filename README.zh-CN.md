@@ -1,5 +1,18 @@
 # Sky Tablet — Project Genesis
 
+> English: [README.md](README.md)
+
+## 初次访问
+
+Sky Tablet 是 Project Genesis 研究与教育计划的源码仓库和公开体验。访客可探索历史资料、数值实验和学习体验，并区分资料来源与假设。
+
+[探索 Project Genesis](https://sky-tablet.vercel.app/) · [研究章程](docs/PROJECT-GENESIS.md) · [电影级旅程](https://sky-tablet.vercel.app/heritage.html)
+
+**当前边界：** 探索性假设并非已确立的科学发现；商业概念不是可购买的产品。
+
+[浏览完整作品集](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/README.zh-CN.md#精选项目)。
+
+
 **文明的考古。现实的架构。**
 
 一个使命，三翼对齐：独立研究、沉浸式教育体验，以及处于资质验证中的使命对齐商业。科学假设并非已确立的发现。统一的 V1–V7 网站发布在规范域名。其 2026 年 12 月 3 日独立公开审计通过 29/29 项检查，包括只读 API 响应。它不是交易商店，也非独立验证的科学。

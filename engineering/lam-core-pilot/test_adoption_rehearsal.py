@@ -118,6 +118,14 @@ class AdoptionRehearsal(unittest.TestCase):
         self.assertEqual(self.compare(seed)[0],
                          ("error", "ValueError", "Empty or invalid field"))
 
+    def test_unqualified_version_uses_standalone_path(self):
+        with mock.patch.object(registry, "version", return_value="0.2.0"):
+            self.assertIsNone(registry._load_shared_validator())
+        with mock.patch.object(registry, "version", side_effect=registry.PackageNotFoundError("lam-core")):
+            self.assertIsNone(registry._load_shared_validator())
+        with mock.patch.object(registry, "version", return_value="0.1.0"):
+            self.assertIs(registry._load_shared_validator(), require_nonblank)
+
     def test_installed_shared_validator_is_used(self):
         self.assertIs(registry._shared_require_nonblank, require_nonblank)
         with mock.patch.object(registry, "_shared_require_nonblank", wraps=require_nonblank) as validator:

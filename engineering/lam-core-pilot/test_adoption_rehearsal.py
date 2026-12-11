@@ -1,6 +1,6 @@
-"""Test-only differential rehearsal of the proposed text adapter.
+"""Differential regression checks for the shared text adapter.
 
-No production source or runtime dependency is changed by this test.
+Compare the installed shared path and standard-library fallback against the original predicate.
 """
 import copy
 import json
@@ -9,6 +9,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from lam_core import require_nonblank
@@ -20,11 +21,7 @@ import registry
 OLD = "            if any(not isinstance(row[k],str) or not row[k].strip() for row in rows for k in keys): raise ValueError('Empty or invalid field')"
 NEW = """            for row in rows:
                 for k in keys:
-                    value = row[k]
-                    try:
-                        require_nonblank(value)
-                    except ValueError:
-                        raise ValueError('Empty or invalid field') from None"""
+                    _require_registry_text(row[k])"""
 TABLES = {
     "source": ("id", "title", "url", "kind", "scope"),
     "claim": ("id", "statement", "source_id", "locator", "evidence_type", "uncertainty", "review"),
@@ -40,16 +37,16 @@ SEED = {
 }
 
 
-def candidate_module():
+def baseline_module():
     # Execute only the checked-out repository's own source with a single,
     # guarded substitution. A changed production predicate fails the rehearsal.
     source = (ROOT / "registry.py").read_text(encoding="utf-8")
-    if source.count(OLD) != 1:
+    if source.count(NEW) != 1:
         raise AssertionError("Registry predicate changed; requalify adapter")
     candidate = types.ModuleType("registry_adapter_rehearsal")
     candidate.__file__ = str(ROOT / "registry.py")
     candidate.require_nonblank = require_nonblank
-    exec(compile(source.replace(OLD, NEW, 1), candidate.__file__, "exec"),
+    exec(compile(source.replace(NEW, OLD, 1), candidate.__file__, "exec"),
          candidate.__dict__)
     return candidate
 
@@ -75,11 +72,13 @@ def outcome(module, seed):
 class AdoptionRehearsal(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.candidate = candidate_module()
+        cls.baseline = baseline_module()
 
     def compare(self, seed):
-        original = outcome(registry, seed)
-        self.assertEqual(original, outcome(self.candidate, seed))
+        original = outcome(self.baseline, seed)
+        self.assertEqual(original, outcome(registry, seed))
+        with mock.patch.object(registry, "_shared_require_nonblank", None):
+            self.assertEqual(original, outcome(registry, seed))
         return original
 
     def test_valid_fixture_and_actual_seed(self):
@@ -119,7 +118,13 @@ class AdoptionRehearsal(unittest.TestCase):
         self.assertEqual(self.compare(seed)[0],
                          ("error", "ValueError", "Empty or invalid field"))
 
+    def test_installed_shared_validator_is_used(self):
+        self.assertIs(registry._shared_require_nonblank, require_nonblank)
+        with mock.patch.object(registry, "_shared_require_nonblank", wraps=require_nonblank) as validator:
+            self.assertEqual(self.compare(SEED)[0][0], "ok")
+            self.assertEqual(validator.call_count, 20)
+
     def test_numeric_path_unchanged(self):
-        self.assertEqual(registry.experiment(), self.candidate.experiment())
+        self.assertEqual(registry.experiment(), self.baseline.experiment())
         self.assertEqual(registry.experiment(height=True),
-                         self.candidate.experiment(height=True))
+                         self.baseline.experiment(height=True))

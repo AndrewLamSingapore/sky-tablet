@@ -2,6 +2,17 @@
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
+## First-time visitor
+
+Sky Tablet is the repository and public experience for Project Genesis, a research and education programme. Visitors can explore historical material, numerical experiments and learning experiences while distinguishing sources from hypotheses.
+
+[Explore Project Genesis](https://sky-tablet.vercel.app/) · [Research charter](docs/PROJECT-GENESIS.md) · [Cinematic journey](https://sky-tablet.vercel.app/heritage.html)
+
+**What is established:** Exploratory hypotheses are not established scientific findings; commerce concepts are not purchasable products.
+
+[Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
+
+
 **The archaeology of civilisation. The architecture of reality.**
 
 One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified V1–V7 site is published at the canonical domain. Its 3 December 2026 independent public audit passed 29/29 checks, including read-only API responses. It is not a trading store or independently validated science.

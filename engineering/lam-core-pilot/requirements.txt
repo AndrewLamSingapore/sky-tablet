@@ -1,0 +1,1 @@
+lam-core @ git+https://github.com/AndrewLamSingapore/AndrewLamSingapore.git@0d6b5905fea0befa1d94eda52fb0247310d5a982#subdirectory=engineering/python/lam-core

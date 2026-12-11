@@ -6,12 +6,23 @@ import math
 import sqlite3
 from pathlib import Path
 
-try:
-    from lam_core import require_nonblank as _shared_require_nonblank
-except ModuleNotFoundError as exc:
-    if exc.name != 'lam_core':
-        raise
-    _shared_require_nonblank = None
+from importlib.metadata import PackageNotFoundError, version
+
+
+def _load_shared_validator():
+    # Only the qualified release is eligible. Uninstalled or different
+    # versions retain the existing standalone behavior; no network access.
+    try:
+        installed = version('lam-core')
+    except PackageNotFoundError:
+        return None
+    if installed != '0.1.0':
+        return None
+    from lam_core import require_nonblank
+    return require_nonblank
+
+
+_shared_require_nonblank = _load_shared_validator()
 
 
 def _require_registry_text(value):

@@ -17,6 +17,19 @@ DIRECTIONS = tuple(tuple(x/math.sqrt(sum(y*y for y in v)) for x in v)
 STATES = tuple(itertools.product((-600.,0.,600.), repeat=3))
 STATES = tuple((*r, t) for r in STATES for t in (-.002,0.,.002))
 DAYS = tuple(range(36525))
+# Explicit numerical domain for the synthetic experiment, not a physical limit.
+MIN_PHASE_SIGMA = 1e-12
+
+def _finite_number(value):
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+def _unit_phase(value):
+    return _finite_number(value) and 0 <= value <= 1
 
 def wrap(x, period=1.0):
     return (x+period/2) % period-period/2
@@ -26,8 +39,8 @@ def logsumexp(values):
     return m+math.log(math.fsum(math.exp(v-m) for v in values))
 
 def _phase_normalizer(sigma):
-    if not 0 < sigma <= .1:
-        raise ValueError("phase sigma must be in (0, 0.1]")
+    if not _finite_number(sigma) or not MIN_PHASE_SIGMA <= sigma <= .1:
+        raise ValueError("phase sigma must be finite and in [1e-12, 0.1]")
     return math.log(sigma*math.sqrt(2*math.pi))
 
 def _phase_logpdf(error, sigma, normalizer):
@@ -35,6 +48,8 @@ def _phase_logpdf(error, sigma, normalizer):
     return logsumexp([-0.5*((error+k)/sigma)**2 for k in (-1,0,1)])-normalizer
 
 def phase_logpdf(error, sigma):
+    if not _finite_number(error):
+        raise ValueError("phase error must be finite")
     return _phase_logpdf(error, sigma, _phase_normalizer(sigma))
 
 def pulse_signature(state):
@@ -50,17 +65,24 @@ def decode(observed, candidates, signatures, sigma):
         raise ValueError("empty or mismatched candidate grid")
     if any(len(s)!=len(observed) for s in signatures):
         raise ValueError("signature length mismatch")
+    if not all(_unit_phase(x) for x in observed) or any(not all(_unit_phase(x) for x in signature) for signature in signatures):
+        raise ValueError("phase observations and signatures must be finite in [0, 1]")
     # The same sigma applies to every phase and every candidate. Validate and
     # compute its log normalization once, preserving all likelihood arithmetic.
     normalizer=_phase_normalizer(sigma)
     scores=[sum(_phase_logpdf(a-b,sigma,normalizer) for a,b in zip(observed,s)) for s in signatures]
     z=logsumexp(scores)
     i=max(range(len(scores)),key=scores.__getitem__)
-    return {"best":candidates[i],"candidate_probability":math.exp(scores[i]-z),
+    # Subtract the maximum before normalization. Adding log(sum) to a
+    # large negative score can erase the normalization term entirely.
+    relative_mass=math.fsum(math.exp(score-scores[i]) for score in scores)
+    return {"best":candidates[i],"candidate_probability":1.0/relative_mass,
             "log_bayes_factor":z-math.log(len(scores)),"candidate_count":len(scores)}
 
 def posterior(log_bf, prior=.01):
-    if not 0 < prior < 1:
+    if not _finite_number(log_bf):
+        raise ValueError("log Bayes factor must be finite")
+    if not _finite_number(prior) or not 0 < prior < 1:
         raise ValueError("prior must be strictly between zero and one")
     x=log_bf+math.log(prior/(1-prior))
     return 1/(1+math.exp(-x)) if x>=0 else math.exp(x)/(1+math.exp(x))

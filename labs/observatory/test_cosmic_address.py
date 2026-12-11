@@ -46,9 +46,45 @@ class CosmicAddressTests(unittest.TestCase):
         for sigma in (.0003,.003,.1):
             for observed in (grid[0],grid[199],(.999,.001,.5,.7)):
                 with self.subTest(sigma=sigma,observed=observed):
-                    self.assertEqual(c.decode(observed,days,grid,sigma), original(observed,days,grid,sigma))
+                    actual=c.decode(observed,days,grid,sigma)
+                    expected=original(observed,days,grid,sigma)
+                    self.assertEqual(actual["best"],expected["best"])
+                    self.assertEqual(actual["candidate_count"],expected["candidate_count"])
+                    self.assertEqual(actual["log_bayes_factor"],expected["log_bayes_factor"])
+                    self.assertTrue(math.isclose(actual["candidate_probability"],expected["candidate_probability"],rel_tol=1e-12,abs_tol=1e-15))
         for sigma in (0,-1,.11,float("nan")):
             with self.assertRaises(ValueError): c.decode(grid[0],days,grid,sigma)
+
+    def test_reject_nonfinite_and_extreme_noise(self):
+        for sigma in (1e-300, float("inf"), True):
+            with self.subTest(sigma=sigma), self.assertRaises(ValueError):
+                c.decode((.5,), ("a",), [(0.,)], sigma)
+        for phase in (float("nan"), float("inf"), -0.1, 1.1):
+            with self.subTest(phase=phase), self.assertRaises(ValueError):
+                c.decode((phase,), ("a",), [(0.,)], .01)
+            with self.assertRaises(ValueError):
+                c.decode((.5,), ("a",), [(phase,)], .01)
+        with self.assertRaises(ValueError):
+            c.posterior(float("nan"))
+        result = c.decode((.5,), ("a", "b"), [(.5,), (0.,)], c.MIN_PHASE_SIGMA)
+        self.assertTrue(math.isfinite(result["log_bayes_factor"]))
+        self.assertEqual(result["best"], "a")
+
+    def test_equal_low_likelihood_candidates_share_posterior_mass(self):
+        for count in (2, 3, 17):
+            result=c.decode((.25,),tuple(range(count)),[(0.,)]*count,c.MIN_PHASE_SIGMA)
+            self.assertEqual(result["best"],0)
+            self.assertAlmostEqual(result["candidate_probability"],1/count)
+            self.assertTrue(math.isfinite(result["log_bayes_factor"]))
+
+    def test_unrepresentable_integer_is_rejected_cleanly(self):
+        huge=10**1000
+        with self.assertRaises(ValueError):
+            c.decode((huge,),("a",),[(0.,)],.01)
+        with self.assertRaises(ValueError):
+            c.phase_logpdf(huge,.01)
+        with self.assertRaises(ValueError):
+            c.posterior(huge)
 
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError): c.decode((.1,),[],[],.01)

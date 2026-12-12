@@ -51,7 +51,7 @@ jobs:
           print('Exact production pages, security headers and API validation: PASS')
           PY
       - run: npm run test:browser -- --reporter=line
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: production-browser-failure-evidence

@@ -3,6 +3,7 @@ import argparse
 import html
 import json
 import math
+import os
 import sqlite3
 from pathlib import Path
 
@@ -10,8 +11,10 @@ from importlib.metadata import PackageNotFoundError, version
 
 
 def _load_shared_validator():
-    # Only the qualified release is eligible. Uninstalled or different
-    # versions retain the existing standalone behavior; no network access.
+    # A deployment must deliberately opt in after installing the hash-pinned
+    # wheel. An ambient package with the same version does not enable adoption.
+    if os.getenv('SKY_TABLET_LAM_CORE_ENABLED') != '1':
+        return None
     try:
         installed = version('lam-core')
     except PackageNotFoundError:

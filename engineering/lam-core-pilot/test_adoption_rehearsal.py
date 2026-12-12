@@ -118,6 +118,10 @@ class AdoptionRehearsal(unittest.TestCase):
         self.assertEqual(self.compare(seed)[0],
                          ("error", "ValueError", "Empty or invalid field"))
 
+    def test_installed_package_requires_explicit_opt_in(self):
+        with mock.patch.dict(registry.os.environ, {'SKY_TABLET_LAM_CORE_ENABLED': '0'}):
+            self.assertIsNone(registry._load_shared_validator())
+
     def test_unqualified_version_uses_standalone_path(self):
         with mock.patch.object(registry, "version", return_value="0.2.0"):
             self.assertIsNone(registry._load_shared_validator())

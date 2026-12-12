@@ -79,7 +79,7 @@ Subscription routes share origin validation, an eight-second provider timeout an
 Repository advertising creative, generated through the bounded Higgsfield
 campaign (batch 2026-10-22, zero retries, under the US$0.03 cap):
 
-![Sky Tablet campaign visual](docs/ads/ad-1600x900.png)
+[View the original Sky Tablet campaign visual (archived at the audited source revision)](https://github.com/AndrewLamSingapore/sky-tablet/blob/c9c01e717d8ad6810af122ede1c220225be73436/docs/ads/ad-1600x900.png). The original 1,419,235-byte PNG is preserved in Git history (blob `ff3a5905669bd6009040a599fee7fa6c742a47f8`); it is not required by the current educational or cinematic runtime.
 
 ## Cinematic experience standard
 

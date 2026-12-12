@@ -14,10 +14,35 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12'
-      - name: Install pinned package candidate
-        run: python -m pip install --no-deps -r engineering/lam-core-pilot/requirements.txt
+          python-version: '3.12.16'
+      - name: Check out qualified foundation source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: AndrewLamSingapore/AndrewLamSingapore
+          ref: e3528ad522219da96e1a9e9eb378c47b80771e33
+          path: .lam-foundation
+          persist-credentials: false
+      - name: Rebuild and verify the qualified wheel
+        env:
+          SOURCE_DATE_EPOCH: '1735689600'
+          PYTHONHASHSEED: '0'
+        run: |
+          set -eu
+          test "$(git -C .lam-foundation rev-parse HEAD)" = e3528ad522219da96e1a9e9eb378c47b80771e33
+          python -m pip install 'setuptools==80.9.0' 'wheel==0.45.1'
+          python -m pip wheel --no-build-isolation --no-deps --no-cache-dir --wheel-dir "$RUNNER_TEMP/lam-wheel" .lam-foundation/engineering/python/lam-core
+          python -m pip install --no-index --no-deps --require-hashes --find-links "$RUNNER_TEMP/lam-wheel" -r engineering/lam-core-pilot/requirements.txt
+          python -m pip check
+          rm -rf .lam-foundation
       - name: Compare registry behavior
+        env:
+          SKY_TABLET_LAM_CORE_ENABLED: '1'
         run: python -m unittest discover -s engineering/lam-core-pilot -v
-      - name: Check existing registry tests
+      - name: Check existing registry tests with shared validator
+        env:
+          SKY_TABLET_LAM_CORE_ENABLED: '1'
         run: python -m unittest discover -s labs/evidence -v
+      - name: Check default standalone behavior with package installed
+        run: python -m unittest discover -s labs/evidence -v
+      - name: Verify standalone registry without installed packages
+        run: python -S -m unittest discover -s labs/evidence -v

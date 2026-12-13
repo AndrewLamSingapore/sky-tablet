@@ -27,7 +27,7 @@ jobs:
           required = [
               Path('index.html'),
               Path('heritage.html'),
-              Path('commerce.css'),
+              Path('editorial.css'),
               Path('legacy-scene.js'),
               Path('experience.html'),
               Path('cinematic-score.js'),

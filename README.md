@@ -17,7 +17,7 @@ Sky Tablet is the repository and public experience for Project Genesis, a resear
 
 One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified V1–V7 site is published at the canonical domain. Its 3 December 2026 independent public audit passed 29/29 checks, including read-only API responses. It is not a trading store or independently validated science.
 
-[Research charter](docs/PROJECT-GENESIS.md) · [Evolution and evaluation](docs/GENESIS-EVOLUTION.md) · [Sky Tablet](https://sky-tablet.vercel.app/) · [Original cinematic journey](https://sky-tablet.vercel.app/heritage.html)
+[Evolution and evaluation](docs/GENESIS-EVOLUTION.md)
 
 Research begins with the exploratory Earth–pyramid calculator; Experience reuses the cinematic journey, Interpretation Lens, Base-60, Royal Game of Ur and source library. Commerce concepts are educational only and not purchasable. Generic retail remains preserved at [commerce archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202); original cinematic source remains at [cinematic archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
 

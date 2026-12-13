@@ -25,7 +25,7 @@ Research begins with the exploratory Earth–pyramid calculator; Experience reus
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
 
-Authority Engine's live browser evidence pipeline captures its public production surface using Chromium and WebKit. Its permanent navigation and recurring checks are tracked in [PR #181](https://github.com/AndrewLamSingapore/authority-engine/pull/181). These links are a shared discovery pathway, not a claim that this repository's latest deployed revision was tested by that pipeline. Inspect the owning project's source, current CI and deployment separately. No private data, runtime authority or product ownership is transferred.
+Authority Engine's [browser audit pipeline](https://github.com/AndrewLamSingapore/authority-engine/pull/181) checks its own public surface. This project's current deployment and CI require separate verification.
 
 ## How it works — public engine and evidence
 
@@ -58,15 +58,6 @@ Current portfolio references: [STATUS.md](https://github.com/AndrewLamSingapore/
 ## Cloud Engineering Lab
 [Practical cloud and DevOps learning](docs/CLOUD-ENGINEERING-LAB.md) connects Linux, Python, Shell, Git, Azure and infrastructure automation to Genesis. Start locally with `python3 labs/cloud/pyramid_lab.py` and `python3 -m unittest discover -s labs/cloud -p 'test_*.py'`. This is a learning track, not a new cloud deployment or certification claim.
 
-<!-- portfolio-cinematic-alignment-20261202 -->
-## The wider journey — from experience to possibility
-
-Project Genesis: research, cinematic education, mission-aligned collections in qualification and applied cloud engineering. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
-
-[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
-
-This consolidated source candidate adds the Genesis research and education releases. Actual website availability and independent acceptance remain separate from source visibility. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
-<!-- /portfolio-cinematic-alignment-20261202 -->
 
 ## Cosmic Address Laboratory — synthetic research candidate
 

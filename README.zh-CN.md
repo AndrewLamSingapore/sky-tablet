@@ -1,4 +1,8 @@
+[![Sky Tablet](docs/repository-banner.svg)](https://sky-tablet.vercel.app/)
+
 # Sky Tablet — Project Genesis
+
+**探索文明，以证据检验假设。**
 
 > English: [README.md](README.md)
 

@@ -1,0 +1,2 @@
+# Qualified wheel from foundation e3528ad522219da96e1a9e9eb378c47b80771e33
+lam-core==0.1.0 --hash=sha256:f3746eeb49383493fcebd6d92b85eeafb7c807892f94b7b873d5cb420b8570f6

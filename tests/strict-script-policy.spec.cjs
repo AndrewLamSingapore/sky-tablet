@@ -55,3 +55,31 @@ test('strict script policy keeps static and generated public experiences functio
   expect(errors).toEqual([]);
   expect(violations).toEqual([]);
 });
+
+test('learning checklist reports failed saves and preserves unreadable progress',async({page})=>{
+  const key='sky-tablet-lens-v2-checklist';
+  await page.goto('/interpretation-lens.html');
+  await page.evaluate(key=>localStorage.setItem(key,'{invalid'),key);
+  await page.reload();
+  await expect(page.locator('#progress')).toContainText('Saved progress could not be read');
+  await page.locator('[data-id="observe"]').check();
+  await expect(page.locator('#progress')).toContainText('Changes are not saved');
+  expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe('{invalid');
+  await page.getByRole('button',{name:'Reset my checklist'}).click();
+  await expect(page.locator('#progress')).toHaveText('0 of 4 stages completed.');
+  expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBeNull();
+  await page.evaluate(()=>{
+    const original=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key==='sky-tablet-lens-v2-checklist') throw new DOMException('Quota exceeded','QuotaExceededError');
+      return original.call(this,key,value);
+    };
+  });
+  await page.locator('[data-id="observe"]').check();
+  await expect(page.locator('#progress')).toContainText('Changes are not saved');
+  await page.reload();
+  await expect(page.locator('[data-id="observe"]')).not.toBeChecked();
+  await page.locator('[data-id="calculate"]').check();
+  await page.reload();
+  await expect(page.locator('[data-id="calculate"]')).toBeChecked();
+});

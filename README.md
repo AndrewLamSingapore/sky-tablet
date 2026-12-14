@@ -21,12 +21,6 @@ One mission, three aligned wings: independent research, immersive educational ex
 
 Research begins with the exploratory Earth–pyramid calculator; Experience reuses the cinematic journey, Interpretation Lens, Base-60, Royal Game of Ur and source library. Commerce concepts are educational only and not purchasable. Generic retail remains preserved at [commerce archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/commerce-20261202); original cinematic source remains at [cinematic archive](https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202).
 
-## Public verification pathway
-
-[Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
-
-Authority Engine's [browser audit pipeline](https://github.com/AndrewLamSingapore/authority-engine/pull/181) checks its own public surface. This project's current deployment and CI require separate verification.
-
 ## How it works — public engine and evidence
 
 **Project Genesis — evidence registry, scientific graph, Observatory, research API, cloud engineering, free learning and collections in qualification.**

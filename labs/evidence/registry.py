@@ -3,8 +3,41 @@ import argparse
 import html
 import json
 import math
+import os
 import sqlite3
 from pathlib import Path
+
+from importlib.metadata import PackageNotFoundError, version
+
+
+def _load_shared_validator():
+    # A deployment must deliberately opt in after installing the hash-pinned
+    # wheel. An ambient package with the same version does not enable adoption.
+    if os.getenv('SKY_TABLET_LAM_CORE_ENABLED') != '1':
+        return None
+    try:
+        installed = version('lam-core')
+    except PackageNotFoundError:
+        return None
+    if installed != '0.1.0':
+        return None
+    from lam_core import require_nonblank
+    return require_nonblank
+
+
+_shared_require_nonblank = _load_shared_validator()
+
+
+def _require_registry_text(value):
+    # Keep the existing standalone, standard-library-only execution path.
+    if _shared_require_nonblank is None:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('Empty or invalid field')
+    else:
+        try:
+            _shared_require_nonblank(value)
+        except ValueError:
+            raise ValueError('Empty or invalid field') from None
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA = '''
@@ -22,7 +55,9 @@ def build(db, seed=ROOT/'seed.json'):
     with db:
         for table, keys in [('source',('id','title','url','kind','scope')),('claim',('id','statement','source_id','locator','evidence_type','uncertainty','review')),('hypothesis',('id','statement','test','status')),('relation',('claim_id','hypothesis_id','role','note'))]:
             rows=data[table]
-            if any(not isinstance(row[k],str) or not row[k].strip() for row in rows for k in keys): raise ValueError('Empty or invalid field')
+            for row in rows:
+                for k in keys:
+                    _require_registry_text(row[k])
             db.executemany(f'INSERT INTO {table} VALUES ({",".join("?" for _ in keys)})',([row[k] for k in keys] for row in rows))
     db.row_factory=sqlite3.Row
     return db

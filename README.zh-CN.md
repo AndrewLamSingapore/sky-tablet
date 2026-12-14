@@ -1,5 +1,7 @@
 # Sky Tablet — Project Genesis
 
+**探索文明，以证据检验假设。**
+
 > English: [README.md](README.md)
 
 ## 初次访问

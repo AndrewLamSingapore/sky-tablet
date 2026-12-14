@@ -40,6 +40,16 @@ test('strict script policy keeps static and generated public experiences functio
       await page.locator('input[type=radio]').first().check();
       await page.getByRole('button',{name:'Check answers'}).click();
       await expect(page.locator('#score')).toContainText('/ 6');
+      await expect(page.locator('#feedback1')).toHaveText('Unanswered. Select an answer to receive feedback.');
+      await page.locator('input[name="q0"][value="1"]').check();
+      await expect(page.locator('#score')).toBeEmpty();
+      await expect(page.locator('#feedback0')).toBeEmpty();
+      await page.getByRole('button',{name:'Check answers'}).click();
+      await expect(page.locator('#score')).toContainText('1 / 6');
+      await expect(page.locator('#feedback0')).toContainText('Correct.');
+      await page.getByRole('button',{name:'Reset'}).click();
+      await expect(page.locator('#score')).toBeEmpty();
+      await expect(page.locator('#feedback0')).toBeEmpty();
     }
   }
   expect(errors).toEqual([]);

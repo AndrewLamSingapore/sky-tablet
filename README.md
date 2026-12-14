@@ -1,3 +1,5 @@
+[![Sky Tablet](docs/repository-banner.svg)](https://sky-tablet.vercel.app/)
+
 # Sky Tablet — Project Genesis
 
 **Explore civilisation. Test ideas against evidence.**

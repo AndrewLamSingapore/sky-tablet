@@ -26,8 +26,11 @@ test('a failed video offers a return and playing another pauses its peer',async(
 test('archived local preview decodes, plays and seeks',async({page})=>{
  await page.goto('/babylon-film.html');
  const video=page.locator('video').first();
+ // Keep the player in the viewport: WebKit may suspend offscreen media.
+ await video.scrollIntoViewIfNeeded();
+ await expect(video).toBeInViewport();
  await video.evaluate(async clip=>{clip.muted=true;await clip.play()});
- await expect.poll(()=>video.evaluate(clip=>clip.currentTime)).toBeGreaterThan(0);
+ await expect.poll(()=>video.evaluate(clip=>clip.currentTime),{message:'Visible local preview must actually advance'}).toBeGreaterThan(0);
  await video.evaluate(clip=>{clip.pause();clip.currentTime=Math.min(2,clip.duration/2)});
  await expect.poll(()=>video.evaluate(clip=>clip.readyState)).toBeGreaterThanOrEqual(2);
  expect(await video.evaluate(clip=>clip.error?.message||null)).toBeNull();

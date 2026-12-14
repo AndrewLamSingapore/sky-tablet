@@ -19,4 +19,47 @@
 <h2>Three ways to interpret a reconstruction</h2><div class="lens"><section><h3>Evidence</h3><p>Physical artifacts, primary texts, and historically documented practices.</p></section><section><h3>Interpretation</h3><p>Scholarly inferences and modern playable rules that fill gaps in the surviving record.</p></section><section><h3>Imagination</h3><p>Creative presentation and educational interactions that do not claim ancient authenticity.</p></section></div>
 <h2>A guided learning journey</h2><p>Work through these short stages in order, or open any topic independently.</p><div class="step"><strong>1. Observe:</strong> Visit the stone tablet and notice which parts of the scene are documented and which are authored. <a href="/heritage.html?scene=tablet">Open the tablet →</a></div><div class="step"><strong>2. Calculate:</strong> Learn how place value works in base 60. <a href="/base-60.html">Explore numbers →</a></div><div class="step"><strong>3. Play:</strong> Test chance and strategy on the Royal Game of Ur board. <a href="/royal-game-of-ur.html">Open the game →</a></div><div class="step"><strong>4. Verify:</strong> Compare the playable reconstruction against what the artifacts and later texts actually establish. <a href="/sources.html">Review sources →</a></div>
 <h2>Learning checklist</h2><p class="small">This checklist is stored only in this browser. It does not send activity to a server.</p><div id="checks"><label><input type="checkbox" data-id="observe"> I can distinguish evidence from artistic interpretation.</label><p><label><input type="checkbox" data-id="calculate"> I can explain a base-60 place value.</label></p><p><label><input type="checkbox" data-id="play"> I can explain how the game rules are reconstructed.</label></p><p><label><input type="checkbox" data-id="verify"> I have consulted the source library.</label></p></div><p id="progress" role="status" aria-live="polite"></p><button id="reset">Reset my checklist</button>
-<script>(()=>{const key='sky-tablet-lens-v2-checklist';const boxes=[...document.querySelectorAll('[data-id]')];function show(){document.getElementById('progress').textContent=boxes.filter(x=>x.checked).length+' of 4 stages completed.'}try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach(x=>x.checked=saved.includes(x.dataset.id))}catch(e){}show();boxes.forEach(x=>x.addEventListener('change',()=>{try{localStorage.setItem(key,JSON.stringify(boxes.filter(y=>y.checked).map(y=>y.dataset.id)))}catch(e){}show()}));document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);try{localStorage.removeItem(key)}catch(e){}show()})})();</script></main></body></html>
+<script>(() => {
+  const key = 'sky-tablet-lens-v2-checklist';
+  const boxes = [...document.querySelectorAll('#checks [data-id]')];
+  const progress = document.getElementById('progress');
+  const ids = new Set(boxes.map(box => box.dataset.id));
+  let blocked = false;
+  function show(message = '') {
+    progress.textContent = boxes.filter(box => box.checked).length + ' of ' + boxes.length + ' stages completed.' + (message ? ' ' + message : '');
+  }
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw !== null) {
+      const saved = JSON.parse(raw);
+      if (!Array.isArray(saved) || saved.some(id => !ids.has(id))) throw new Error('Invalid checklist');
+      boxes.forEach(box => { box.checked = saved.includes(box.dataset.id); });
+    }
+    show();
+  } catch {
+    blocked = true;
+    show('Saved progress could not be read. Existing data is preserved; reset explicitly to start over, or reload to retry.');
+  }
+  boxes.forEach(box => box.addEventListener('change', () => {
+    if (blocked) {
+      show('Changes are not saved. Reset explicitly or reload to retry.');
+      return;
+    }
+    try {
+      localStorage.setItem(key, JSON.stringify(boxes.filter(item => item.checked).map(item => item.dataset.id)));
+      show();
+    } catch {
+      show('Changes are not saved. Browser storage is unavailable.');
+    }
+  }));
+  document.getElementById('reset').addEventListener('click', () => {
+    try {
+      localStorage.removeItem(key);
+      blocked = false;
+      boxes.forEach(box => { box.checked = false; });
+      show();
+    } catch {
+      show('Reset failed. Stored progress may still exist.');
+    }
+  });
+})();</script></main></body></html>

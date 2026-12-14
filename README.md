@@ -1,5 +1,7 @@
 # Sky Tablet — Project Genesis
 
+**Explore civilisation. Test ideas against evidence.**
+
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
 ## First-time visitor

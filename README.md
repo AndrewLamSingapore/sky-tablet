@@ -8,7 +8,7 @@
 
 ## First-time visitor
 
-Sky Tablet is Project Genesis, a historical research and education website with interactive numerical experiments. Start with the Earth–pyramid geometry calculator to change dimensions or scale and compare the resulting values; explore historical sources separately. Numerical similarities are not proof of ancient intent.
+Explore ancient civilisations through historical sources, astronomy and numerical experiments. Start with the Earth–pyramid geometry calculator: change dimensions and compare results. Numerical similarities do not establish ancient intent.
 
 [Explore Project Genesis](https://sky-tablet.vercel.app/) · [Research charter](docs/PROJECT-GENESIS.md) · [Cinematic journey](https://sky-tablet.vercel.app/heritage.html)
 
@@ -16,8 +16,6 @@ Sky Tablet is Project Genesis, a historical research and education website with 
 
 [Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
 
-
-**The archaeology of civilisation. The architecture of reality.**
 
 One mission, three aligned wings: independent research, immersive educational experiences, and mission-aligned commerce in qualification. Scientific hypotheses are not established findings. The unified V1–V7 site is published at the canonical domain. Its 3 December 2026 independent public audit passed 29/29 checks, including read-only API responses. It is not a trading store or independently validated science.
 

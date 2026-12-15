@@ -8,7 +8,7 @@
 
 ## 初次访问
 
-Sky Tablet 是 Project Genesis 的历史研究与教育网站，提供互动数值实验。可先使用地球—金字塔几何计算器，改变尺寸或比例并比较计算结果，再独立查阅历史资料。数值相近并不能证明古人的设计意图。
+通过历史资料、天文知识与数值实验探索古代文明。先试用地球—金字塔几何计算器，调整尺寸并比较结果。数值相近并不能证明古人的设计意图。
 
 [探索 Project Genesis](https://sky-tablet.vercel.app/) · [研究章程](docs/PROJECT-GENESIS.md) · [电影级旅程](https://sky-tablet.vercel.app/heritage.html)
 
@@ -16,8 +16,6 @@ Sky Tablet 是 Project Genesis 的历史研究与教育网站，提供互动数�
 
 [浏览完整作品集](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/README.zh-CN.md#精选项目)。
 
-
-**文明的考古。现实的架构。**
 
 一个使命，三翼对齐：独立研究、沉浸式教育体验，以及处于资质验证中的使命对齐商业。科学假设并非已确立的发现。统一的 V1–V7 网站发布在规范域名。其 2026 年 12 月 3 日独立公开审计通过 29/29 项检查，包括只读 API 响应。它不是交易商店，也非独立验证的科学。
 

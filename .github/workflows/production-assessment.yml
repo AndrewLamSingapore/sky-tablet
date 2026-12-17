@@ -12,8 +12,8 @@ jobs:
     env:
       SKY_BASE_URL: https://sky-tablet.vercel.app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: npm
@@ -51,7 +51,7 @@ jobs:
           print('Exact production pages, security headers and API validation: PASS')
           PY
       - run: npm run test:browser -- --reporter=line
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
           name: production-browser-failure-evidence

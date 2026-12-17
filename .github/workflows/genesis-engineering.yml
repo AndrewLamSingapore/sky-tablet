@@ -18,10 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Research regression tests
-        run: |
-          for lab in evidence observatory api public operations atlas education; do
-            python3 -m unittest discover -s "labs/$lab" -v || exit 1
-          done
+        run: python3 scripts/test_research.py
       - name: Recovery receipt
         run: python3 labs/operations/operations.py recover "$RUNNER_TEMP/genesis-recovery"
       - name: Static generation

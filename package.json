@@ -10,7 +10,7 @@
     "build": "node scripts/build.mjs",
     "serve": "npm run build && node scripts/serve.mjs",
     "test:browser": "playwright test --workers=1",
-    "check": "npm test && npm run test:research && node scripts/check-status-authority.mjs && npm run build",
+    "check": "npm test && npm run test:research && python3 scripts/check_status_authority.py && npm run build",
     "test:research": "python3 scripts/test_research.py"
   },
   "engines": {

@@ -85,3 +85,22 @@ test('V7 learning edition and course are public and non-transactional',async({pa
  await expect(page.getByRole('button',{name:/buy|checkout|preorder/i})).toHaveCount(0);
  expect(errors).toEqual([]);
 });
+
+test('public research editorial content remains visible without disclosure controls',async({page})=>{
+ for(const route of ['/research/index.html','/research/evidence.html','/research/api.html','/research/collections.html']){
+  const response=await page.goto(route);
+  expect(response?.ok(),route).toBeTruthy();
+  await expect(page.locator('h1').first()).toBeVisible();
+  await expect(page.locator('main details')).toHaveCount(0);
+  const concealed=await page.locator('main').evaluate(root=>[...root.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,label')].filter(el=>{
+   if(!el.textContent.trim()||el.closest('svg,.sr-only,.visually-hidden'))return false;
+   for(let n=el;n;n=n.parentElement){
+    const s=getComputedStyle(n);
+    if(n.hidden||n.getAttribute('aria-hidden')==='true'||s.display==='none'||['hidden','collapse'].includes(s.visibility)||s.contentVisibility==='hidden'||Number(s.opacity)===0)return true;
+   }
+   return false;
+  }).map(el=>el.textContent.trim().slice(0,100)));
+  expect(concealed,route).toEqual([]);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route).toBeTruthy();
+ }
+});

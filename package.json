@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.1"
   },
   "name": "sky-tablet",
   "private": true,

@@ -6,12 +6,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "build": "node scripts/build.mjs",
+    "test": "npm run check:feedback && node --test tests/*.test.mjs",
+    "build": "npm run check:feedback && node scripts/build.mjs",
     "serve": "npm run build && node scripts/serve.mjs",
     "test:browser": "playwright test --workers=1",
     "check": "npm test && npm run test:research && python3 scripts/check_status_authority.py && npm run build",
-    "test:research": "python3 scripts/test_research.py"
+    "test:research": "python3 scripts/test_research.py",
+    "check:feedback": "node vendor/task-feedback/verify.mjs"
   },
   "engines": {
     "node": "24.x"

@@ -1,3 +1,4 @@
+import {mountFeedback} from './vendor/task-feedback/web.mjs';
 /** Local educational geometry; shared rounded references match labs/cloud/pyramid_lab.py. */
 export const REFERENCES = Object.freeze({ polarRadiusKm: 6356.8, equatorialCircumferenceKm: 40075 });
 export function compareGeometry(height, side, scale) {
@@ -29,6 +30,8 @@ if (typeof document !== 'undefined') {
   const fields = ids.map(id => document.getElementById(id));
   const out = [document.getElementById('radius'), document.getElementById('circ')];
   const err = document.getElementById('error');
+  const feedback = mountFeedback(err);
+  const locale = document.documentElement.lang;
   const exact = document.getElementById('scale-controls');
   function calculate() {
     try {
@@ -37,11 +40,11 @@ if (typeof document !== 'undefined') {
       const r = compareGeometry(h, s, k);
       out[0].textContent = copy.distance(r.scaled_height_km);
       out[1].textContent = copy.distance(r.scaled_perimeter_km);
-      err.textContent = copy.differences(r);
+      feedback.update({state:'completed',locale,result:copy.differences(r)});
       exact.textContent = copy.fit(r);
     } catch {
       out.forEach(el => el.textContent = '—');
-      err.textContent = copy.invalid;
+      feedback.update({state:'needs_input',locale,failure:copy.invalid});
       exact.textContent = '';
     }
   }

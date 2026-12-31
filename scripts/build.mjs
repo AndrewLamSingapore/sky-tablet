@@ -5,6 +5,7 @@ await rm('public', {recursive:true, force:true});
 await mkdir('public', {recursive:true});
 for (const file of [...pages, 'geometry-lab.mjs', 'legacy-scene.js', 'cinematic-experience.js', 'cinematic-score.js', 'authority-family.css', 'editorial.css', 'robots.txt', 'sitemap.xml', 'llms.txt', 'googleaae2737458b66300.html', 'sky-atmosphere.webp']) await copyFile(file, `public/${file}`);
 await cp('assets', 'public/assets', {recursive:true});
+await cp('vendor/task-feedback', 'public/vendor/task-feedback', {recursive:true});
 console.log('Built Sky Tablet discovery preview and preserved cinematic heritage.');
 
 // Master illustrations are an atomic asset pack. Existing media stays usable when absent.
